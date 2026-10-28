@@ -7,10 +7,14 @@ namespace _00_WorkFolder.RYU.Scripts
 {
     public class UIManager : MonoBehaviour
     {
+        public static UIManager Instance;
+        
+        [Header("Scenes name")]
         [SerializeField] private string stageScene;
         
-        public static UIManager Instance;
+        [Header("UI Elements")]
         public Button gameStartBtn;
+        
 
         private void Awake()
         {
