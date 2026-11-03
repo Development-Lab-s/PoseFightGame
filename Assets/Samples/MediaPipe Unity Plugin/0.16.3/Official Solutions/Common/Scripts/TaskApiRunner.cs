@@ -79,8 +79,8 @@ namespace Mediapipe.Unity.Sample
 
       if (bootstrapObj == null)
       {
-        Debug.Log("Initializing the Bootstrap GameObject");
         bootstrapObj = Instantiate(_bootstrapPrefab);
+        Mediapipe.Logger.LogInfo("Initializing the Bootstrap GameObject");
         bootstrapObj.name = _BootstrapName;
         DontDestroyOnLoad(bootstrapObj);
       }

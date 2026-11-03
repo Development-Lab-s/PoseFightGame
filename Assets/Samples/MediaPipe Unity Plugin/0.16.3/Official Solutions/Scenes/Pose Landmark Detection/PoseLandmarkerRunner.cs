@@ -28,15 +28,15 @@ namespace Mediapipe.Unity.Sample.PoseLandmarkDetection
 
     protected override IEnumerator Run()
     {
-      Debug.Log($"Delegate = {config.Delegate}");
-      Debug.Log($"Image Read Mode = {config.ImageReadMode}");
-      Debug.Log($"Model = {config.ModelName}");
-      Debug.Log($"Running Mode = {config.RunningMode}");
-      Debug.Log($"NumPoses = {config.NumPoses}");
-      Debug.Log($"MinPoseDetectionConfidence = {config.MinPoseDetectionConfidence}");
-      Debug.Log($"MinPosePresenceConfidence = {config.MinPosePresenceConfidence}");
-      Debug.Log($"MinTrackingConfidence = {config.MinTrackingConfidence}");
-      Debug.Log($"OutputSegmentationMasks = {config.OutputSegmentationMasks}");
+      Mediapipe.Logger.LogInfo($"Delegate = {config.Delegate}");
+      Mediapipe.Logger.LogInfo($"Image Read Mode = {config.ImageReadMode}");
+      Mediapipe.Logger.LogInfo($"Model = {config.ModelName}");
+      Mediapipe.Logger.LogInfo($"Running Mode = {config.RunningMode}");
+      Mediapipe.Logger.LogInfo($"NumPoses = {config.NumPoses}");
+      Mediapipe.Logger.LogInfo($"MinPoseDetectionConfidence = {config.MinPoseDetectionConfidence}");
+      Mediapipe.Logger.LogInfo($"MinPosePresenceConfidence = {config.MinPosePresenceConfidence}");
+      Mediapipe.Logger.LogInfo($"MinTrackingConfidence = {config.MinTrackingConfidence}");
+      Mediapipe.Logger.LogInfo($"OutputSegmentationMasks = {config.OutputSegmentationMasks}");
 
       yield return AssetLoader.PrepareAssetAsync(config.ModelPath);
 

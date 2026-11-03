@@ -24,21 +24,21 @@ namespace Mediapipe.Unity.Sample
 
     private IEnumerator Init()
     {
-      Debug.Log("The configuration for the sample app can be modified using AppSettings.asset.");
+      Logger.MinLogLevel = _appSettings.logLevel;
+
+      Mediapipe.Logger.LogInfo("The configuration for the sample app can be modified using AppSettings.asset.");
 #if !DEBUG && !DEVELOPMENT_BUILD
       Debug.LogWarning("Logging for the MediaPipeUnityPlugin will be suppressed. To enable logging, please check the 'Development Build' option and build.");
 #endif
 
-      Logger.MinLogLevel = _appSettings.logLevel;
-
       Protobuf.SetLogHandler(Protobuf.DefaultLogHandler);
 
-      Debug.Log("Setting global flags...");
+      Mediapipe.Logger.LogInfo("Setting global flags...");
       _appSettings.ResetGlogFlags();
       Glog.Initialize("MediaPipeUnityPlugin");
       _isGlogInitialized = true;
 
-      Debug.Log("Initializing AssetLoader...");
+      Mediapipe.Logger.LogInfo("Initializing AssetLoader...");
       switch (_appSettings.assetLoaderType)
       {
         case AppSettings.AssetLoaderType.AssetBundle:
@@ -72,7 +72,7 @@ namespace Mediapipe.Unity.Sample
       DecideInferenceMode();
       if (inferenceMode == InferenceMode.GPU)
       {
-        Debug.Log("Initializing GPU resources...");
+        Mediapipe.Logger.LogInfo("Initializing GPU resources...");
         yield return GpuManager.Initialize();
 
         if (!GpuManager.IsInitialized)
@@ -81,7 +81,7 @@ namespace Mediapipe.Unity.Sample
         }
       }
 
-      Debug.Log("Preparing ImageSource...");
+      Mediapipe.Logger.LogInfo("Preparing ImageSource...");
       ImageSourceProvider.Initialize(
         _appSettings.BuildWebCamSource(), _appSettings.BuildStaticImageSource(), _appSettings.BuildVideoSource());
       ImageSourceProvider.Switch(_appSettings.defaultImageSource);
