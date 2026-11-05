@@ -8,7 +8,7 @@ namespace PoseFightGame.Feedbacks
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class WarningShapeGraphic : MaskableGraphic
     {
-        public enum Shape { Plate, TriangleOutline, Chevron }
+        public enum Shape { Plate, TriangleOutline, Chevron, TagPlate }
         [SerializeField] private Shape shape;
         [SerializeField, Min(1f)] private float thickness = 5f;
 
@@ -30,6 +30,13 @@ namespace PoseFightGame.Feedbacks
                 Polygon(vh, new[] {
                     new Vector2(r.xMin + cut, r.yMin), new Vector2(r.xMax, r.yMin),
                     new Vector2(r.xMax - cut, r.yMax), new Vector2(r.xMin, r.yMax) });
+            }
+            else if (shape == Shape.TagPlate)
+            {
+                Polygon(vh, new[] {
+                    new Vector2(r.xMin + 24, r.yMin), new Vector2(r.xMax - 12, r.yMin),
+                    new Vector2(r.xMax, r.yMin + 12), new Vector2(r.xMax, r.yMax),
+                    new Vector2(r.xMin, r.yMax), new Vector2(r.xMin, r.yMin + 24) });
             }
             else if (shape == Shape.TriangleOutline)
             {

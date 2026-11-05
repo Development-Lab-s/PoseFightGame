@@ -16,7 +16,7 @@ public class BattleSystem : MonoBehaviour
 
     private void Awake() => Instance = this;
 
-    public void Submit(RhythmDataSO rhythmData, IDamageable damageable)
+    public void Submit(RhythmDataSO rhythmData, IDamageable damageable )
     {
         ICommand commandBase = null;
         switch (rhythmData.rhythmBlock)

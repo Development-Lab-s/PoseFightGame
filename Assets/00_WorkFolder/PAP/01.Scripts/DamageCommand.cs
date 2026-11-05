@@ -13,7 +13,7 @@ namespace _00_WorkFolder.PAP._01.Scripts
         }
         public void Execute()
         {
-            _target.TakeDamage(_damage);
+            _target.TakeEnemyDamage(_damage);
         }
     }
 }

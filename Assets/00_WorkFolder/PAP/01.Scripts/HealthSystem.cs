@@ -22,13 +22,13 @@ namespace _00_WorkFolder.PAP._01.Scripts
             OnTakeDamaged.Invoke(_health, MaxHealth);
         }
 
-        public void TakeHeal(int heal)
+        public void TakeEnemyDamage(int heal)
         {
-            _health = Mathf.Clamp(_health + heal, 0, MaxHealth);
-            
-            if (_health >= MaxHealth)
+            _health = Mathf.Clamp(_health - heal, 0, MaxHealth);
+            OnTakeDamaged?.Invoke(_health, MaxHealth);
+            if (_health <= 0)
             {
-                Debug.Log("승리");
+                Debug.Log("패배");
             }
         }
         

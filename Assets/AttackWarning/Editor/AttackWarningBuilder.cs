@@ -14,10 +14,17 @@ namespace PoseFightGame.Feedbacks.Editor
     public static class AttackWarningBuilder
     {
         public const string PrefabPath = "Assets/AttackWarning/Prefabs/AttackWarning.prefab";
+        public const string SweepPrefabPath = "Assets/AttackWarning/Prefabs/CyberpunkWarningSweep.prefab";
         public const string BattleScenePath = "Assets/00_WorkFolder/PAP/00.Scenes/BattleScene.unity";
 
         [MenuItem("Pose Fight/Attack Warning/Create Prefab")]
         public static void CreatePrefab()
+        {
+            CreateWarningPrefab(PrefabPath, true);
+            CreateWarningPrefab(SweepPrefabPath, false);
+        }
+
+        private static void CreateWarningPrefab(string prefabPath, bool includeCenterIcon)
         {
             Directory.CreateDirectory("Assets/AttackWarning/Prefabs");
             Directory.CreateDirectory("Assets/AttackWarning/Materials");
@@ -31,10 +38,12 @@ namespace PoseFightGame.Feedbacks.Editor
                 AssetDatabase.CreateAsset(material, materialPath);
             }
             material.shader = shader;
-            material.SetColor("_Color", new Color(1f, 0.73f, 0.18f, 1f));
-            material.SetFloat("_Blur", 0.012f);
+            material.SetColor("_Color", new Color(1f, 0.22f, 0.28f, 1f));
+            material.SetColor("_Accent", new Color(0.28f, 0.92f, 0.95f, 1f));
+            material.SetFloat("_Blur", 0.002f);
+            material.SetFloat("_Glitch", 0.65f);
             EditorUtility.SetDirty(material);
-            var root = new GameObject("AttackWarning", typeof(RectTransform), typeof(Canvas),
+            var root = new GameObject(includeCenterIcon ? "AttackWarning" : "CyberpunkWarningSweep", typeof(RectTransform), typeof(Canvas),
                 typeof(CanvasScaler), typeof(AttackWarning));
             Canvas canvas = root.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -51,10 +60,14 @@ namespace PoseFightGame.Feedbacks.Editor
             group.blocksRaycasts = false;
             group.interactable = false;
 
-            RectTransform icon = Rect("Danger icon", visual, new Vector2(224, 224), new Vector2(0, 105));
-            Image image = icon.gameObject.AddComponent<Image>();
-            image.material = material;
-            image.raycastTarget = false;
+            RectTransform icon = null;
+            if (includeCenterIcon)
+            {
+                icon = Rect("Danger icon", visual, new Vector2(246, 246), new Vector2(0, 105));
+                Image image = icon.gameObject.AddComponent<Image>();
+                image.material = material;
+                image.raycastTarget = false;
+            }
 
             var feedbackObject = new GameObject("WarningFeedback (MMF_Player)", typeof(MMF_Player));
             feedbackObject.transform.SetParent(root.transform, false);
@@ -69,8 +82,11 @@ namespace PoseFightGame.Feedbacks.Editor
             player.StopFeedbacksOnDisable = true;
             player.Events = new MMFeedbacksEvents { OnComplete = new UnityEvent(), OnStop = new UnityEvent() };
 
-            Alpha(player, "Soft fade", group, Curve(0, 0, 0.12f, 1, 0.72f, 1, 1, 0));
-            Scale(player, "Gentle pulse", icon, Curve(0, 0.92f, 0.18f, 1, 0.6f, 1.035f, 1, 1), true);
+            Alpha(player, "Signal acquisition / cut", group,
+                Curve(0, 0, .018f, 1, .035f, .1f, .055f, 1, .075f, .55f, .1f, 1, .87f, 1, .92f, .65f, .95f, 1, 1, 0));
+            if (icon != null)
+                Scale(player, "HUD snap in", icon, Curve(0, 1.07f, .07f, 1, .9f, 1, 1, .985f), true);
+            BuildSweep(visual, player);
 
             AttackWarning warning = root.GetComponent<AttackWarning>();
             var serialized = new SerializedObject(warning);
@@ -79,10 +95,40 @@ namespace PoseFightGame.Feedbacks.Editor
             serialized.ApplyModifiedPropertiesWithoutUndo();
             UnityEventTools.AddPersistentListener(player.Events.OnComplete, warning.CompleteWarning);
             UnityEventTools.AddPersistentListener(player.Events.OnStop, warning.HandleFeedbackStopped);
-            PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
+            PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
             Object.DestroyImmediate(root);
             AssetDatabase.SaveAssets();
-            Debug.Log("Attack warning prefab created: " + PrefabPath);
+            Debug.Log("Attack warning prefab created: " + prefabPath);
+        }
+
+        private static void BuildSweep(Transform visual, MMF_Player player)
+        {
+            const string path = "Assets/AttackWarning/Materials/CyberpunkWarningSweep.mat";
+            Shader shader = Shader.Find("PoseFight/UI/WarningSweep");
+            if (shader == null) throw new System.InvalidOperationException("WarningSweep shader has not been imported.");
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (material == null)
+            {
+                material = new Material(shader);
+                AssetDatabase.CreateAsset(material, path);
+            }
+            material.shader = shader;
+            material.SetColor("_Color", new Color(1f, .16f, .23f, 1f));
+            EditorUtility.SetDirty(material);
+            // This image is drawn after the central symbol, so the streak actually sweeps over it.
+            RectTransform sweep = Rect("Central warning sweep", visual, new Vector2(2600, 80), new Vector2(2700, 105));
+            Image image = sweep.gameObject.AddComponent<Image>();
+            image.material = material;
+            image.raycastTarget = false;
+            player.AddFeedback(new MMF_Position
+            {
+                Label = "Long ribbon / sweep across central warning",
+                AnimatePositionTarget = sweep.gameObject, Space = MMF_Position.Spaces.RectTransform,
+                Mode = MMF_Position.Modes.AtoB, RelativePosition = false,
+                InitialPosition = new Vector3(2700, 105, 0), DestinationPosition = new Vector3(-2700, 105, 0),
+                AnimatePositionDuration = 1f,
+                AnimatePositionTween = new MMTweenType(Curve(0, 0, .05f, 0, .70f, 1, 1, 1))
+            });
         }
 
         // Batch entry point. Existing scene objects and existing MMF punch feedback are preserved.
@@ -94,6 +140,9 @@ namespace PoseFightGame.Feedbacks.Editor
             var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
             if (scene.path != BattleScenePath)
                 scene = EditorSceneManager.OpenScene(BattleScenePath, OpenSceneMode.Single);
+            // Keep the earlier manually authored banner for reference, but avoid two warning UIs.
+            foreach (var root in scene.GetRootGameObjects())
+                if (root.name == "Warning Canvas") root.SetActive(false);
             var warning = Object.FindFirstObjectByType<AttackWarning>();
             if (warning == null)
             {

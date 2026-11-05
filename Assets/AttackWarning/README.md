@@ -1,16 +1,14 @@
-# 공격 예고 — 블러 삼각형
+# 중앙 경고를 훑고 지나가는 긴 띠
 
-BattleScene에서 Play 후 **Space**를 누르면 부드럽게 번지는 삼각형 위험 아이콘이 나타나고, 기본 **1.05초** 뒤 기존 공격을 실행합니다.
+중앙 삼각형·느낌표 위를 가로지르는 긴 붉은 띠가 오른쪽 화면 밖에서 들어와 왼쪽 화면 밖으로 통과합니다. 화면 가장자리에 정지하는 알림창이나 문구는 없습니다. 띠는 1920 기준 폭 2600, 높이 80으로, 사선 앞머리와 뒤로 옅어지는 잔상을 사용합니다.
 
-프레임, 문구, 타이머, 화면 테두리 효과 없이 아이콘 하나만 표시합니다. MMF_Player의 `Soft fade`와 `Gentle pulse`로 나타남·사라짐과 작은 크기 변화를 제어합니다.
+- 현재 구성: Prefabs/AttackWarning.prefab (중앙 경고 + 통과하는 띠)
+- 띠만 사용: Prefabs/CyberpunkWarningSweep.prefab
+- 시간: AttackWarning > Warning Duration (기본 1.05초)
+- 폭·높이·위치: Visual/Central warning sweep
+- 이동: WarningFeedback (MMF_Player) > Long ribbon / sweep across central warning
+- 색: Materials/CyberpunkWarningSweep.mat
 
-- 시간: 씬의 `AttackWarning > Warning Duration`
-- 위치·크기: 프리팹의 `Visual/Danger icon > Rect Transform`
-- 색·블러 강도: `Assets/AttackWarning/Materials/SoftDanger.mat > Color / Blur`
-- 재생: `AttackWarning.PlayWarning()`
-- 취소: `AttackWarning.CancelWarning()`
-- 공격 연결: `AttackWarning.OnAttackReady`에 실제 공격 메서드 등록
+띠는 중앙 느낌표보다 나중에 그려져 실제로 그 위를 통과합니다. MMF_Player의 RectTransform 이동 피드백이 전체 재생 시간에 맞춰 이동을 제어합니다. 취소와 일시정지, 완료 이벤트는 기존 AttackWarning과 같습니다.
 
-`TestDamageLogic`에는 완료 이벤트가 코드로 연결되어 있습니다. MMF_Player의 `OnComplete → CompleteWarning` 연결은 유지해야 합니다. 중복 재생 요청은 무시하고, 취소·비활성화 시 예약한 공격을 취소하며, 일시정지 시 연출과 공격 대기를 함께 멈춥니다.
-
-`Pose Fight > Attack Warning > Install And Verify`에서 현재 BattleScene의 공격 연결을 검사할 수 있습니다. 이 메뉴는 프리팹과 블러 머티리얼을 기본 구성으로 재생성합니다. 결과와 캡처는 프로젝트의 `Logs/AttackWarning`에 저장됩니다.
+Pose Fight > Attack Warning > Apply And Preview Cyberpunk에서 현재 씬 적용과 검증, 30fps 캡처를 실행할 수 있습니다. 기록은 프로젝트 Logs/AttackWarning/SweepFrames에 저장합니다.

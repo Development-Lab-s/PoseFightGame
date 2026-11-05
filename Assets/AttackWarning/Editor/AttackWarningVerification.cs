@@ -13,6 +13,7 @@ namespace PoseFightGame.Feedbacks.Editor
     public static class AttackWarningVerification
     {
         private const string RunningKey = "PoseFight.AttackWarning.Verify";
+        private const string VisualOnlyKey = "PoseFight.AttackWarning.VisualOnly";
         private static string OutputDirectory => Path.GetFullPath(Path.Combine(Application.dataPath, "../Logs/AttackWarning"));
         private static AttackWarning warning;
         private static TestDamageLogic trigger;
@@ -23,8 +24,28 @@ namespace PoseFightGame.Feedbacks.Editor
         private static double stageTime, started;
         private static float pausedTimer;
         private static Transform timer;
+        private static RectTransform sweep;
+        private static float pausedSweep;
+        private static int pauseFrame;
+        private static bool pauseSampled;
+        private static bool recording;
+        private static int recordedFrames, lastRecordedFrame;
 
         static AttackWarningVerification() => EditorApplication.update += Update;
+
+        [MenuItem("Pose Fight/Attack Warning/Apply And Preview Cyberpunk")]
+        public static void RunVisual()
+        {
+            if (EditorApplication.isPlaying) throw new InvalidOperationException("Stop Play Mode before preview.");
+            started = 0;
+            completions = 0;
+            recording = false;
+            AttackWarningBuilder.BuildAndInstall();
+            Directory.CreateDirectory(OutputDirectory);
+            SessionState.SetBool(VisualOnlyKey, true);
+            SessionState.SetBool(RunningKey, true);
+            EditorApplication.isPlaying = true;
+        }
 
         [MenuItem("Pose Fight/Attack Warning/Install And Verify")]
         public static void Run()
@@ -32,6 +53,7 @@ namespace PoseFightGame.Feedbacks.Editor
             if (EditorApplication.isPlaying) throw new InvalidOperationException("Stop Play Mode before verification.");
             started = 0;
             completions = 0;
+            SessionState.SetBool(VisualOnlyKey, false);
             AttackWarningBuilder.BuildAndInstall();
             Directory.CreateDirectory(OutputDirectory);
             SessionState.SetBool(RunningKey, true);
@@ -62,6 +84,13 @@ namespace PoseFightGame.Feedbacks.Editor
                 if (started == 0) { started = now; Next(0); }
                 if (now - started > 25) throw new TimeoutException("Play Mode verification timed out at stage " + stage);
                 double elapsed = now - stageTime;
+                if (recording && Time.frameCount != lastRecordedFrame)
+                {
+                    lastRecordedFrame = Time.frameCount;
+                    ScreenCapture.CaptureScreenshot(OutputDirectory + "/SweepFrames/frame" + recordedFrames.ToString("D3") + ".png");
+                    recordedFrames++;
+                }
+                if (SessionState.GetBool(VisualOnlyKey, false)) { UpdateVisual(elapsed); return; }
                 switch (stage)
                 {
                     case 0:
@@ -170,10 +199,111 @@ namespace PoseFightGame.Feedbacks.Editor
             catch (Exception exception) { Finish(false, exception.ToString()); }
         }
 
+        private static void UpdateVisual(double elapsed)
+        {
+            switch (stage)
+            {
+                case 0:
+                    if (elapsed < .6) return;
+                    warning = UnityEngine.Object.FindFirstObjectByType<AttackWarning>();
+                    Require(warning != null, "No warning instance in the current scene.");
+                    visual = Field<CanvasGroup>(warning, "visual");
+                    timer = warning.transform.Find("Visual/Danger icon");
+                    var image = timer.GetComponent<UnityEngine.UI.Image>();
+                    Require(image != null && image.material != null && !ShaderUtil.ShaderHasError(image.material.shader), "Warning shader failed to compile.");
+                    sweep = warning.transform.Find("Visual/Central warning sweep") as RectTransform;
+                    Require(sweep != null && sweep.sizeDelta.x >= 2400, "Missing long central ribbon.");
+                    Require(sweep.GetSiblingIndex() > timer.GetSiblingIndex(), "Ribbon must draw over the warning symbol.");
+                    Require(warning.transform.Find("Visual/Right warning tag") == null, "Unwanted right-side notification remains.");
+                    Require(visual.GetComponentsInChildren<UnityEngine.UI.Text>(true).Length == 0, "Sweep must not contain a text notification.");
+                    var ribbonImage = sweep.GetComponent<UnityEngine.UI.Image>();
+                    Require(!ShaderUtil.ShaderHasError(ribbonImage.material.shader), "Sweep shader failed to compile.");
+                    var standalone = AssetDatabase.LoadAssetAtPath<GameObject>(AttackWarningBuilder.SweepPrefabPath);
+                    Require(standalone != null && standalone.transform.Find("Visual/Danger icon") == null, "Missing standalone sweep prefab.");
+                    Require(visual.alpha == 0, "Warning starts visible.");
+                    warning.OnAttackReady.AddListener(() => completions++);
+                    Require(warning.TryPlayWarning(), "Warning refused to play.");
+                    Require(!warning.TryPlayWarning(), "Repeated request stacked a warning.");
+                    Require(sweep.anchoredPosition.x > 2600, "Ribbon must start completely offscreen right.");
+                    Next(1);
+                    break;
+                case 1:
+                    if (elapsed < .23) return;
+                    Require(visual.alpha > .8f && warning.IsWarning && completions == 0, "Warning should be visible before completion.");
+                    Require(sweep.anchoredPosition.x < 1800 && sweep.anchoredPosition.x > 500, "Ribbon is not traversing the central warning.");
+                    ScreenCapture.CaptureScreenshot(OutputDirectory + "/attack-warning-sweep-preview.png");
+                    Time.timeScale = 0;
+                    pauseFrame = Time.frameCount;
+                    pauseSampled = false;
+                    pausedTimer = timer.localScale.x;
+                    pausedSweep = sweep.anchoredPosition.x;
+                    Next(2);
+                    break;
+                case 2:
+                    // Wait for actual player frames; writing a full-resolution screenshot can stall editor time.
+                    if (Time.frameCount <= pauseFrame + 1) return;
+                    if (!pauseSampled)
+                    {
+                        pausedTimer = timer.localScale.x;
+                        pausedSweep = sweep.anchoredPosition.x;
+                        pauseSampled = true;
+                        stageTime = EditorApplication.timeSinceStartup;
+                        return;
+                    }
+                    if (elapsed < .25) return;
+                    Require(warning.IsWarning && completions == 0 && Mathf.Abs(timer.localScale.x-pausedTimer)<.01f && Mathf.Abs(sweep.anchoredPosition.x-pausedSweep)<.1f, "Warning or ribbon advanced while paused.");
+                    Time.timeScale = 1;
+                    Next(3);
+                    break;
+                case 3:
+                    if (warning.IsWarning) return;
+                    Require(completions == 1 && visual.alpha == 0, "Expected one completion and a hidden icon.");
+                    Require(sweep.anchoredPosition.x < -2600, "Ribbon did not pass the symbol and leave offscreen left.");
+                    warning.PlayWarning();
+                    warning.CancelWarning();
+                    Next(4);
+                    break;
+                case 4:
+                    if (elapsed < 1.2) return;
+                    Require(completions == 1 && !warning.IsWarning && visual.alpha == 0, "Cancelled warning completed.");
+                    Directory.CreateDirectory(OutputDirectory + "/SweepFrames");
+                    recordedFrames = 0;
+                    lastRecordedFrame = -1;
+                    recording = true;
+                    Time.captureFramerate = 30;
+                    warning.PlayWarning();
+                    Next(5);
+                    break;
+                case 5:
+                    if (warning.IsWarning) return;
+                    recording = false;
+                    Time.captureFramerate = 0;
+                    File.WriteAllText(OutputDirectory + "/SweepFrames/frame-count.txt", recordedFrames.ToString());
+                    Require(completions == 2, "Replay completed an unexpected number of times.");
+                    Next(6);
+                    break;
+                case 6:
+                    if (elapsed < .15) return;
+                    var settings = new SerializedObject(warning);
+                    settings.FindProperty("warningDuration").floatValue = .35f;
+                    settings.ApplyModifiedPropertiesWithoutUndo();
+                    warning.PlayWarning();
+                    Next(7);
+                    break;
+                case 7:
+                    if (warning.IsWarning) return;
+                    Require(completions == 3 && elapsed >= .3 && elapsed < 1, "Warning duration lost synchronization.");
+                    Finish(true, "PASS: long ribbon starts offscreen right, crosses over the central exclamation, and exits offscreen left; no sidebar or text; standalone sweep prefab exists; duplicate rejection; pause; cancellation; replay; changed duration. Recorded native game animation at 30 fps.");
+                    break;
+            }
+        }
+
         private static void Finish(bool success, string details)
         {
             SessionState.SetBool(RunningKey, false);
             Time.timeScale = 1;
+            Time.captureFramerate = 0;
+            recording = false;
             Directory.CreateDirectory(OutputDirectory);
             File.WriteAllText(OutputDirectory + "/attack-warning-verification.txt", details);
             if (success) Debug.Log("ATTACK_WARNING_VERIFY_OK: " + details);
