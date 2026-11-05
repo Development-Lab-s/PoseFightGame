@@ -1,12 +1,14 @@
 ﻿using System;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
 
 namespace _00_WorkFolder.PAP._01.Scripts
 {
     public class HealthSystem : MonoBehaviour, IDamageable
     {
         [field:SerializeField] public int MaxHealth { get; private set; }
-        public Action<int> OnTakeDamaged;
+        public UnityEvent<int, int> OnTakeDamaged;
         private int _health;
 
         private void Start()
@@ -16,18 +18,29 @@ namespace _00_WorkFolder.PAP._01.Scripts
 
         public void Initialize()
         {
-            _health = MaxHealth;
+            _health = MaxHealth/2;
+            OnTakeDamaged.Invoke(_health, MaxHealth);
         }
 
         public void TakeHeal(int heal)
         {
             _health = Mathf.Clamp(_health + heal, 0, MaxHealth);
+            
+            if (_health >= MaxHealth)
+            {
+                Debug.Log("승리");
+            }
         }
         
         public void TakeDamage(int damage)
         {
-            _health = Mathf.Clamp(_health - damage, 0, MaxHealth);
-            Debug.Log(_health);
+            _health = Mathf.Clamp(_health + damage, 0, MaxHealth);
+            OnTakeDamaged?.Invoke(_health, MaxHealth);
+
+            if (_health >= MaxHealth)
+            {
+                Debug.Log("승리");
+            }
         }
     }
 }

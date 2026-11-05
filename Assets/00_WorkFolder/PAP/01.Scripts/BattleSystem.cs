@@ -1,10 +1,17 @@
 using System;
+using System.Collections.Generic;
 using _00_WorkFolder.PAP._01.Scripts;
 using DefaultNamespace;
 using UnityEngine;
 
 public class BattleSystem : MonoBehaviour
 {
+    private Dictionary<ActionEnum, int> damageAction = new Dictionary<ActionEnum, int>()
+    {
+        { ActionEnum.Bad, 1 },
+        { ActionEnum.Good , 3},
+        { ActionEnum.Perfect , 7 },
+    };
     public static BattleSystem Instance;
 
     private void Awake() => Instance = this;
@@ -15,7 +22,7 @@ public class BattleSystem : MonoBehaviour
         switch (rhythmData.rhythmBlock)
         {
             case BattleRhythm.Attack:
-                DamageCommand command = new DamageCommand(1, damageable);
+                DamageCommand command = new DamageCommand(damageAction[rhythmData._actionEnum], damageable);
                 commandBase = command;
                 break;
             case BattleRhythm.Defense:
