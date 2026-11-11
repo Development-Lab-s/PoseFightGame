@@ -38,10 +38,9 @@ namespace PoseFightGame.Feedbacks.Editor
                 AssetDatabase.CreateAsset(material, materialPath);
             }
             material.shader = shader;
-            material.SetColor("_Color", new Color(1f, 0.22f, 0.28f, 1f));
-            material.SetColor("_Accent", new Color(0.28f, 0.92f, 0.95f, 1f));
-            material.SetFloat("_Blur", 0.002f);
-            material.SetFloat("_Glitch", 0.65f);
+            material.SetColor("_Color", new Color(.82f, .22f, .15f, 1f));
+            material.SetColor("_Accent", new Color(1f, .94f, .86f, 1f));
+            material.SetColor("_Ink", new Color(.095f, .064f, .061f, 1f));
             EditorUtility.SetDirty(material);
             var root = new GameObject(includeCenterIcon ? "AttackWarning" : "CyberpunkWarningSweep", typeof(RectTransform), typeof(Canvas),
                 typeof(CanvasScaler), typeof(AttackWarning));
@@ -63,7 +62,7 @@ namespace PoseFightGame.Feedbacks.Editor
             RectTransform icon = null;
             if (includeCenterIcon)
             {
-                icon = Rect("Danger icon", visual, new Vector2(246, 246), new Vector2(0, 105));
+                icon = Rect("Danger icon", visual, new Vector2(168, 168), new Vector2(0, 105));
                 Image image = icon.gameObject.AddComponent<Image>();
                 image.material = material;
                 image.raycastTarget = false;
@@ -82,10 +81,10 @@ namespace PoseFightGame.Feedbacks.Editor
             player.StopFeedbacksOnDisable = true;
             player.Events = new MMFeedbacksEvents { OnComplete = new UnityEvent(), OnStop = new UnityEvent() };
 
-            Alpha(player, "Signal acquisition / cut", group,
-                Curve(0, 0, .018f, 1, .035f, .1f, .055f, 1, .075f, .55f, .1f, 1, .87f, 1, .92f, .65f, .95f, 1, 1, 0));
+            Alpha(player, "Warning fade", group,
+                Curve(0, 0, .055f, 1, .88f, 1, 1, 0));
             if (icon != null)
-                Scale(player, "HUD snap in", icon, Curve(0, 1.07f, .07f, 1, .9f, 1, 1, .985f), true);
+                Scale(player, "Warning pop", icon, Curve(0, .88f, .08f, 1.045f, .18f, 1, 1, 1), true);
             BuildSweep(visual, player);
 
             AttackWarning warning = root.GetComponent<AttackWarning>();
@@ -113,16 +112,16 @@ namespace PoseFightGame.Feedbacks.Editor
                 AssetDatabase.CreateAsset(material, path);
             }
             material.shader = shader;
-            material.SetColor("_Color", new Color(1f, .16f, .23f, 1f));
+            material.SetColor("_Color", new Color(.82f, .22f, .15f, .48f));
             EditorUtility.SetDirty(material);
             // This image is drawn after the central symbol, so the streak actually sweeps over it.
-            RectTransform sweep = Rect("Central warning sweep", visual, new Vector2(2600, 80), new Vector2(2700, 105));
+            RectTransform sweep = Rect("Central warning sweep", visual, new Vector2(2600, 40), new Vector2(2700, 105));
             Image image = sweep.gameObject.AddComponent<Image>();
             image.material = material;
             image.raycastTarget = false;
             player.AddFeedback(new MMF_Position
             {
-                Label = "Long ribbon / sweep across central warning",
+                Label = "Sweep across warning",
                 AnimatePositionTarget = sweep.gameObject, Space = MMF_Position.Spaces.RectTransform,
                 Mode = MMF_Position.Modes.AtoB, RelativePosition = false,
                 InitialPosition = new Vector3(2700, 105, 0), DestinationPosition = new Vector3(-2700, 105, 0),

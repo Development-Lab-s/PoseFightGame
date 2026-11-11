@@ -29,9 +29,7 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Blur: 0.002
     - _ColorMask: 15
-    - _Glitch: 0.65
     - _Stencil: 0
     - _StencilComp: 8
     - _StencilOp: 0
@@ -39,7 +37,8 @@ Material:
     - _StencilWriteMask: 255
     - _UseUIAlphaClip: 0
     m_Colors:
-    - _Accent: {r: 0.28, g: 0.92, b: 0.95, a: 1}
-    - _Color: {r: 1, g: 0.22, b: 0.28, a: 1}
+    - _Accent: {r: 1, g: 0.94, b: 0.86, a: 1}
+    - _Color: {r: 0.82, g: 0.22, b: 0.15, a: 1}
+    - _Ink: {r: 0.095, g: 0.064, b: 0.061, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

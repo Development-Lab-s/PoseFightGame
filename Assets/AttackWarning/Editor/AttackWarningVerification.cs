@@ -30,17 +30,19 @@ namespace PoseFightGame.Feedbacks.Editor
         private static bool pauseSampled;
         private static bool recording;
         private static int recordedFrames, lastRecordedFrame;
+        private static float retimedWarningStart;
 
         static AttackWarningVerification() => EditorApplication.update += Update;
 
-        [MenuItem("Pose Fight/Attack Warning/Apply And Preview Cyberpunk")]
+        [MenuItem("Pose Fight/Attack Warning/Preview Ring Warning")]
         public static void RunVisual()
         {
             if (EditorApplication.isPlaying) throw new InvalidOperationException("Stop Play Mode before preview.");
             started = 0;
             completions = 0;
             recording = false;
-            AttackWarningBuilder.BuildAndInstall();
+            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().path != AttackWarningBuilder.BattleScenePath)
+                throw new InvalidOperationException("Open BattleScene before previewing the warning.");
             Directory.CreateDirectory(OutputDirectory);
             SessionState.SetBool(VisualOnlyKey, true);
             SessionState.SetBool(RunningKey, true);
@@ -87,7 +89,7 @@ namespace PoseFightGame.Feedbacks.Editor
                 if (recording && Time.frameCount != lastRecordedFrame)
                 {
                     lastRecordedFrame = Time.frameCount;
-                    ScreenCapture.CaptureScreenshot(OutputDirectory + "/SweepFrames/frame" + recordedFrames.ToString("D3") + ".png");
+                    ScreenCapture.CaptureScreenshot(OutputDirectory + "/RingWarningFrames/frame" + recordedFrames.ToString("D3") + ".png");
                     recordedFrames++;
                 }
                 if (SessionState.GetBool(VisualOnlyKey, false)) { UpdateVisual(elapsed); return; }
@@ -231,7 +233,7 @@ namespace PoseFightGame.Feedbacks.Editor
                     if (elapsed < .23) return;
                     Require(visual.alpha > .8f && warning.IsWarning && completions == 0, "Warning should be visible before completion.");
                     Require(sweep.anchoredPosition.x < 1800 && sweep.anchoredPosition.x > 500, "Ribbon is not traversing the central warning.");
-                    ScreenCapture.CaptureScreenshot(OutputDirectory + "/attack-warning-sweep-preview.png");
+                    ScreenCapture.CaptureScreenshot(OutputDirectory + "/ring-warning-preview.png");
                     Time.timeScale = 0;
                     pauseFrame = Time.frameCount;
                     pauseSampled = false;
@@ -266,7 +268,7 @@ namespace PoseFightGame.Feedbacks.Editor
                 case 4:
                     if (elapsed < 1.2) return;
                     Require(completions == 1 && !warning.IsWarning && visual.alpha == 0, "Cancelled warning completed.");
-                    Directory.CreateDirectory(OutputDirectory + "/SweepFrames");
+                    Directory.CreateDirectory(OutputDirectory + "/RingWarningFrames");
                     recordedFrames = 0;
                     lastRecordedFrame = -1;
                     recording = true;
@@ -278,7 +280,7 @@ namespace PoseFightGame.Feedbacks.Editor
                     if (warning.IsWarning) return;
                     recording = false;
                     Time.captureFramerate = 0;
-                    File.WriteAllText(OutputDirectory + "/SweepFrames/frame-count.txt", recordedFrames.ToString());
+                    File.WriteAllText(OutputDirectory + "/RingWarningFrames/frame-count.txt", recordedFrames.ToString());
                     Require(completions == 2, "Replay completed an unexpected number of times.");
                     Next(6);
                     break;
@@ -287,12 +289,16 @@ namespace PoseFightGame.Feedbacks.Editor
                     var settings = new SerializedObject(warning);
                     settings.FindProperty("warningDuration").floatValue = .35f;
                     settings.ApplyModifiedPropertiesWithoutUndo();
-                    warning.PlayWarning();
+                    retimedWarningStart = Time.time;
+                    Require(warning.TryPlayWarning(), "Retimed warning refused to play.");
                     Next(7);
                     break;
                 case 7:
                     if (warning.IsWarning) return;
-                    Require(completions == 3 && elapsed >= .3 && elapsed < 1, "Warning duration lost synchronization.");
+                    // MMF uses scaled game time. Editor time also includes screenshot writes and render stalls.
+                    float gameDuration = Time.time - retimedWarningStart;
+                    Require(completions == 3 && gameDuration >= .30f && gameDuration <= .35f + Mathf.Max(.1f, Time.deltaTime),
+                        $"Retimed warning: expected one completion at 0.35s, got {completions} total at {gameDuration:F3}s of game time.");
                     Finish(true, "PASS: long ribbon starts offscreen right, crosses over the central exclamation, and exits offscreen left; no sidebar or text; standalone sweep prefab exists; duplicate rejection; pause; cancellation; replay; changed duration. Recorded native game animation at 30 fps.");
                     break;
             }
@@ -305,7 +311,8 @@ namespace PoseFightGame.Feedbacks.Editor
             Time.captureFramerate = 0;
             recording = false;
             Directory.CreateDirectory(OutputDirectory);
-            File.WriteAllText(OutputDirectory + "/attack-warning-verification.txt", details);
+            File.WriteAllText(OutputDirectory + (SessionState.GetBool(VisualOnlyKey, false)
+                ? "/ring-warning-verification.txt" : "/attack-warning-verification.txt"), details);
             if (success) Debug.Log("ATTACK_WARNING_VERIFY_OK: " + details);
             else Debug.LogError("ATTACK_WARNING_VERIFY_FAILED: " + details);
             EditorApplication.isPlaying = false;

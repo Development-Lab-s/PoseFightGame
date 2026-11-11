@@ -142,7 +142,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 2700, y: 105}
-  m_SizeDelta: {x: 2600, y: 80}
+  m_SizeDelta: {x: 2600, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8701954429608618590
 CanvasRenderer:
@@ -267,7 +267,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 105}
-  m_SizeDelta: {x: 246, y: 246}
+  m_SizeDelta: {x: 168, y: 168}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &9155944877357937031
 CanvasRenderer:
@@ -485,7 +485,7 @@ MonoBehaviour:
       data:
         Active: 1
         UniqueID: -416246664
-        Label: Signal acquisition / cut
+        Label: Warning fade
         OriginalLabel: 
         ChannelMode: 0
         Channel: 0
@@ -573,25 +573,7 @@ MonoBehaviour:
               time: 0
               value: 0
               inSlope: 0
-              outSlope: 55.555557
-              tangentMode: 69
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.018
-              value: 1
-              inSlope: 55.555557
-              outSlope: -52.941174
-              tangentMode: 69
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.035
-              value: 0.1
-              inSlope: -52.941174
-              outSlope: 45
+              outSlope: 18.1818182
               tangentMode: 69
               weightedMode: 0
               inWeight: 0
@@ -599,53 +581,17 @@ MonoBehaviour:
             - serializedVersion: 3
               time: 0.055
               value: 1
-              inSlope: 45
-              outSlope: -22.499996
-              tangentMode: 69
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.075
-              value: 0.55
-              inSlope: -22.499996
-              outSlope: 18
-              tangentMode: 69
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.1
-              value: 1
-              inSlope: 18
+              inSlope: 18.1818182
               outSlope: 0
               tangentMode: 69
               weightedMode: 0
               inWeight: 0
               outWeight: 0
             - serializedVersion: 3
-              time: 0.87
+              time: 0.88
               value: 1
-              inSlope: -0
-              outSlope: -6.999999
-              tangentMode: 69
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.92
-              value: 0.65
-              inSlope: -6.999999
-              outSlope: 11.666678
-              tangentMode: 69
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.95
-              value: 1
-              inSlope: 11.666678
-              outSlope: -19.999996
+              inSlope: 0
+              outSlope: -8.33333333
               tangentMode: 69
               weightedMode: 0
               inWeight: 0
@@ -653,7 +599,7 @@ MonoBehaviour:
             - serializedVersion: 3
               time: 1
               value: 0
-              inSlope: -19.999996
+              inSlope: -8.33333333
               outSlope: 0
               tangentMode: 69
               weightedMode: 0
@@ -675,7 +621,7 @@ MonoBehaviour:
       data:
         Active: 1
         UniqueID: -126301098
-        Label: HUD snap in
+        Label: Warning pop
         OriginalLabel: 
         ChannelMode: 0
         Channel: 0
@@ -761,35 +707,35 @@ MonoBehaviour:
             m_Curve:
             - serializedVersion: 3
               time: 0
-              value: 1.07
+              value: 0.88
               inSlope: 0
-              outSlope: -1.0000007
+              outSlope: 2.0625
               tangentMode: 69
               weightedMode: 0
               inWeight: 0
               outWeight: 0
             - serializedVersion: 3
-              time: 0.07
+              time: 0.08
+              value: 1.045
+              inSlope: 2.0625
+              outSlope: -0.45
+              tangentMode: 69
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 0.18
               value: 1
-              inSlope: -1.0000007
+              inSlope: -0.45
               outSlope: 0
               tangentMode: 69
               weightedMode: 0
               inWeight: 0
               outWeight: 0
             - serializedVersion: 3
-              time: 0.9
-              value: 1
-              inSlope: -0
-              outSlope: -0.14999983
-              tangentMode: 69
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
               time: 1
-              value: 0.985
-              inSlope: -0.14999983
+              value: 1
+              inSlope: 0
               outSlope: 0
               tangentMode: 69
               weightedMode: 0
@@ -911,7 +857,7 @@ MonoBehaviour:
       data:
         Active: 1
         UniqueID: -1086246862
-        Label: Long ribbon / sweep across central warning
+        Label: Sweep across warning
         OriginalLabel: 
         ChannelMode: 0
         Channel: 0

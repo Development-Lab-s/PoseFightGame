@@ -3,7 +3,7 @@ Shader "PoseFight/UI/WarningSweep"
     Properties
     {
         [PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
-        _Color ("Ribbon color", Color) = (1, 0.16, 0.23, 1)
+        _Color ("Sweep color", Color) = (0.82, 0.22, 0.15, 0.48)
         _StencilComp ("Stencil Comparison", Float) = 8
         _Stencil ("Stencil ID", Float) = 0
         _StencilOp ("Stencil Operation", Float) = 0
@@ -50,17 +50,15 @@ Shader "PoseFight/UI/WarningSweep"
             fixed4 frag(v2f i) : SV_Target
             {
                 float2 p = i.uv;
-                // One long, translucent streak with a slanted leading edge and a trailing gradient.
-                float edgeX = p.x - .018 * (1 - p.y);
-                float taper = pow(saturate(1 - p.x), .65);
-                float interior = step(.14, p.y) * step(p.y, .86) * step(0, edgeX);
-                float scan = lerp(.65, 1, step(.3, frac(p.y * 20)));
-                float rimDistance = abs(abs(p.y - .5) - .36);
-                float rim = exp(-rimDistance * rimDistance / .00012) * step(0, edgeX);
-                float leading = exp(-edgeX * edgeX / .000008) * step(.10, p.y) * step(p.y, .90);
-                float halo = exp(-edgeX * edgeX / .00008) * step(.08, p.y) * step(p.y, .92);
-                float alpha = saturate((interior * .18 * scan + rim * .52) * taper + leading * .9 + halo * .12);
-                fixed4 result = fixed4(lerp(i.color.rgb, float3(1,.72,.66), leading * .8), i.color.a * alpha);
+                // A single diagonal cut at the front, with a narrow fade into the tail.
+                float front = p.x - .013 * (1 - p.y);
+                float tail = saturate(1 - p.x);
+                float halfHeight = lerp(.07, .43, tail);
+                float edge = abs(p.y - .5) - halfHeight;
+                float frontAA = max(fwidth(front), .0001);
+                float edgeAA = max(fwidth(edge), .0001);
+                float coverage = smoothstep(-frontAA, frontAA, front) * (1 - smoothstep(-edgeAA, edgeAA, edge));
+                fixed4 result = fixed4(i.color.rgb, i.color.a * coverage * tail * tail);
                 #ifdef UNITY_UI_CLIP_RECT
                 result.a *= UnityGet2DClipping(i.local.xy, _ClipRect);
                 #endif

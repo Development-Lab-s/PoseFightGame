@@ -37,6 +37,6 @@ Material:
     - _StencilWriteMask: 255
     - _UseUIAlphaClip: 0
     m_Colors:
-    - _Color: {r: 1, g: 0.16, b: 0.23, a: 1}
+    - _Color: {r: 0.82, g: 0.22, b: 0.15, a: 0.48}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
