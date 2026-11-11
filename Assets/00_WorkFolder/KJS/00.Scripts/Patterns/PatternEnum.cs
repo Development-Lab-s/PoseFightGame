@@ -4,6 +4,6 @@
     {
         PUNCH,
         JUMP,
-        CROUCH,
+        CRUNCH,
     }
 }
