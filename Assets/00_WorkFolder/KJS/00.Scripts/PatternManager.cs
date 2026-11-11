@@ -55,7 +55,7 @@ namespace _00_WorkFolder.KJS._00.Scripts
             
             if (Keyboard.current.eKey.wasPressedThisFrame)
             {
-                StartGame();
+                StartGame().Forget();
             }
         }
 
