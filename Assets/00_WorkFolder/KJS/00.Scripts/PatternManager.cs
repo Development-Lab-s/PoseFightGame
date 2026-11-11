@@ -8,12 +8,16 @@ using UnityEngine.InputSystem;
 
 namespace _00_WorkFolder.KJS._00.Scripts
 {
+    
+    
+    [DisallowMultipleComponent]
     public sealed class PatternManager : MonoBehaviour
     {
         public static PatternManager Instance;
         public int Score { get; private set; }
         
         [SerializeField]private List<PatternEnum> _patternEnums;
+        
         private AbstractPattern CurrentPattern{get ; set;}
         
         [field: Header("Events")]
