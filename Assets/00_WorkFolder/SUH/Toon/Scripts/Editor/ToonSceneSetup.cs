@@ -28,6 +28,8 @@ namespace PoseFight.Toon.Editor
         static readonly string[] EmissionTexProps = { "_EmissionMap", "emissiveTexture", "_EmissiveColorMap" };
         static readonly string[] EmissionColorProps = { "_EmissionColor", "emissiveFactor", "_EmissiveColor" };
         static readonly string[] SkipShaderTokens = { "TextMeshPro", "Sprites/", "Particles", "Skybox", "UI/", "PoseFight/" };
+        // Source materials kept as-is (logos / banners should not get toon shading). Matched by name prefix.
+        static readonly string[] KeepOriginalMaterialPrefixes = { "Banner" };
 
         // One-shot auto apply: if this file exists after a script reload, the toon look is applied
         // to the open scene (only when it is the toon scene) and the file is deleted.
@@ -246,6 +248,12 @@ namespace PoseFight.Toon.Editor
                         Material src = mats[i];
                         if (src == null) continue;
                         if (src.shader == toonShader) src = ResolveSource(src) ?? src;
+                        if (src.shader != toonShader && KeepOriginal(src))
+                        {
+                            // Restore the original material if an earlier run converted it.
+                            if (mats[i] != src) { mats[i] = src; changed = true; }
+                            continue;
+                        }
                         if (src.shader == toonShader || IsSkipped(src)) continue;
                         mats[i] = GetOrCreateToonMaterial(src, toonShader, isCharacter, cache);
                         changed = true;
@@ -276,6 +284,13 @@ namespace PoseFight.Toon.Editor
             string n = m.shader.name;
             foreach (string token in SkipShaderTokens)
                 if (n.Contains(token)) return true;
+            return false;
+        }
+
+        static bool KeepOriginal(Material m)
+        {
+            foreach (string prefix in KeepOriginalMaterialPrefixes)
+                if (m.name.StartsWith(prefix)) return true;
             return false;
         }
 

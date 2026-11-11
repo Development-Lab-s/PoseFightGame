@@ -42,6 +42,7 @@ Material:
     - _Cull: 0
     - _Cutoff: 0.3
     - _LightIntensity: 1
+    - _MaxLightIntensity: 1
     - _MidToneStrength: 0.1
     - _MidToneThreshold: 0.55
     - _OutlineAlbedoTint: 0.25
@@ -58,6 +59,7 @@ Material:
     - _SpecularIntensity: 0
     - _SpecularSize: 0.12
     - _SpecularSoftness: 0.02
+    - _UVChannel: 0
     m_Colors:
     - _BaseColor: {r: 1, g: 0.98047775, b: 0, a: 1}
     - _EmissionColor: {r: 18.164824, g: 18.164824, b: 18.164824, a: 1}
