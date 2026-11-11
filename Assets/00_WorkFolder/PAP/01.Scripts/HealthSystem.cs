@@ -1,14 +1,14 @@
-﻿using System;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.UI;
 
 namespace _00_WorkFolder.PAP._01.Scripts
 {
     public class HealthSystem : MonoBehaviour, IDamageable
     {
         [field:SerializeField] public int MaxHealth { get; private set; }
-        public UnityEvent<int, int> OnTakeDamaged;
+        public UnityEvent<int, int> OnHealthBarChanged;
+        public UnityEvent OnTakeDamaged;
+        public UnityEvent<int> OnPlayerHit = new UnityEvent<int>();
         private int _health;
 
         private void Start()
@@ -19,23 +19,29 @@ namespace _00_WorkFolder.PAP._01.Scripts
         public void Initialize()
         {
             _health = MaxHealth/2;
-            OnTakeDamaged.Invoke(_health, MaxHealth);
+            OnHealthBarChanged?.Invoke(_health, MaxHealth);
         }
 
         public void TakeEnemyDamage(int heal)
         {
+            int previousHealth = _health;
             _health = Mathf.Clamp(_health - heal, 0, MaxHealth);
-            OnTakeDamaged?.Invoke(_health, MaxHealth);
+            int damageTaken = previousHealth - _health;
+            OnHealthBarChanged?.Invoke(_health, MaxHealth);
+            if (damageTaken > 0)
+                OnPlayerHit?.Invoke(damageTaken);
+            OnTakeDamaged?.Invoke();
             if (_health <= 0)
             {
                 Debug.Log("패배");
             }
         }
-        
+
         public void TakeDamage(int damage)
         {
             _health = Mathf.Clamp(_health + damage, 0, MaxHealth);
-            OnTakeDamaged?.Invoke(_health, MaxHealth);
+            OnHealthBarChanged?.Invoke(_health, MaxHealth);
+            OnTakeDamaged?.Invoke();
 
             if (_health >= MaxHealth)
             {
