@@ -15,6 +15,9 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
         [SerializeField] private MMF_Player feedbackPlayer;
         [SerializeField] private AttackWarning attackWarning;
 
+        [Header("Settings")] 
+        [SerializeField] private EnemyMovePositions enemyPositionHandler;
+
         private Animator _animator;
         private EnemyAnimationTrigger _enemyAnimation;
 
@@ -75,9 +78,9 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
 
         private void Patrol()
         {
-            Vector3 targetPos = transform.position + new Vector3(Random.Range(-5f,5f), 0, Random.Range(-5f,5f));
+            Vector3 targetPos = enemyPositionHandler.GetNextPoint().position;
             Vector3 dir = (targetPos - transform.position);
-            transform.DORotate(Quaternion.LookRotation(dir).eulerAngles, 0.7f, RotateMode.Fast);
+            transform.DORotate(Quaternion.LookRotation(dir).eulerAngles, 0.7f);
             transform.DOMove(targetPos, (targetPos - transform.position).magnitude).OnComplete(Patrol).SetEase(Ease.Linear);
         }
     }
