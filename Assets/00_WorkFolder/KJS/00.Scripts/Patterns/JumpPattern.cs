@@ -1,19 +1,22 @@
-﻿using UnityEngine;
+using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace _00_WorkFolder.KJS._00.Scripts.Patterns
 {
+    [Serializable]
     public class JumpPattern : AbstractPattern
     {
-        public JumpPattern(GameObject patternObject)
+        public override bool Apply(DG.Tweening.Sequence sequence, PatternViews views)
         {
-            PatternObject = patternObject;
+            return views.ShowJumpWarning(sequence, DurationSecond, DeclineSecond);
         }
-
-        public override void Apply()
+ 
+        public override void ApplyTiming()
         {
-            Vector3 pos = new Vector3(0, 0, 0);
-            CurrentObject = Object.Instantiate(PatternObject, pos, Quaternion.identity);
-            Timing = Time.time;
+            timing = Time.time;
         }
     }
 }

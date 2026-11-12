@@ -1,20 +1,25 @@
-﻿using _00_WorkFolder.KJS._00.Scripts.Patterns;
+using System;
+using System.Threading;
+using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
-namespace _00_WorkFolder.KJS._00.Scripts
+namespace _00_WorkFolder.KJS._00.Scripts.Patterns
 {
+    [Serializable]
     public class PunchPattern : AbstractPattern
     {
-        public PunchPattern(GameObject patternObject)
+        public override bool Apply(DG.Tweening.Sequence sequence, PatternViews views)
         {
-            this.PatternObject = patternObject;
+            return views.ShowPunch(sequence, DurationSecond);
         }
 
-        public override void Apply()
+        public override bool MissOnTimeout => true;
+
+        public override void ApplyTiming()
         {
-            Vector3 pos = new Vector3(0, 0, 0);
-            CurrentObject = Object.Instantiate(PatternObject, pos, Quaternion.identity);
-            Timing = Time.time;
+            timing = Time.time;
         }
         
     }
