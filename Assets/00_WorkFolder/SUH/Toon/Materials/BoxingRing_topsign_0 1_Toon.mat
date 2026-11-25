@@ -41,6 +41,8 @@ Material:
     - _AmbientStrength: 1
     - _Cull: 0
     - _Cutoff: 0
+    - _EmissionFogResist: 0.26
+    - _EmissionThreshold: 0
     - _LightIntensity: 1
     - _MaxLightIntensity: 1
     - _MidToneStrength: 0.1
@@ -65,7 +67,7 @@ Material:
     - _EmissionColor: {r: 24.251463, g: 24.251463, b: 24.251463, a: 1}
     - _OutlineColor: {r: 0.079999976, g: 0.059999965, b: 0.09999997, a: 1}
     - _RimColor: {r: 1, g: 0.95, b: 0.9, a: 1}
-    - _ShadeColor: {r: 0.66, g: 0.62, b: 0.8, a: 1}
+    - _ShadeColor: {r: 0.42, g: 0.4, b: 0.55, a: 1}
     - _SpecularColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -34,6 +34,8 @@ namespace PoseFight.Toon
         public ClampedIntParameter colorSteps = new ClampedIntParameter(0, 0, 16);
         public ClampedFloatParameter posterizeBlend = new ClampedFloatParameter(0.5f, 0f, 1f);
         public ClampedFloatParameter saturation = new ClampedFloatParameter(1f, 0f, 2f);
+        [Tooltip("Old band-center posterize that lifts dark pixels (bright, flat look). Kept for the toon_2 comparison scene.")]
+        public BoolParameter legacyPosterize = new BoolParameter(false);
 
         public bool IsActive() => intensity.value > 0f;
     }
