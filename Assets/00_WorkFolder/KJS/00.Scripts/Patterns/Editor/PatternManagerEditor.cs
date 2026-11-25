@@ -10,13 +10,11 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
     public sealed class PatternManagerEditor : Editor
     {
         private const string PatternsProperty = "patterns";
-        private static readonly Type[] PrefabConstructorParameters = { typeof(GameObject) };
 
         private static readonly Type[] PatternTypes = TypeCache.GetTypesDerivedFrom<AbstractPattern>()
             .Where(type => !type.IsAbstract && !type.IsGenericType &&
                            type.IsDefined(typeof(SerializableAttribute), false) &&
-                           (type.GetConstructor(PrefabConstructorParameters) != null ||
-                            type.GetConstructor(Type.EmptyTypes) != null))
+                           type.GetConstructor(Type.EmptyTypes) != null)
             .OrderBy(type => type.Name, StringComparer.Ordinal)
             .ToArray();
 
@@ -74,11 +72,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
         private void AddPattern(Type type)
         {
             serializedObject.Update();
-            var prefabConstructor = type.GetConstructor(PrefabConstructorParameters);
-            var prefab = serializedObject.FindProperty("note").objectReferenceValue as GameObject;
-            var instance = prefabConstructor != null
-                ? prefabConstructor.Invoke(new object[] { prefab })
-                : Activator.CreateInstance(type);
+            var instance = Activator.CreateInstance(type);
 
             SerializedProperty patterns = serializedObject.FindProperty(PatternsProperty);
             int index = patterns.arraySize;

@@ -1,8 +1,5 @@
 using System;
-using System.Threading;
-using Cysharp.Threading.Tasks;
 using UnityEngine;
-using Object = UnityEngine.Object;
 
 namespace _00_WorkFolder.KJS._00.Scripts.Patterns
 {
@@ -11,7 +8,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
     {
         public override bool Apply(DG.Tweening.Sequence sequence, PatternViews views)
         {
-            return views.ShowJumpWarning(sequence, DurationSecond, DeclineSecond);
+            return views.ShowJump(sequence, DurationSecond);
         }
  
         public override void ApplyTiming()
