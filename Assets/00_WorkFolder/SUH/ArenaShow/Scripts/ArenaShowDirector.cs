@@ -222,6 +222,7 @@ namespace PoseFight.ArenaShow
 
             IsPlaying = true;
             _startTime = Time.unscaledTime;
+            _skipHold = 0f;
             _seed = UnityEngine.Random.value * 100f;
             SetShowObjects(true);
 
@@ -465,6 +466,7 @@ namespace PoseFight.ArenaShow
                 else
                 {
                     overlay.ShowSkipHint(false);
+                    overlay.SetSkipProgress(0f);
                     overlay.HideLowerThird();
                     overlay.AnimateLetterbox(false, letterboxOutTime);
                 }

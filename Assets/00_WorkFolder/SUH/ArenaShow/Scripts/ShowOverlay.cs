@@ -30,6 +30,8 @@ namespace PoseFight.ArenaShow
         public string skipHint = "길게 눌러 건너뛰기";
         [Tooltip("스킵 게이지 원 지름(px)")]
         public float skipRingSize = 44f;
+        [Tooltip("스킵 게이지 원 이미지 (Radial 360 으로 채워짐). 비우면 런타임에 흰색 링 생성")]
+        public Sprite skipRingSprite;
 
         [Header("로워서드")]
         [Tooltip("왼쪽 여백 / 레터박스 위 여백")]
@@ -129,7 +131,7 @@ namespace PoseFight.ArenaShow
             _skipGroup.alpha = 0f;
             _skipGroup.blocksRaycasts = _skipGroup.interactable = false;
 
-            Sprite ring = MakeRingSprite();
+            Sprite ring = skipRingSprite != null ? skipRingSprite : MakeRingSprite();
             _skipRing = new GameObject("Ring", typeof(RectTransform)).GetComponent<RectTransform>();
             _skipRing.SetParent(grt, false);
             _skipRing.anchorMin = _skipRing.anchorMax = _skipRing.pivot = new Vector2(1, 0.5f);
