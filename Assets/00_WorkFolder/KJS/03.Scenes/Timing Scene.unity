@@ -1588,7 +1588,7 @@ MonoBehaviour:
   patterns:
   - rid: 1183677323677532238
   - rid: 1183677323677532239
-  - rid: 1183677323677532240
+  - rid: 3868748786200215624
   references:
     version: 2
     RefIds:
@@ -1596,7 +1596,7 @@ MonoBehaviour:
       type: {class: PunchPattern, ns: _00_WorkFolder.KJS._00.Scripts.Patterns, asm: Assembly-CSharp}
       data:
         displayName: 
-        <DurationSecond>k__BackingField: 5
+        <DurationSecond>k__BackingField: 1
         <DeclineSecond>k__BackingField: 3
         timing: 0
     - rid: 1183677323677532239
@@ -1606,11 +1606,11 @@ MonoBehaviour:
         <DurationSecond>k__BackingField: 5
         <DeclineSecond>k__BackingField: 3
         timing: 0
-    - rid: 1183677323677532240
-      type: {class: JumpPattern, ns: _00_WorkFolder.KJS._00.Scripts.Patterns, asm: Assembly-CSharp}
+    - rid: 3868748786200215624
+      type: {class: CrunchPattern, ns: _00_WorkFolder.KJS._00.Scripts.Patterns, asm: Assembly-CSharp}
       data:
         displayName: 
-        <DurationSecond>k__BackingField: 5
+        <DurationSecond>k__BackingField: 3
         <DeclineSecond>k__BackingField: 3
         timing: 0
 --- !u!4 &1952961009
@@ -1887,7 +1887,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3d0639115c7044228357a24e908b5bc3, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.Patterns.JumpWarningGraphic
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 0.16, b: 0.22, a: 1}
@@ -1897,6 +1897,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
+  topWarning: 0
 --- !u!1 &2094135710
 GameObject:
   m_ObjectHideFlags: 0
@@ -2090,9 +2091,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3d0639115c7044228357a24e908b5bc3, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.KJS._00.Scripts.Patterns.JumpWarningGraphic
-  topWarning: 1
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 0.16, b: 0.22, a: 1}
   m_RaycastTarget: 0
@@ -2101,6 +2101,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
+  topWarning: 1
 --- !u!1 &2094135810
 GameObject:
   m_ObjectHideFlags: 0
