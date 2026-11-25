@@ -26,6 +26,7 @@ Shader "Hidden/PoseFight/ToonPostProcess"
             float4 _ToonOutlineColor;    // rgb: color, a: opacity
             float4 _ToonColorParams;     // x: color steps, y: posterize blend, z: saturation, w: intensity
             float4 _ToonTexel;           // xy: 1 / target size, zw: target size
+            float _ToonPosterizeMode;    // 0: round (keeps blacks), 1: legacy band-center (lifts darks)
 
             bool IsSky(float rawDepth)
             {
@@ -83,8 +84,13 @@ Shader "Hidden/PoseFight/ToonPostProcess"
                 if (steps < 1.5) return color;
                 half lum = max(Luminance(color), 1e-4);
                 // Compress HDR -> [0,1), quantize, expand back.
+                // Round to the nearest band so the darkest band is pure black: the old
+                // band-center quantize lifted near-black pixels ~18x, turning shadows into
+                // bright saturated color (flat "plastic" look, no darkness).
                 half c = lum / (1.0 + lum);
-                half q = (floor(c * steps) + 0.5) / steps;
+                half q = (_ToonPosterizeMode > 0.5)
+                    ? (floor(c * steps) + 0.5) / steps
+                    : floor(c * steps + 0.5) / steps;
                 q = min(q, 0.995);
                 half newLum = q / (1.0 - q);
                 return color * (newLum / lum);

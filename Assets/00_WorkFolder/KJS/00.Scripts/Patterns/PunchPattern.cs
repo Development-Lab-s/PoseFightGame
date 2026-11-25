@@ -1,9 +1,5 @@
 using System;
-using System.Threading;
-using Cysharp.Threading.Tasks;
-using DG.Tweening;
 using UnityEngine;
-using Object = UnityEngine.Object;
 
 namespace _00_WorkFolder.KJS._00.Scripts.Patterns
 {
