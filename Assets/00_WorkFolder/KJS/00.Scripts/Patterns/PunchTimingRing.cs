@@ -12,6 +12,8 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
             const float thickness = 4f;
             mesh.Clear();
 
+            
+
             Rect rect = GetPixelAdjustedRect();
             float radius = Mathf.Min(rect.width, rect.height) * 0.5f;
             float innerRadius = Mathf.Max(0f, radius - thickness);

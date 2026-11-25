@@ -1589,6 +1589,7 @@ MonoBehaviour:
   - rid: 1183677323677532238
   - rid: 1183677323677532239
   - rid: 1183677323677532240
+  - rid: 1183677618114265156
   references:
     version: 2
     RefIds:
@@ -1612,6 +1613,13 @@ MonoBehaviour:
         displayName: 
         <DurationSecond>k__BackingField: 5
         <DeclineSecond>k__BackingField: 3
+        timing: 0
+    - rid: 1183677618114265156
+      type: {class: CrunchPattern, ns: _00_WorkFolder.KJS._00.Scripts.Patterns, asm: Assembly-CSharp}
+      data:
+        displayName: 
+        <DurationSecond>k__BackingField: 0
+        <DeclineSecond>k__BackingField: 0
         timing: 0
 --- !u!4 &1952961009
 Transform:

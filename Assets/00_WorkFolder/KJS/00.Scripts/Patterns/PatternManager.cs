@@ -49,6 +49,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
             if (Instance == null)
             {
                 Instance = this;
+
             }
             else
             {
