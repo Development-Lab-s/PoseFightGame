@@ -1,7 +1,6 @@
 // Copyright (c) 2023 homuler. Derived from the MIT-licensed MediaPipe sample.
 using System;
 using System.Collections;
-using System.Text;
 using Mediapipe.Tasks.Core;
 using Mediapipe.Tasks.Vision.PoseLandmarker;
 using Mediapipe.Unity;
@@ -41,11 +40,6 @@ namespace Mori.PoseDetection
     private TextureFramePool _frames;
     private Coroutine _routine;
     private long _lastSubmittedTimestamp = -1;
-    
-    [SerializeField] private bool _debugPose = true;
-    [SerializeField] private bool _debugFullBody;
-    private long _lastDebugTimestamp = -1;
-    private long _lastBodyLogTimestamp = -1;
 
     public override void Play()
     {
@@ -88,8 +82,6 @@ namespace Mori.PoseDetection
       _pendingResult = default;
       _publishedResult = default;
       LatestTimestamp = -1;
-      _lastDebugTimestamp = -1;
-      _lastBodyLogTimestamp = -1;
       Catalog.Reset();
       if (source != null) SourceStopped?.Invoke();
     }
@@ -186,67 +178,8 @@ namespace Mori.PoseDetection
       }
 
       bool mirrored = Source?.isFrontFacing == true;
-      ElbowAngle(_publishedResult, LatestTimestamp, mirrored);
       Catalog.Evaluate(_publishedResult, LatestTimestamp, mirrored);
-      if (_debugFullBody) LogFullBody(_publishedResult, LatestTimestamp, mirrored);
       ResultReceived?.Invoke(_publishedResult, LatestTimestamp);
-    }
-
-    private void LogFullBody(PoseLandmarkerResult result, long timestamp, bool mirrored)
-    {
-      if (_lastBodyLogTimestamp >= 0 && timestamp - _lastBodyLogTimestamp < 67) return;
-      _lastBodyLogTimestamp = timestamp;
-
-      var poses = result.poseWorldLandmarks;
-      var joints = poses != null && poses.Count > 0 ? poses[0].landmarks : null;
-      if (joints == null || joints.Count == 0) return;
-
-      var log = new StringBuilder(1800).Append($"[PoseBody] t={timestamp} ms");
-      int leftOffset = mirrored ? 1 : 0;
-      int rightOffset = 1 - leftOffset;
-      if (PoseCatalog.TryGetPoint(joints, 11 + leftOffset, out var leftShoulder) &&
-          PoseCatalog.TryGetPoint(joints, 11 + rightOffset, out var rightShoulder))
-      {
-        float width = Vector3.Distance(leftShoulder, rightShoulder);
-        if (width > 0.001f)
-        {
-          if (PoseCatalog.TryGetPoint(joints, 15 + leftOffset, out var leftWrist, PoseCatalog.PunchMinWristVisibility))
-            log.Append($" L depth={(leftShoulder.z - leftWrist.z) / width:F2} reach={Vector3.Distance(leftShoulder, leftWrist) / width:F2}");
-          if (PoseCatalog.TryGetPoint(joints, 15 + rightOffset, out var rightWrist, PoseCatalog.PunchMinWristVisibility))
-            log.Append($" R depth={(rightShoulder.z - rightWrist.z) / width:F2} reach={Vector3.Distance(rightShoulder, rightWrist) / width:F2}");
-        }
-      }
-
-      for (int i = 0; i < joints.Count; i++)
-      {
-        var joint = joints[i];
-        log.Append($"\n{i:D2} x={joint.x:F3} y={joint.y:F3} z={joint.z:F3} visibility={joint.visibility:F2}");
-      }
-      Debug.Log(log.ToString(), this);
-    }
-
-    private void ElbowAngle(PoseLandmarkerResult result, long timestamp, bool mirrored)
-    {
-      if (!_debugPose || (_lastDebugTimestamp >= 0 && timestamp - _lastDebugTimestamp < 500))
-        return;
-
-      var poses = result.poseWorldLandmarks;
-      if (poses == null || poses.Count == 0)
-        return;
-
-      var joints = poses[0].landmarks;
-      int leftOffset = mirrored ? 1 : 0;
-      if (!PoseCatalog.TryGetPoint(joints, 11 + leftOffset, out var shoulder) ||
-          !PoseCatalog.TryGetPoint(joints, 13 + leftOffset, out var elbow) ||
-          !PoseCatalog.TryGetPoint(joints, 15 + leftOffset, out var wrist))
-        return;
-
-      var upperArm = shoulder - elbow;
-      var forearm = wrist - elbow;
-
-      float angle = Vector3.Angle(upperArm, forearm);
-      _lastDebugTimestamp = timestamp;
-      Debug.Log($"팔꿈치 각도={angle:F1}°");
     }
   }
 }

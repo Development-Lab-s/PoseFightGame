@@ -31,15 +31,15 @@ namespace Mori.PoseDetection
     internal const float MinVisibility = 0.5f;
     internal const float GuardEnterAngle = 110f;
     internal const float GuardExitAngle = 125f;
-    internal const float GuardEnterDistance = 0.85f;
+    internal const float GuardEnterDistance = 0.95f;
     internal const float GuardExitDistance = 1.05f;
-    private const float GuardEnterMaxForward = 0.40f;
-    private const float GuardExitMaxForward = 0.48f;
+    private const float GuardEnterMaxFaceDepth = 0.50f;
+    private const float GuardExitMaxFaceDepth = 0.60f;
     internal const float PunchMinWristVisibility = 0.30f;
     internal const float PunchMinForwardReach = 0.25f;
-    internal const float PunchMinForwardChange = 0.18f;
+    internal const float PunchMinForwardChange = 0.10f;
     internal const float PunchMinReachChange = 0.22f;
-    internal const float PunchMinArmExtension = 0.88f;
+    internal const float PunchMinArmExtension = 0.85f;
     private const float PunchFallbackReach = 1.15f;
     private const float PunchReturnMargin = 0.08f;
     internal const long PunchWindowMs = 350;
@@ -48,7 +48,7 @@ namespace Mori.PoseDetection
     private const int CalibrationMinSamples = 8;
     private const float SlipEnter = 0.40f;
     private const float SlipExit = 0.22f;
-    private const float DuckEnter = 0.55f;
+    private const float DuckEnter = 0.45f;
     private const float DuckExit = 0.28f;
 
     private sealed class ArmState
@@ -265,8 +265,8 @@ namespace Mori.PoseDetection
       if (punch || !nose.HasValue) return punch;
 
       bool wasGuarding = (HeldPoses & guardAction) != 0;
-      float guardMaxForward = wasGuarding ? GuardExitMaxForward : GuardEnterMaxForward;
-      if (forwardReach > guardMaxForward) return false;
+      float guardMaxFaceDepth = wasGuarding ? GuardExitMaxFaceDepth : GuardEnterMaxFaceDepth;
+      if (nose.Value.z - wrist.z > guardMaxFaceDepth * shoulderWidth) return false;
 
       float angle = Vector3.Angle(upperArm, forearm);
       float guardAngle = wasGuarding ? GuardExitAngle : GuardEnterAngle;
