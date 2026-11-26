@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
-using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -24,16 +23,8 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
         [SerializeField]private float goodTiming = 1f;
         [SerializeField]private float badTiming = 2f;
         
-        [Header("Objects")]
-        [SerializeField]private RectTransform note;
-        [SerializeField]private TextMeshProUGUI leftTimeText;
-        [SerializeField]private RectTransform startPlace;
-        [SerializeField]private RectTransform endPlace;
-        [SerializeField] private RectTransform judgeScale;
-
-        [Header("Punch UI")]
-        [SerializeField] private RectTransform punchTarget;
-        [SerializeField] private RectTransform punchApproach;
+        [Header("Pattern UI")]
+        [SerializeField] private Transform patternImages;
         
         private PatternViews _views;
         private bool _noteStarted;
@@ -49,6 +40,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
             if (Instance == null)
             {
                 Instance = this;
+
             }
             else
             {
@@ -58,30 +50,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
 
         private void Start()
         {
-            // Recover the bindings from the existing scene hierarchy if the Inspector references are missing.
-            Transform movingNoteRoot = transform.Find("Canvas/PunchBar");
-            if (movingNoteRoot != null)
-            {
-                if (note == null) note = movingNoteRoot.Find("Note") as RectTransform;
-                if (startPlace == null) startPlace = movingNoteRoot.Find("StartPlace") as RectTransform;
-                if (endPlace == null) endPlace = movingNoteRoot.Find("EndPlace") as RectTransform;
-                if (judgeScale == null) judgeScale = movingNoteRoot.Find("JudgeScale") as RectTransform;
-            }
-
-            if (leftTimeText == null && note != null)
-            {
-                leftTimeText = note.GetComponentInChildren<TextMeshProUGUI>(true);
-            }
-            if (punchTarget == null) punchTarget = transform.Find("Canvas/Punch Target") as RectTransform;
-            if (punchApproach == null && punchTarget != null)
-            {
-                punchApproach = punchTarget.Find("Punch Approach") as RectTransform;
-            }
-
-            var jumpWarning = transform.Find("Canvas/Jump Warning")?.GetComponent<JumpWarningGraphic>();
-            var crunchWarning = transform.Find("Canvas/Crunch Warning")?.GetComponent<JumpWarningGraphic>();
-            _views = new PatternViews(note, leftTimeText, startPlace, endPlace, judgeScale,
-                punchTarget, punchApproach, jumpWarning, crunchWarning, movingNoteRoot);
+            _views = new PatternViews(patternImages);
         }
 
         private void Update()
