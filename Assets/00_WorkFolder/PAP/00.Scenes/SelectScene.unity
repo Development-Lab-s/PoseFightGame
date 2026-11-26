@@ -1279,6 +1279,8 @@ GameObject:
   m_Component:
   - component: {fileID: 245822539}
   - component: {fileID: 245822540}
+  - component: {fileID: 245822541}
+  - component: {fileID: 245822542}
   m_Layer: 0
   m_Name: Normal
   m_TagString: Untagged
@@ -1325,6 +1327,32 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 7.2, y: 3.3, z: 7.2}
   m_Center: {x: 0, y: 1.52, z: 0}
+--- !u!114 &245822541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 245822538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f40fb7341118854b88aee18568ddda4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._01.Scripts.SelectScene.ClickEventZone
+--- !u!114 &245822542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 245822538}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e2b9acbb7af2d44b81a22f90ffdbf24, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._01.Scripts.SelectScene.Stage.MapStage
+  selectedObject: {fileID: 590192111}
+  unselectedObject: {fileID: 125746250}
 --- !u!1 &265766359
 GameObject:
   m_ObjectHideFlags: 0
@@ -1372,7 +1400,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4291869869
+    rgba: 4292330936
   m_fontColor: {r: 0.72156864, g: 0.77254903, b: 0.84313726, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -1509,7 +1537,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4292407551
+    rgba: 4292080498
   m_fontColor: {r: 0.44705883, g: 0.9529412, b: 0.827451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -3868,6 +3896,7 @@ GameObject:
   - component: {fileID: 841615662}
   - component: {fileID: 841615665}
   - component: {fileID: 841615666}
+  - component: {fileID: 841615667}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -4007,6 +4036,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._01.Scripts.SelectScene.CameraController
   currentTrm: {fileID: 1076312883}
+--- !u!114 &841615667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 841615661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c49b4cc203aa6414fae5c798d1d0e7d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.PhysicsRaycaster
+  m_EventMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_MaxRayIntersections: 0
 --- !u!1 &847544692
 GameObject:
   m_ObjectHideFlags: 0
@@ -4744,6 +4789,50 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1060986779}
   m_CullTransparentMesh: 1
+--- !u!1 &1068502187
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1068502189}
+  - component: {fileID: 1068502188}
+  m_Layer: 0
+  m_Name: MainSelectSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1068502188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1068502187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 874c38cb0eebb8c4389195f1329661ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._01.Scripts.SelectScene.SelectStageHandler
+--- !u!4 &1068502189
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1068502187}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -5.90204, y: 3.17, z: -0.81921}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1076312882
 GameObject:
   m_ObjectHideFlags: 0
@@ -6111,7 +6200,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4283926783
+    rgba: 4292080498
   m_fontColor: {r: 0.44705883, g: 0.9529412, b: 0.827451, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -6987,3 +7076,4 @@ SceneRoots:
   - {fileID: 847721661}
   - {fileID: 1963307848}
   - {fileID: 645797365}
+  - {fileID: 1068502189}
