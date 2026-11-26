@@ -25,7 +25,7 @@
       "hash": "a77a1b4a89824fb6df293099de3060daf2a432c1"
     },
     "com.github.homuler.mediapipe": {
-      "version": "file:C:/Users/hyunm/Downloads/com.github.homuler.mediapipe-0.16.3.tgz",
+      "version": "file:../ThirdParty/com.github.homuler.mediapipe-0.16.3.tgz",
       "depth": 0,
       "source": "local-tarball",
       "dependencies": {
