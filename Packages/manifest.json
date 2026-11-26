@@ -2,7 +2,7 @@
   "dependencies": {
     "com.coplaydev.unity-mcp": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main",
     "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",
-    "com.github.homuler.mediapipe": "file:C:/Users/hyunm/Downloads/com.github.homuler.mediapipe-0.16.3.tgz",
+    "com.github.homuler.mediapipe": "file:../ThirdParty/com.github.homuler.mediapipe-0.16.3.tgz",
     "com.unity.ai.navigation": "2.0.12",
     "com.unity.cinemachine": "3.1.7",
     "com.unity.cloud.gltfast": "6.20.0",

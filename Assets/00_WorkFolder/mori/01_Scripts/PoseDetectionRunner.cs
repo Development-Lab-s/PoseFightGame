@@ -30,6 +30,9 @@ namespace Mori.PoseDetection
     public long LatestTimestamp { get; private set; } = -1;
     public PoseCatalog Catalog { get; } = new PoseCatalog();
 
+    internal double SecondsSinceFrame(long timestamp)
+      => Math.Max(0L, GetCurrentTimestampMillisec() - timestamp) / 1000.0;
+
     private readonly object _resultLock = new object();
     private PoseLandmarkerResult _pendingResult;
     private PoseLandmarkerResult _publishedResult;
@@ -138,6 +141,7 @@ namespace Mori.PoseDetection
           yield return waitForFrame;
           continue;
         }
+        var timestamp = Math.Max(GetCurrentTimestampMillisec(), _lastSubmittedTimestamp + 1);
         request = frame.ReadTextureAsync(Source.GetCurrentTexture(), transformOptions.flipHorizontally, transformOptions.flipVertically);
         yield return waitForReadback;
         if (request.hasError)
@@ -148,7 +152,6 @@ namespace Mori.PoseDetection
         }
         using var image = frame.BuildCPUImage();
         frame.Release();
-        var timestamp = Math.Max(GetCurrentTimestampMillisec(), _lastSubmittedTimestamp + 1);
         _task.DetectAsync(image, timestamp, processingOptions);
         _lastSubmittedTimestamp = timestamp;
       }
