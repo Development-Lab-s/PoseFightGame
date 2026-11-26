@@ -9,7 +9,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
     {
         public override bool Apply(DG.Tweening.Sequence sequence, PatternViews views)
         {
-            return views.ShowCrunchWarning(sequence, DurationSecond, DeclineSecond);
+            return views.ShowCrunch(sequence, DurationSecond);
         }
  
         public override void ApplyTiming()

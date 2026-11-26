@@ -11,11 +11,7 @@ namespace Mori.PoseDetection
     [SerializeField] private PoseDetectionRunner _runner;
     [SerializeField] private Screen _screen;
     [SerializeField] private MultiPoseLandmarkListAnnotation _annotations;
-    [SerializeField] private bool _showDebugGuides = true;
-
-    private static readonly Color SlipGuideColor = new Color(0f, 0.85f, 1f, 0.9f);
-    private static readonly Color DuckGuideColor = new Color(1f, 0.65f, 0.1f, 0.9f);
-    private GameObject _debugGuides;
+    private GameObject _calibrationPrompt;
 
     private void OnEnable()
     {
@@ -54,23 +50,7 @@ namespace Mori.PoseDetection
       }
       _annotations.isMirrored = false;
 
-      if (_debugGuides == null)
-      {
-        var guides = new GameObject("DebugGuides", typeof(RectTransform));
-        guides.layer = rect.gameObject.layer;
-        var guideRect = (RectTransform)guides.transform;
-        guideRect.SetParent(rect, false);
-        guideRect.anchorMin = Vector2.zero;
-        guideRect.anchorMax = Vector2.one;
-        guideRect.offsetMin = Vector2.zero;
-        guideRect.offsetMax = Vector2.zero;
-        CreateGuide(guideRect, "ScreenLeftSlipGuide", PoseCatalog.ScreenLeftSlipX, true, SlipGuideColor);
-        CreateGuide(guideRect, "ScreenRightSlipGuide", PoseCatalog.ScreenRightSlipX, true, SlipGuideColor);
-        CreateGuide(guideRect, "DuckGuide", 1f - PoseCatalog.DuckY, false, DuckGuideColor);
-        _debugGuides = guides;
-      }
-
-      UpdateGuideVisibility();
+      if (_calibrationPrompt == null) _calibrationPrompt = CreateCalibrationPrompt(rect);
     }
 
     private void Draw(PoseLandmarkerResult result, long timestamp)
@@ -80,33 +60,35 @@ namespace Mori.PoseDetection
 
     private void Clear()
     {
-      if (_debugGuides != null) _debugGuides.SetActive(false);
-      Draw(default, 0);
+      if (_calibrationPrompt != null) _calibrationPrompt.SetActive(false);
+      if (_annotations != null) _annotations.Draw(default(PoseLandmarkerResult).poseLandmarks, false);
     }
 
-    private void LateUpdate() => UpdateGuideVisibility();
-
-    private void UpdateGuideVisibility()
+    private void LateUpdate()
     {
-      if (_debugGuides == null) return;
-      bool visible = _showDebugGuides && _runner != null && _runner.Source?.isPrepared == true;
-      if (_debugGuides.activeSelf != visible) _debugGuides.SetActive(visible);
+      if (_calibrationPrompt == null || _runner == null) return;
+      bool showPrompt = _runner.Source?.isPrepared == true && !_runner.Catalog.IsCalibrated;
+      if (_calibrationPrompt.activeSelf != showPrompt) _calibrationPrompt.SetActive(showPrompt);
     }
 
-    private static void CreateGuide(RectTransform layer, string name, float position, bool vertical, Color color)
+    private static GameObject CreateCalibrationPrompt(RectTransform layer)
     {
-      var guide = new GameObject(name, typeof(RectTransform), typeof(UnityEngine.UI.Image));
-      guide.layer = layer.gameObject.layer;
-      guide.transform.SetParent(layer, false);
-      var image = guide.GetComponent<UnityEngine.UI.Image>();
-      image.raycastTarget = false;
-      image.color = color;
-
-      var rect = image.rectTransform;
-      rect.anchorMin = vertical ? new Vector2(position, 0f) : new Vector2(0f, position);
-      rect.anchorMax = vertical ? new Vector2(position, 1f) : new Vector2(1f, position);
-      rect.anchoredPosition = Vector2.zero;
-      rect.sizeDelta = vertical ? new Vector2(3f, 0f) : new Vector2(0f, 3f);
+      var prompt = new GameObject("CalibrationPrompt", typeof(RectTransform), typeof(TMPro.TextMeshProUGUI));
+      prompt.layer = layer.gameObject.layer;
+      var text = prompt.GetComponent<TMPro.TextMeshProUGUI>();
+      var rect = text.rectTransform;
+      rect.SetParent(layer, false);
+      rect.anchorMin = new Vector2(0.12f, 0.84f);
+      rect.anchorMax = new Vector2(0.88f, 0.96f);
+      rect.offsetMin = Vector2.zero;
+      rect.offsetMax = Vector2.zero;
+      text.alignment = TMPro.TextAlignmentOptions.Center;
+      text.enableAutoSizing = true;
+      text.fontSizeMin = 10f;
+      text.fontSizeMax = 28f;
+      text.raycastTarget = false;
+      text.text = "Raise both hands and hold for 1 second";
+      return prompt;
     }
   }
 }
