@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using _00_WorkFolder.JUN.Script.Music;
@@ -15,7 +14,12 @@ public sealed class SnapPatternMarkers : MarkerAction
         if (!markers.OfType<PatternMarker>().Any())
             return ActionValidity.NotApplicable;
 
-        return GetMusicData() != null ? ActionValidity.Valid : ActionValidity.Invalid;
+        if (GetMusicData() != null)
+        {
+            return ActionValidity.Valid;
+        }
+
+        return ActionValidity.Invalid;
     }
 
     public override bool Execute(IEnumerable<IMarker> markers)
@@ -29,15 +33,7 @@ public sealed class SnapPatternMarkers : MarkerAction
 
         foreach (PatternMarker marker in selectedMarkers)
         {
-            double beat = musicData.SongTimeToBeat(marker.time);
-            double nearestHalfBeat = Math.Round(beat * 2.0, MidpointRounding.AwayFromZero) / 2.0;
-            double snappedTime = musicData.BeatToSongTime(nearestHalfBeat);
-
-            // Timeline times begin at zero. Advance to the first available grid point.
-            if (snappedTime < 0.0)
-                snappedTime = musicData.BeatToSongTime(nearestHalfBeat + 0.5);
-
-            marker.time = snappedTime;
+            marker.time = musicData.SnapToHalfBeat(marker.time);
             EditorUtility.SetDirty(marker);
         }
 
@@ -56,8 +52,7 @@ public sealed class SnapPatternMarkers : MarkerAction
         if (data == null)
             return null;
 
-        TimelineAsset timeline = data.Timeline;
-        bool matchesOpenTimeline = timeline != null && timeline == TimelineEditor.inspectedAsset;
-        return matchesOpenTimeline && data.BPM > 0.0 ? data : null;
+        var timeline = TimelineEditor.inspectedAsset;
+        return timeline != null && timeline == data.Timeline && data.BPM > 0.0 ? data : null;
     }
 }

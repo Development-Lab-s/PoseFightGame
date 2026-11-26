@@ -9,5 +9,7 @@ namespace _00_WorkFolder.JUN.Script.Music
         [SerializeField] private PoseAction _requiredPoses;
 
         public PoseAction RequiredPoses => _requiredPoses;
+
+        public bool AcceptsPose(PoseAction pose) => (_requiredPoses & pose) != 0;
     }
 }

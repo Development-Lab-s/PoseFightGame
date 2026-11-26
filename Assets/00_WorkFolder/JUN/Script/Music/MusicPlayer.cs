@@ -20,7 +20,7 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
 
     private const double PoseResultGrace = 0.15;
     private const PoseAction PunchActions = PoseAction.LeftPunch | PoseAction.RightPunch;
-    private readonly List<PatternMarker> _pending = new List<PatternMarker>();
+    private readonly List<PatternMarker> _pending = new();
     private PlayableDirector _director;
     private bool _waitingForCalibration;
     private Vector3 _punchApproachStartScale;
@@ -31,8 +31,8 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
 
     public enum TimingGrade { Miss, Good, Perfect }
 
-    // Use this player's Start or Play to begin playback.
     private void Reset() => GetComponent<PlayableDirector>().playOnAwake = false;
+
     private void Awake()
     {
         _director = GetComponent<PlayableDirector>();
@@ -56,8 +56,7 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
 
     private void Start()
     {
-        if (_playOnStart && _musicData != null)
-            Play();
+        if (_playOnStart && _musicData != null) Play();
     }
 
     public void Play()
@@ -66,19 +65,16 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
         _waitingForCalibration = false;
         _director.Stop(); // Reset one-shot markers before replaying.
 
-        if (_musicData == null || _musicData.Timeline == null)
+        var timeline = _musicData != null ? _musicData.Timeline : null;
+        if (timeline == null)
         {
             Debug.LogWarning("Assign MusicData with a Timeline before playing.", this);
             return;
         }
 
-        if (_poseRunner != null && !_poseRunner.Catalog.IsCalibrated)
-        {
-            _waitingForCalibration = true;
-            return;
-        }
+        _waitingForCalibration = _poseRunner != null && !_poseRunner.Catalog.IsCalibrated;
+        if (_waitingForCalibration) return;
 
-        var timeline = _musicData.Timeline;
         var markers = timeline.markerTrack;
         if (_poseRunner != null && markers != null && !markers.muted)
         {
@@ -110,65 +106,64 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
     {
         if (_punchTarget == null || _punchApproach == null) return;
 
+        var target = _punchTarget.gameObject;
         if (_director.state == PlayState.Playing)
         {
+            double time = _director.time;
             foreach (var note in _pending)
             {
-                double remaining = note.time - _director.time;
+                double remaining = note.time - time;
                 if (remaining > _punchRingLead) break;
-                if ((note.Pattern.RequiredPoses & PunchActions) == 0) continue;
+                if (!note.Pattern.AcceptsPose(PunchActions)) continue;
 
                 float progress = 1f - Mathf.Clamp01((float)(remaining / _punchRingLead));
                 _punchApproach.localScale = Vector3.Lerp(_punchApproachStartScale, Vector3.one, progress);
-                if (!_punchTarget.gameObject.activeSelf) _punchTarget.gameObject.SetActive(true);
+                target.SetActive(true);
                 return;
             }
         }
 
-        if (_punchTarget.gameObject.activeSelf) _punchTarget.gameObject.SetActive(false);
+        target.SetActive(false);
     }
 
     private void JudgePose(PoseAction action, long timestamp)
     {
-        if (_director.state != PlayState.Playing || _pending.Count == 0) return;
+        if (_director.state != PlayState.Playing) return;
 
         double inputTime = _director.time - _poseRunner.SecondsSinceFrame(timestamp);
         if (inputTime < 0.0) return;
-        int match = -1;
-        double bestError = double.PositiveInfinity;
-        double matchedDelta = 0.0;
+        int closestMarker = -1;
+        double closestDelta = double.PositiveInfinity;
         for (int i = 0; i < _pending.Count; i++)
         {
             var note = _pending[i];
             double delta = inputTime - note.time;
             if (delta < -_earlyWindow) break;
-            double error = Math.Abs(delta);
-            if (delta > _lateWindow || error >= bestError || (note.Pattern.RequiredPoses & action) == 0)
+            if (delta > _lateWindow || Math.Abs(delta) >= Math.Abs(closestDelta) || !note.Pattern.AcceptsPose(action))
                 continue;
 
-            match = i;
-            bestError = error;
-            matchedDelta = delta;
+            closestMarker = i;
+            closestDelta = delta;
         }
 
-        if (match >= 0)
-            Resolve(match, action, bestError <= _perfectWindow ? TimingGrade.Perfect : TimingGrade.Good, matchedDelta);
+        if (closestMarker < 0) return;
+
+        var grade = Math.Abs(closestDelta) <= _perfectWindow ? TimingGrade.Perfect : TimingGrade.Good;
+        Resolve(closestMarker, action, grade, closestDelta);
     }
 
     private void Resolve(int index, PoseAction action, TimingGrade grade, double? delta)
     {
         var note = _pending[index];
         _pending.RemoveAt(index);
-        string input = delta.HasValue ? $" | {action} {delta.Value * 1000:+0;-0;0}ms" : "";
-        Debug.Log($"[TimelinePose] {note.Pattern.name} {grade} | target {note.time:F3}s{input}", this);
+        Debug.Log($"[TimelinePose] {note.Pattern.name} {grade} | target {note.time:F3}s", this);
         PatternJudged?.Invoke(note.Pattern, action, grade, delta);
     }
 
     // The main Markers track sends its notifications to the Director's GameObject.
     public void OnNotify(Playable origin, INotification notification, object context)
     {
-        if (!Application.isPlaying || !isActiveAndEnabled || _musicData == null ||
-            notification is not PatternMarker marker)
+        if (!Application.isPlaying || !isActiveAndEnabled || notification is not PatternMarker marker)
             return;
 
         Pattern pattern = marker.Pattern;
