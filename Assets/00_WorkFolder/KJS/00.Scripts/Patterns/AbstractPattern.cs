@@ -17,6 +17,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
         public abstract void ApplyTiming();
         public abstract bool Apply(Sequence sequence, PatternViews views);
         public virtual bool MissOnTimeout => false;
+        public virtual bool AcceptsTimingInput => true;
 
     }
 }

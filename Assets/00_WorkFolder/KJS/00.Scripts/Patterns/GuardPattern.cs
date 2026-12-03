@@ -1,3 +1,5 @@
+
+
 using System;
 using DG.Tweening;
 using UnityEngine;
@@ -14,7 +16,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
 
         public override void ApplyTiming()
         {
-            timing = Time.time;
+            timing = Time.time; 
         }
     }
 }
