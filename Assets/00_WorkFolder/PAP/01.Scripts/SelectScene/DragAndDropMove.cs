@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -12,6 +13,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene
 
         private Vector2 dragStart;
         private bool canPan;
+        private bool isCanMoveCam = true;
 
         private void Awake()
         {
@@ -22,6 +24,8 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene
         {
             Mouse mouse = Mouse.current;
             if (mouse == null)
+                return;
+            if (!isCanMoveCam)
                 return;
 
             Vector2 delta = mouse.delta.ReadValue();
@@ -38,12 +42,25 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene
                     basis.right * (-delta.x * xSensitivity);
             }
 
+            if (Keyboard.current.eKey.wasPressedThisFrame)
+                Orbit(15);
+
+            if (Keyboard.current.qKey.wasPressedThisFrame)
+                Orbit(-15);
+            
             if (mouse.rightButton.isPressed && Mathf.Abs(delta.x) > .01f)
                 Orbit(delta.x * .5f);
 
             float scroll = mouse.scroll.ReadValue().y;
             if (Mathf.Abs(scroll) > .01f)
                 Zoom(Mathf.Sign(scroll) * 1.5f);
+        }
+
+        public void MoveCameraInstance(Vector3 camPos)
+        {
+            isCanMoveCam = false;
+            currentCam.transform.DOMove(camPos + new Vector3(4,16,-16), 0.75f);
+            currentCam.transform.DORotate(new Vector3(43, -14, 0), 0.75f).OnComplete(() => isCanMoveCam = true);
         }
 
         public void Orbit(float degrees)

@@ -181,7 +181,7 @@ namespace PoseFight.ArenaShow.EditorTools
             // 1. 아레나 오프닝 (레퍼런스 0~7초): 검은 화면 → 높은 와이드샷에서 링 쪽으로 내려오며 전진
             {
                 Transform g = Group(shotsRoot, "01_ArenaOpen");
-                var s = Shot("Arena Open", 7f, ShotTransition.FadeFromBlack, 2.4f);
+                var s = Shot("Arena Open", 7f, ShotTransition.Cut, 0f);
                 s.path = new[]
                 {
                     Mk(g, "P0", new Vector3(-30f, 31f, 80f), ringFocus.position),
