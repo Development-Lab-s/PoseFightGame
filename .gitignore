@@ -1,4 +1,8 @@
 # This .gitignore file should be placed at the root of your Unity project directory
+
+# MediaPipe release archive installed by Setup-MediaPipe.ps1
+/ThirdParty/com.github.homuler.mediapipe-0.16.3.tgz
+/ThirdParty/com.github.homuler.mediapipe-0.16.3.tgz.*.tmp
 #
 # Get latest from https://github.com/github/gitignore/blob/main/Unity.gitignore
 #

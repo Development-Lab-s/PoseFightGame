@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Timeline;
 
@@ -12,16 +13,17 @@ namespace _00_WorkFolder.JUN.Script.Music
 
         public TimelineAsset Timeline => _timeline;
         public double BPM => _bpm;
-        private double SecondsPerBeat => 60.0 / _bpm;
 
-        public double SongTimeToBeat(double songTime)
+        public double SnapToHalfBeat(double time)
         {
-            return (songTime - _firstBeatOffset) / SecondsPerBeat;
-        }
+            double halfBeatSeconds = 60.0 / _bpm / 2.0;
+            double halfBeats = (time - _firstBeatOffset) / halfBeatSeconds;
+            double nearestHalfBeat = Math.Round(halfBeats, MidpointRounding.AwayFromZero);
+            double snappedTime = _firstBeatOffset + nearestHalfBeat * halfBeatSeconds;
 
-        public double BeatToSongTime(double beat)
-        {
-            return _firstBeatOffset + beat * SecondsPerBeat;
+            // Timeline markers start at zero, so use the next grid point if needed.
+            if (snappedTime < 0.0) snappedTime += halfBeatSeconds;
+            return snappedTime;
         }
     }
 }

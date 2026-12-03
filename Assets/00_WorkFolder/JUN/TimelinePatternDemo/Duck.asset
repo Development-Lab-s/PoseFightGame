@@ -12,3 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6963a037277f8d94595c45ab5ceed2c0, type: 3}
   m_Name: Duck
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.Pattern
+  _requiredPoses: 8
