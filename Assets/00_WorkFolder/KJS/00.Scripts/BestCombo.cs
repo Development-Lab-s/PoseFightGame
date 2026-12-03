@@ -20,6 +20,7 @@ namespace _00_WorkFolder.KJS._00.Scripts
 
         private void Start()
         {
+            _combo = PatternManager.Instance.perfectCombo;
             PatternManager.Instance.OnScoreAdded += UpdateCombo;
         }
 
@@ -34,13 +35,7 @@ namespace _00_WorkFolder.KJS._00.Scripts
         private void UpdateCombo(int score)
         {
             if (score >= 10)
-            {
                 _combo += 1;
-            }
-            else if (score <= 0)
-            {
-                score = 0;
-            }
             _text.text = _combo.ToString();
         }
     }

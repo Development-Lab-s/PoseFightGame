@@ -18,12 +18,12 @@ namespace _00_WorkFolder.KJS._00.Scripts
 
         private void Start()
         {
-            PatternManager.Instance.OnFitted += HealthChange;
+            PatternManager.Instance.OnFitText += HealthChange;
         }
 
         private void OnDisable()
         {
-            PatternManager.Instance.OnFitted -= HealthChange;
+            PatternManager.Instance.OnFitText -= HealthChange;
             
         }
 
