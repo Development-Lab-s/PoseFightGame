@@ -17,6 +17,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
 
         [Header("Settings")]
         [SerializeField] private BoxerFootwork footwork;
+        [SerializeField] private RgbSplitDirector rgbSplit;
 
         private Animator _animator;
         private EnemyAnimationTrigger _enemyAnimation;
@@ -46,6 +47,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
         {
             if (!isActiveAndEnabled) return;
             footwork.WindUp();
+            rgbSplit.Tension();
             _animator.CrossFade(rhythmData.AnimationHash,0.2f,0,0f);
             _enemyAnimation.AnimationEventTrigger += HandleOnTriggerEvent;
             _enemyAnimation.AnimationEndTrigger += HandleOnTriggerEnd;
@@ -58,6 +60,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
             _enemyAnimation.AnimationEndTrigger -= HandleOnTriggerEnd;
             _animator.CrossFade("IDLE",0.2f,0,0f);
             footwork.Recover();
+            rgbSplit.Release();
         }
 
         private void HandleOnTriggerEvent()
