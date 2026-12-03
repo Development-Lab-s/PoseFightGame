@@ -3,10 +3,6 @@ using UnityEngine;
 
 namespace _00_WorkFolder.PAP._01.Scripts.Boss
 {
-    // 복서 서클링.
-    // 카메라(플레이어)는 이 오브젝트 뒤에 붙어 같이 돌기 때문에,
-    // 적과 플레이어 사이 "가운데 점"을 축으로 이 오브젝트를 돌리면 둘이 서로 마주 보며 원을 그리며 돈다.
-    // 이동·회전·몸 흔들림은 Update에서 끊김 없이 계산하고, 방향 전환·위빙·거리 조절만 DOTween으로 부드럽게 바꾼다.
     public class BoxerFootwork : MonoBehaviour
     {
         [SerializeField] private Transform body;
@@ -99,18 +95,14 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
         {
             float dt = Time.deltaTime;
 
-            // 1) 도는 속도: 목표 속도로 부드럽게 따라가고, 박자마다 살짝 밀어낸다
             _speed = Mathf.Lerp(_speed, _targetSpeed, dt * SpeedSharpness);
             float push = 1f - BeatPush + BeatPush * BeatWave();
             _angle += _speed * push * dt;
 
-            // 2) 가운데 점은 링 안에서 천천히 옮겨 다닌다
             _pivot = Vector3.SmoothDamp(_pivot, _pivotTarget, ref _pivotVelocity, WanderSmoothTime, WanderMaxSpeed);
 
-            // 3) 가운데 점 기준으로 위치·회전을 같이 정한다 → 플레이어를 계속 마주 본 채로 돈다
             transform.SetPositionAndRotation(_pivot + Forward(_angle) * HalfGap, Quaternion.Euler(0f, _angle, 0f));
 
-            // 4) 몸 (바운스·흔들기·틀기·기울기·위빙·공격)
             UpdateBody();
         }
 
@@ -125,8 +117,6 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
             if (_beat % WeaveEvery == 0) Weave();
             else if (_beat % 2 == 0) ChangeDistance();
         }
-
-        // ---------- 박자마다 고르는 것들 ----------
 
         private void PickNewDirection()
         {
@@ -159,8 +149,6 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
                 .Append(DOTween.To(() => _weave, x => _weave = x, 0f, Beat * 0.6f).SetEase(Ease.InOutQuad))
                 .SetLink(gameObject);
         }
-
-        // ---------- 몸 ----------
 
         private void UpdateBody()
         {
