@@ -688,8 +688,8 @@ MonoBehaviour:
   _musicData: {fileID: 11400000, guid: daa38900855da2149bdd19c51d87763d, type: 2}
   _playOnStart: 1
   _poseRunner: {fileID: 1064799468}
-  _perfectWindow: 0.22
-  _earlyWindow: 0.55
+  _perfectWindow: 0.3
+  _earlyWindow: 0.6
   _lateWindow: 0.5
   _punchTarget: {fileID: 282225707}
   _punchApproach: {fileID: 2077461284}

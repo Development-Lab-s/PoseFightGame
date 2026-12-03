@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using _00_WorkFolder.SUH.ArenaShow.Scripts;
 using PoseFight.ArenaFX;
 using UnityEditor;
 using UnityEditor.Events;
@@ -77,7 +78,6 @@ namespace PoseFight.ArenaShow.EditorTools
             var root = new GameObject("ArenaShow");
             Undo.RegisterCreatedObjectUndo(root, "Build Arena Show");
             var director = root.AddComponent<ArenaShowDirector>();
-            director.targetCamera = cam;
 
             // 오버레이
             var overlayGo = new GameObject("Overlay");
@@ -85,7 +85,6 @@ namespace PoseFight.ArenaShow.EditorTools
             var overlay = overlayGo.AddComponent<ShowOverlay>();
             overlay.screenFlashSprite = AssetDatabase.LoadAssetAtPath<Sprite>(TexDir + "/ScreenFlash.png");
             overlay.roundedSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/00_WorkFolder/SUH/BroadcastHUD/Textures/UI_RoundedRect.png");
-            director.overlay = overlay;
 
             // 관중 플래시
             var flashGo = new GameObject("CrowdFlashes");
@@ -105,7 +104,6 @@ namespace PoseFight.ArenaShow.EditorTools
             flashes.lifetimeRange = new Vector2(0.09f, 0.17f);
             flashes.viewCamera = cam;
             flashes.EnsureParticleSystem();
-            director.crowdFlashes = flashes;
 
             // 팔로우 스포트
             var spotGo = new GameObject("FollowSpot");
@@ -119,7 +117,6 @@ namespace PoseFight.ArenaShow.EditorTools
             spot.color = new Color(1f, 0.95f, 0.86f);
             spot.shadows = LightShadows.None;
             spot.enabled = false;
-            director.followSpot = spot;
 
             // 입장 게이트: 남쪽 = 선수(파랑), 반대편 북쪽 = 보스(빨강)
             WalkoutGate gate = BuildGate(root.transform, "WalkoutGate", GatePos, 0f, wallMat, ledMat, signMat,
@@ -133,19 +130,31 @@ namespace PoseFight.ArenaShow.EditorTools
             ShowWalker walker = SetupWalker(root.transform, boss);
             CrowdSweepLights sweep = Object.FindFirstObjectByType<CrowdSweepLights>();
             GameObject hud = GameObject.Find("BroadcastHUD");
-            if (hud != null) director.hideDuringShow = new[] { hud };
+
+            var directorSettings = new SerializedObject(director);
+            directorSettings.FindProperty("targetCamera").objectReferenceValue = cam;
+            directorSettings.FindProperty("overlay").objectReferenceValue = overlay;
+            directorSettings.FindProperty("crowdFlashes").objectReferenceValue = flashes;
+            directorSettings.FindProperty("followSpot").objectReferenceValue = spot;
+            if (hud != null)
+            {
+                var hidden = directorSettings.FindProperty("hideDuringShow");
+                hidden.arraySize = 1;
+                hidden.GetArrayElementAtIndex(0).objectReferenceValue = hud;
+            }
+            directorSettings.ApplyModifiedProperties();
 
             BuildShots(director, root.transform, cam, gate, bossGate, door, boss, walker, sweep);
 
             // 시작하면 보스는 숨김 (북쪽 게이트에서 등장)
-            if (walker != null) UnityEventTools.AddVoidPersistentListener(director.onShowStarted, walker.Hide);
+            if (walker != null) UnityEventTools.AddVoidPersistentListener(director.ShowStarted, walker.Hide);
 
             // 끝나거나 스킵되면 정리
-            if (door != null) UnityEventTools.AddVoidPersistentListener(director.onShowFinished, door.SnapClosed);
-            if (walker != null) UnityEventTools.AddVoidPersistentListener(director.onShowFinished, walker.ReturnHome);
-            if (boss != null) UnityEventTools.AddStringPersistentListener(director.onShowFinished, boss.CrossFade, "IDLE");
-            UnityEventTools.AddVoidPersistentListener(director.onShowFinished, gate.StopStrobe);
-            UnityEventTools.AddVoidPersistentListener(director.onShowFinished, bossGate.StopStrobe);
+            if (door != null) UnityEventTools.AddVoidPersistentListener(director.ShowFinished, door.SnapClosed);
+            if (walker != null) UnityEventTools.AddVoidPersistentListener(director.ShowFinished, walker.ReturnHome);
+            if (boss != null) UnityEventTools.AddStringPersistentListener(director.ShowFinished, boss.CrossFade, "IDLE");
+            UnityEventTools.AddVoidPersistentListener(director.ShowFinished, gate.StopStrobe);
+            UnityEventTools.AddVoidPersistentListener(director.ShowFinished, bossGate.StopStrobe);
 
             // 기존 인트로(Timeline)는 꺼둔다 (둘 다 켜져 있으면 카메라를 서로 움직임)
             GameObject oldIntro = GameObject.Find("ArenaIntro");
@@ -158,7 +167,7 @@ namespace PoseFight.ArenaShow.EditorTools
             EditorUtility.SetDirty(director);
             EditorSceneManager.MarkSceneDirty(root.scene);
             Selection.activeGameObject = root;
-            Debug.Log($"[ArenaShowBuilder] 연출 생성 완료: 샷 {director.shots.Count}개, 총 {director.TotalDuration:F1}초");
+            Debug.Log($"[ArenaShowBuilder] 연출 생성 완료: 샷 {director.Shots.Count}개, 총 {director.TotalDuration:F1}초");
         }
 
         // ---------------- 샷 ----------------
@@ -438,7 +447,7 @@ namespace PoseFight.ArenaShow.EditorTools
                 shots.Add(s);
             }
 
-            d.shots = shots;
+            d.Shots.AddRange(shots);
         }
 
         static ShowShot Shot(string name, float duration, ShotTransition transition, float transitionTime) =>

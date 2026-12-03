@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using _00_WorkFolder.SUH.ArenaShow.Scripts;
 using UnityEngine;
 
 namespace PoseFight.ArenaShow
@@ -206,9 +207,8 @@ namespace PoseFight.ArenaShow
         {
             pos = default;
             isBoss = false;
-            int i = director.CurrentShot;
-            if (i < 0 || i >= director.shots.Count) return false;
-            ShowShot shot = director.shots[i];
+            ShowShot shot = director.ActiveShot;
+            if (shot == null) return false;
 
             if (shot.followSpotTarget != null)
             {
@@ -216,9 +216,9 @@ namespace PoseFight.ArenaShow
                 isBoss = true;
                 return true;
             }
-            if ((shot.followSpot || shot.walkBob > 0f) && director.targetCamera != null)
+            if ((shot.followSpot || shot.walkBob > 0f) && director.TargetCamera != null)
             {
-                pos = director.targetCamera.transform.position; // 수평 거리만 쓰므로 높이는 무관
+                pos = director.CameraPosition;
                 return true;
             }
             return false;

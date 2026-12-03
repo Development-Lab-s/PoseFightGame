@@ -1,4 +1,4 @@
-using _00_WorkFolder.SUH.BroadcastHUD.Scripts;
+using PoseFight.BroadcastHUD;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

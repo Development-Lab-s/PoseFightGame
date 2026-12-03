@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading;
 using _00_WorkFolder.SUH.ArenaShow.Scripts.Data;
 using Cysharp.Threading.Tasks;
+using PoseFight.ArenaShow;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -28,6 +29,20 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
         [SerializeField] private UnityEvent onShowStarted = new();
         [SerializeField] private UnityEvent onShowFinished = new();
 
+        // Scene values are used when no director settings asset is assigned.
+        [SerializeField, HideInInspector] private bool allowSkip = true;
+        [SerializeField, HideInInspector] private bool skipWithMouse;
+        [SerializeField, HideInInspector] private float skipHoldTime = 1.2f;
+        [SerializeField, HideInInspector] private float skipDrainSpeed = 2.5f;
+        [SerializeField, HideInInspector] private float skipInputGrace = .6f;
+        [SerializeField, HideInInspector] private float followSpotHeight = 15f;
+        [SerializeField, HideInInspector] private float followSpotBack = 5f;
+        [SerializeField, HideInInspector] private float followSpotTargetIntensity = .4f;
+        [SerializeField, HideInInspector] private float eyeHeight = 1.75f;
+        [SerializeField, HideInInspector] private float ambientFlashRate = 1.5f;
+        [SerializeField, HideInInspector] private float letterboxOutTime = .9f;
+        [SerializeField, HideInInspector] private float dipBlackHold = .35f;
+
         private readonly HashSet<IShowResettable> _actors = new();
         private ShotCamera _camera;
         private CancellationTokenSource _run;
@@ -42,9 +57,11 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
         public bool IsPlaying { get; private set; }
         public int CurrentShot { get; private set; } = -1;
         public ShowShot ActiveShot { get; private set; }
+        internal Camera TargetCamera => targetCamera;
         public Vector3 CameraPosition => targetCamera.transform.position;
         public List<ShowShot> Shots => shots;
         public UnityEvent ShowStarted => onShowStarted;
+        public UnityEvent ShowFinished => onShowFinished;
         public float TotalDuration => shots.Sum(shot => shot.duration);
 
         private void Awake()
@@ -63,19 +80,21 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
 
         private void Update()
         {
-            if (!IsPlaying || !data.allowSkip) return;
-            bool ready = Application.isFocused && Time.unscaledTime - _startTime >= data.skipInputGrace;
-            if (data.skipHoldTime <= 0f)
+            if (!IsPlaying || !(data?.allowSkip ?? allowSkip)) return;
+            float holdTime = data?.skipHoldTime ?? skipHoldTime;
+            bool allowMouse = data?.skipWithMouse ?? skipWithMouse;
+            bool ready = Application.isFocused && Time.unscaledTime - _startTime >= (data?.skipInputGrace ?? skipInputGrace);
+            if (holdTime <= 0f)
             {
-                if (ready && SkipInput.Pressed(data.skipWithMouse)) Skip();
+                if (ready && SkipInput.Pressed(allowMouse)) Skip();
                 return;
             }
 
             float dt = Time.unscaledDeltaTime;
-            bool held = ready && SkipInput.Held(data.skipWithMouse);
-            _skipHold = held ? _skipHold + dt : Mathf.Max(0f, _skipHold - dt * data.skipDrainSpeed);
-            overlay.SetSkipProgress(_skipHold / data.skipHoldTime);
-            if (_skipHold >= data.skipHoldTime) Skip();
+            bool held = ready && SkipInput.Held(allowMouse);
+            _skipHold = held ? _skipHold + dt : Mathf.Max(0f, _skipHold - dt * (data?.skipDrainSpeed ?? skipDrainSpeed));
+            overlay.SetSkipProgress(_skipHold / holdTime);
+            if (_skipHold >= holdTime) Skip();
         }
 
         public void Play(int first = 0)
@@ -90,7 +109,7 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
             overlay.SetVisible(true);
             overlay.ClearAll();
             overlay.SetLetterbox(1f);
-            overlay.ShowSkipHint(data.allowSkip);
+            overlay.ShowSkipHint(data?.allowSkip ?? allowSkip);
             onShowStarted.Invoke();
             _run = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
             RunAsync(Mathf.Clamp(first, 0, shots.Count - 1), _run.Token).Forget();
@@ -139,12 +158,12 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
             _camera.Begin(shot);
             Transition(shot, index == 0);
 
-            crowdFlashes.SetRate(shot.flashRate);
+            crowdFlashes.rate = shot.flashRate;
             if (shot.flashFocus == FlashFocusMode.None) crowdFlashes.ClearFocus();
             if (shot.flashBurst > 0) crowdFlashes.Burst(shot.flashBurst);
 
             followSpot.enabled = shot.followSpot;
-            followSpot.intensity = _spotIntensity * (shot.followSpotTarget != null ? data.followSpotTargetIntensity : 1f);
+            followSpot.intensity = _spotIntensity * (shot.followSpotTarget != null ? (data?.followSpotTargetIntensity ?? followSpotTargetIntensity) : 1f);
         }
 
         private void Transition(ShowShot shot, bool first)
@@ -179,15 +198,18 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
             if (index + 1 >= shots.Count) return float.PositiveInfinity;
             ShowShot next = shots[index + 1];
             if (next.transition != ShotTransition.DipToBlack) return float.PositiveInfinity;
-            return shots[index].duration - next.transitionTime * .5f - data.dipBlackHold;
+            return shots[index].duration - next.transitionTime * .5f - (data?.dipBlackHold ?? dipBlackHold);
         }
 
         private void Cue(ShowShot shot, float last, float time, float dipAt)
         {
             foreach (ShotEvent cue in shot.events)
                 if (Crossed(cue.time, last, time)) cue.action.Invoke();
-            if (shot.lowerThird.show && Crossed(shot.lowerThird.delay, last, time)) overlay.ShowLowerThird(shot.lowerThird);
-            if (Crossed(dipAt, last, time)) overlay.FadeTo(1f, Mathf.Max(.05f, shot.duration - data.dipBlackHold - time));
+            LowerThird card = shot.lowerThird;
+            if (card.show && Crossed(card.delay, last, time))
+                overlay.ShowLowerThird(card.label, card.title, card.subtitle, card.accent, card.hold);
+            if (Crossed(dipAt, last, time))
+                overlay.FadeTo(1f, Mathf.Max(.05f, shot.duration - (data?.dipBlackHold ?? dipBlackHold) - time));
         }
 
         private void UpdateFlashFocus(ShowShot shot)
@@ -210,8 +232,8 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
             forward = forward.sqrMagnitude < 1e-4f ? Vector3.forward : forward.normalized;
             Vector3 feet = shot.followSpotTarget != null
                 ? shot.followSpotTarget.position
-                : _camera.Anchor - Vector3.up * data.eyeHeight + forward * SpotLead;
-            Vector3 lamp = feet - forward * data.followSpotBack + Vector3.up * data.followSpotHeight;
+                : _camera.Anchor - Vector3.up * (data?.eyeHeight ?? eyeHeight) + forward * SpotLead;
+            Vector3 lamp = feet - forward * (data?.followSpotBack ?? followSpotBack) + Vector3.up * (data?.followSpotHeight ?? followSpotHeight);
             followSpot.transform.SetPositionAndRotation(lamp, Quaternion.LookRotation(feet - lamp));
         }
 
@@ -222,7 +244,7 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
             targetCamera.fieldOfView = _homeFov;
             followSpot.enabled = false;
             followSpot.intensity = _spotIntensity;
-            crowdFlashes.SetRate(data.ambientFlashRate);
+            crowdFlashes.rate = data?.ambientFlashRate ?? ambientFlashRate;
             crowdFlashes.ClearFocus();
             CloseOverlay(skipped);
             foreach (IShowResettable actor in _actors) actor.ResetShow();
@@ -246,7 +268,7 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
             }
 
             overlay.HideLowerThird(false);
-            overlay.AnimateLetterbox(false, data.letterboxOutTime);
+            overlay.AnimateLetterbox(false, data?.letterboxOutTime ?? letterboxOutTime);
         }
 
         private void CaptureHome()

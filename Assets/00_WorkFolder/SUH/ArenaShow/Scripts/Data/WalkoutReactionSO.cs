@@ -1,4 +1,3 @@
-using _00_WorkFolder.SUH.Audience.Scripts;
 using UnityEngine;
 
 namespace _00_WorkFolder.SUH.ArenaShow.Scripts.Data
