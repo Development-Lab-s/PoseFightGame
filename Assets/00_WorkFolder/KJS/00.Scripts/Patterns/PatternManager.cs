@@ -1,9 +1,9 @@
-using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System;
 
 namespace _00_WorkFolder.KJS._00.Scripts.Patterns
 {
@@ -26,7 +26,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
         [Header("Pattern UI")]
         [SerializeField] private Transform patternImages;
         
-        private PatternViews _views;
+        [SerializeField] private PatternViews _views;
         private bool _noteStarted;
         private Sequence _activeSequence;
         
@@ -46,11 +46,6 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
             {
                 Destroy(gameObject);
             }
-        }
-
-        private void Start()
-        {
-            _views = new PatternViews(patternImages);
         }
 
         private void Update()
@@ -90,13 +85,10 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
                 try
                 {
                     if (!pattern.Apply(sequence, _views))
-                    {
-                        Debug.LogError($"Configure the UI for {pattern.GetType().Name} on PatternManager.", this);
                         continue;
-                    }
-
+                    
                     CurrentPattern = pattern;
-                    _noteStarted = true;
+                    _noteStarted = pattern.AcceptsTimingInput;
                     sequence.OnComplete(() =>
                     {
                         if (!_noteStarted) return;

@@ -1,5 +1,4 @@
-﻿using System;
-using _00_WorkFolder.KJS._00.Scripts.Patterns;
+﻿using _00_WorkFolder.KJS._00.Scripts.Patterns;
 using TMPro;
 using UnityEngine;
 

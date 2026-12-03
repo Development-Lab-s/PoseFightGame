@@ -5,36 +5,24 @@ using UnityEngine.UI;
 
 namespace _00_WorkFolder.KJS._00.Scripts.Patterns
 {
-    public sealed class PatternViews
+    [System.Serializable]
+    public sealed class PatternViews : MonoBehaviour
     {
-        private readonly Transform _punch;
-        private readonly Transform _jump;
-        private readonly Transform _crunch;
-        private readonly Transform _fade;
-        private readonly Transform _guard;
-        private readonly Image[] _fadeImages;
-        private readonly Image[] _guardImages;
-        private readonly RectTransform _declineCircle;
-        private readonly Vector2 _circleStartSize;
+        [SerializeField] private Transform _punch;
+        [SerializeField] private Transform _jump;
+        [SerializeField] private Transform _crunch;
+        [SerializeField] private Transform _fade;
+        [SerializeField] private Transform _guard;
+        [SerializeField] private Image[] _fadeImages;
+        [SerializeField] private Image[] _guardImages;
+        [SerializeField] private RectTransform _declineCircle;
+
+        private Vector2 _circleStartSize;
         private GameObject _visibleImage;
 
-        public PatternViews(Transform patternImages)
+        private void Awake()
         {
-            _punch = patternImages?.Find("PunchTarget");
-            _jump = patternImages?.Find("Jump Warning");
-            _crunch = patternImages?.Find("Crunch Warning");
-            _fade = patternImages?.Find("Fade Warning");
-            _guard = patternImages?.Find("Guard Warning");
-            _fadeImages = FindWarningImages(_fade);
-            _guardImages = FindWarningImages(_guard);
-            _declineCircle = _punch?.Find("DeclineCircle") as RectTransform;
-
             if (_declineCircle != null) _circleStartSize = _declineCircle.sizeDelta;
-            if (_punch != null) _punch.gameObject.SetActive(false);
-            if (_jump != null) _jump.gameObject.SetActive(false);
-            if (_crunch != null) _crunch.gameObject.SetActive(false);
-            if (_fade != null) _fade.gameObject.SetActive(false);
-            if (_guard != null) _guard.gameObject.SetActive(false);
         }
 
         public bool ShowPunch(Sequence sequence, float duration)
@@ -61,14 +49,14 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
 
         private bool ShowRandomWarning(Transform warning, Image[] images, Sequence sequence, float duration)
         {
-            if (images.Length == 0) return false;
+            if (images == null || images.Length == 0) return false;
 
             int selectedIndex = Random.Range(0, images.Length);
             for (int i = 0; i < images.Length; i++)
             {
-                images[i].gameObject.SetActive(i == selectedIndex);
+                if (images[i] != null) images[i].gameObject.SetActive(i == selectedIndex);
             }
-
+            if (images[selectedIndex] == null) return false;
             return Show(warning, sequence, duration);
         }
 
@@ -82,9 +70,10 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
 
         private bool Show(Transform image, Sequence sequence, float duration)
         {
-            if (image == null) return false;
+            if (image == null)
+                return false;
 
-            var timer = image.Find("Jump Time")?.GetComponent<TMP_Text>();
+            TMP_Text timer = image.Find("Jump Time")?.GetComponent<TMP_Text>();
             if (timer == null) return false;
 
             _visibleImage = image.gameObject;
@@ -105,7 +94,8 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
 
         public void Hide()
         {
-            if (_visibleImage != null) _visibleImage.SetActive(false);
+            if (_visibleImage != null) 
+                _visibleImage.SetActive(false);
             _visibleImage = null;
         }
     }
