@@ -62,6 +62,7 @@ namespace PoseFight.Toon
             static readonly int OutlineColorId = Shader.PropertyToID("_ToonOutlineColor");
             static readonly int ColorParamsId = Shader.PropertyToID("_ToonColorParams");
             static readonly int TexelId = Shader.PropertyToID("_ToonTexel");
+            static readonly int PosterizeModeId = Shader.PropertyToID("_ToonPosterizeMode");
 
             Material _material;
             ToonVolume _volume;
@@ -111,6 +112,7 @@ namespace PoseFight.Toon
                     _volume.posterizeBlend.value,
                     _volume.saturation.value,
                     _volume.intensity.value));
+                _material.SetFloat(PosterizeModeId, _volume.legacyPosterize.value ? 1f : 0f);
                 _material.SetVector(TexelId, new Vector4(
                     1f / Mathf.Max(1, desc.width), 1f / Mathf.Max(1, desc.height),
                     desc.width, desc.height));

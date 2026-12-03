@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3dbf043f0a46da449c40c8ba88327b0, type: 3}
+  m_Name: AudienceOptimizerSettings
+  m_EditorClassIdentifier: Assembly-CSharp-Editor::PoseFight.Audience.EditorTools.AudienceOptimizerSettings
+  audienceModels:
+  - {fileID: 919132149155446097, guid: 36364ae60fffb3445998e786233732e7, type: 3}
+  - {fileID: 919132149155446097, guid: 2306cf88701c3b743953f7b98fb85214, type: 3}
+  - {fileID: 919132149155446097, guid: e78e0213f36aa3144a75e24ad51add38, type: 3}
+  - {fileID: 919132149155446097, guid: fe81bd627f8be9842833605644e8f93f, type: 3}
+  - {fileID: 919132149155446097, guid: 7f9747e3e0431464ca8c55bb25e272c5, type: 3}
+  jurorModels:
+  - {fileID: 919132149155446097, guid: 8b55c7f35969a5b49a438286546bdf46, type: 3}
+  jurorGroups:
+  - Ringside
+  seed: 12345
+  audiencePartTexture: 1024
+  jurorPartTexture: 2048
+  meshLods: 8
+  audienceSkinQuality: 2
+  optimizeAudienceRig: 1
+  bakeSitCheer: 1
+  bakeSitBoo: 1
+  bakeSitBossHit: 1
+  framesPerClip: 12
+  cellSize: 256
+  maxAtlasWidth: 4096
+  seatScale: 1.7
+  frameCenter: {x: -0.0417, y: 0.8714, z: 0.2572}
+  frameSide: 1.8986
+  bakeLightColor: {r: 1, g: 1, b: 1, a: 1}
+  bakeLightIntensity: 1.6
+  bakeLightEuler: {x: 35, y: 160, z: 0}
+  bakeAmbient: {r: 0.45, g: 0.45, b: 0.5, a: 1}

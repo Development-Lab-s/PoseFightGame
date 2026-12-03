@@ -42,6 +42,8 @@ Shader "PoseFight/Toon Lit"
         [Header(Emission)]
         _EmissionMap ("Emission Map", 2D) = "white" {}
         [HDR] _EmissionColor ("Emission Color", Color) = (0, 0, 0, 1)
+        _EmissionFogResist ("Emission Fog Resist (glow through fog)", Range(0, 1)) = 0
+        _EmissionThreshold ("Emission Mask Threshold (0 = off)", Range(0, 1)) = 0
 
         [Header(Outline)]
         _OutlineColor ("Outline Color", Color) = (0.08, 0.06, 0.1, 1)
@@ -95,6 +97,8 @@ Shader "PoseFight/Toon Lit"
             half _RimSoftness;
             half _RimLitOnly;
             half4 _EmissionColor;
+            half _EmissionFogResist;
+            half _EmissionThreshold;
             half4 _OutlineColor;
             float _OutlineWidth;
             float _OutlineMaxDistance;
@@ -318,10 +322,18 @@ Shader "PoseFight/Toon Lit"
                 rim *= lerp(1.0, rimMask, _RimLitOnly);
                 color += rim * _RimColor.rgb * _RimIntensity * lerp(half3(1, 1, 1), albedo, 0.35);
 
-                // Emission
-                color += SAMPLE_TEXTURE2D(_EmissionMap, sampler_EmissionMap, input.uv).rgb * _EmissionColor.rgb;
+                // Emission (added after fog so it can punch through it; _EmissionFogResist = 0 keeps the old behaviour)
+                half3 emissionTex = SAMPLE_TEXTURE2D(_EmissionMap, sampler_EmissionMap, input.uv).rgb;
+                // Optional mask: only texels brighter than the threshold glow (e.g. a logo on a grey panel).
+                half emissionMask = smoothstep(_EmissionThreshold, _EmissionThreshold + 0.1h, max(emissionTex.r, max(emissionTex.g, emissionTex.b)));
+                emissionTex *= (_EmissionThreshold > 0.0h) ? emissionMask : 1.0h;
+                half3 emission = emissionTex * _EmissionColor.rgb;
 
-                color = MixFog(color, InitializeInputDataFog(float4(positionWS, 1.0), input.fogFactor));
+                half fogCoord = InitializeInputDataFog(float4(positionWS, 1.0), input.fogFactor);
+                // Fog visibility: 1 = no fog, 0 = fully fogged (returns 1 when fog is disabled).
+                half fogVisibility = MixFogColor(half3(1, 1, 1), half3(0, 0, 0), fogCoord).r;
+                color = MixFog(color, fogCoord);
+                color += emission * lerp(fogVisibility, 1.0h, _EmissionFogResist);
                 return half4(color, 1);
             }
             ENDHLSL

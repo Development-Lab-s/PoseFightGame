@@ -28,8 +28,12 @@ namespace PoseFight.Toon.Editor
         static readonly string[] EmissionTexProps = { "_EmissionMap", "emissiveTexture", "_EmissiveColorMap" };
         static readonly string[] EmissionColorProps = { "_EmissionColor", "emissiveFactor", "_EmissiveColor" };
         static readonly string[] SkipShaderTokens = { "TextMeshPro", "Sprites/", "Particles", "Skybox", "UI/", "PoseFight/" };
-        // Source materials kept as-is (logos / banners should not get toon shading). Matched by name prefix.
-        static readonly string[] KeepOriginalMaterialPrefixes = { "Banner" };
+        // Source materials kept as-is (no toon shading). Matched by name prefix.
+        // Banner* = DevLab logos, Material.004/.005 = cage chain-link net. (Cage posts/frame stay toon.)
+        static readonly string[] KeepOriginalMaterialPrefixes =
+        {
+            "Banner", "Material.004", "Material.005",
+        };
 
         // One-shot auto apply: if this file exists after a script reload, the toon look is applied
         // to the open scene (only when it is the toon scene) and the file is deleted.
@@ -287,6 +291,30 @@ namespace PoseFight.Toon.Editor
             return false;
         }
 
+        // Source materials drawn as a flat color with toon highlights instead of their texture (cage posts/frame).
+        static readonly string[] SolidMetalMaterialPrefixes = { "Edge Wear Peeled Metal" };
+
+        static void ApplySolidMetalOverride(Material src, Material toon)
+        {
+            bool match = false;
+            foreach (string prefix in SolidMetalMaterialPrefixes)
+                if (src.name.StartsWith(prefix)) { match = true; break; }
+            if (!match) return;
+
+            toon.SetTexture("_BaseMap", null);
+            toon.SetColor("_BaseColor", new Color(0.17f, 0.18f, 0.21f, 1f));
+            toon.SetColor("_ShadeColor", new Color(0.40f, 0.40f, 0.55f, 1f));
+            toon.SetColor("_SpecularColor", new Color(0.92f, 0.95f, 1f, 1f));
+            toon.SetFloat("_SpecularIntensity", 1.2f);
+            toon.SetFloat("_SpecularSize", 0.28f);
+            toon.SetFloat("_SpecularSoftness", 0.015f);
+            toon.SetColor("_RimColor", new Color(0.75f, 0.82f, 1f, 1f));
+            toon.SetFloat("_RimIntensity", 0.55f);
+            toon.SetFloat("_RimWidth", 0.22f);
+            toon.SetFloat("_RimSoftness", 0.02f);
+            toon.SetFloat("_RimLitOnly", 0.3f);
+        }
+
         static bool KeepOriginal(Material m)
         {
             foreach (string prefix in KeepOriginalMaterialPrefixes)
@@ -325,6 +353,7 @@ namespace PoseFight.Toon.Editor
 
             CopySurface(src, toon);
             ApplyStyle(toon, isCharacter);
+            ApplySolidMetalOverride(src, toon);
             EditorUtility.SetDirty(toon);
 
             cache[(src, isCharacter)] = toon;
@@ -428,16 +457,18 @@ namespace PoseFight.Toon.Editor
         {
             if (isCharacter)
             {
-                m.SetColor("_ShadeColor", new Color(0.62f, 0.55f, 0.72f, 1f));
+                m.SetColor("_ShadeColor", new Color(0.50f, 0.43f, 0.60f, 1f));
                 m.SetFloat("_ShadeThreshold", 0.0f);
                 m.SetFloat("_ShadeSoftness", 0.02f);
                 m.SetFloat("_MidToneThreshold", 0.5f);
                 m.SetFloat("_MidToneStrength", 0.12f);
                 m.SetFloat("_SpecularIntensity", 0.35f);
                 m.SetFloat("_SpecularSize", 0.15f);
-                m.SetFloat("_RimIntensity", 0.55f);
+                // Cool rim that also shows on the dark side so fighters pop out of the dark arena.
+                m.SetColor("_RimColor", new Color(0.72f, 0.82f, 1f, 1f));
+                m.SetFloat("_RimIntensity", 0.6f);
                 m.SetFloat("_RimWidth", 0.32f);
-                m.SetFloat("_RimLitOnly", 0.5f);
+                m.SetFloat("_RimLitOnly", 0.25f);
                 m.SetFloat("_AmbientFlatten", 0.75f);
                 m.SetColor("_OutlineColor", new Color(0.07f, 0.05f, 0.09f, 1f));
                 m.SetFloat("_OutlineWidth", 2.5f);
@@ -448,7 +479,7 @@ namespace PoseFight.Toon.Editor
             }
             else
             {
-                m.SetColor("_ShadeColor", new Color(0.66f, 0.62f, 0.8f, 1f));
+                m.SetColor("_ShadeColor", new Color(0.42f, 0.40f, 0.55f, 1f));
                 m.SetFloat("_ShadeThreshold", 0.05f);
                 m.SetFloat("_ShadeSoftness", 0.04f);
                 m.SetFloat("_MidToneThreshold", 0.55f);
@@ -492,18 +523,26 @@ namespace PoseFight.Toon.Editor
             tonemapping.mode.Override(TonemappingMode.Neutral);
 
             var bloom = GetOrAdd<Bloom>(profile);
-            bloom.threshold.Override(1.0f);
-            bloom.intensity.Override(0.55f);
-            bloom.scatter.Override(0.55f);
+            bloom.threshold.Override(1.1f);
+            bloom.intensity.Override(0.7f);
+            bloom.scatter.Override(0.6f);
 
+            // Dark, gritty grade: slightly under-exposed, punchy contrast, no saturation boost
+            // (saturated primaries in flat light are what made the arena look toy-like).
             var color = GetOrAdd<ColorAdjustments>(profile);
-            color.postExposure.Override(0f);
-            color.contrast.Override(12f);
-            color.saturation.Override(18f);
+            color.postExposure.Override(-0.2f);
+            color.contrast.Override(24f);
+            color.saturation.Override(-8f);
+
+            var smh = GetOrAdd<ShadowsMidtonesHighlights>(profile);
+            smh.shadows.Override(new Vector4(0.88f, 0.92f, 1.08f, -0.12f));   // cool, crushed shadows
+            smh.midtones.Override(new Vector4(1f, 0.98f, 0.98f, -0.04f));
+            smh.highlights.Override(new Vector4(1.04f, 1f, 0.94f, 0f));       // warm spotlight highlights
 
             var vignette = GetOrAdd<Vignette>(profile);
-            vignette.intensity.Override(0.22f);
-            vignette.smoothness.Override(0.45f);
+            vignette.color.Override(new Color(0.01f, 0.01f, 0.03f));
+            vignette.intensity.Override(0.38f);
+            vignette.smoothness.Override(0.5f);
 
             var toon = GetOrAdd<ToonVolume>(profile);
             toon.intensity.Override(1f);
@@ -514,8 +553,8 @@ namespace PoseFight.Toon.Editor
             toon.normalThreshold.Override(0.6f);
             toon.outlineFadeDistance.Override(250f);
             toon.colorSteps.Override(6);
-            toon.posterizeBlend.Override(0.35f);
-            toon.saturation.Override(1.08f);
+            toon.posterizeBlend.Override(0.3f);
+            toon.saturation.Override(1.0f);
 
             EditorUtility.SetDirty(profile);
             return profile;
@@ -585,16 +624,17 @@ namespace PoseFight.Toon.Editor
             }
 
             Undo.RecordObject(keyLight, "Toon Key Light");
-            keyLight.color = new Color(1f, 0.95f, 0.88f);
-            keyLight.intensity = 0.8f;
+            // Weak cool fill only: the arena is lit by the spotlights over the cage, not by a sun.
+            keyLight.color = new Color(0.7f, 0.78f, 1f);
+            keyLight.intensity = 0.12f;
             keyLight.shadows = LightShadows.Soft;
             keyLight.shadowStrength = 1f;
 
             Undo.RecordObject(keyLight.gameObject, "Toon Key Light");
             keyLight.gameObject.SetActive(true);
 
-            // Flat cool ambient: the toon shader multiplies it with the shade color for the dark side.
-            Color ambient = new Color(0.40f, 0.40f, 0.52f);
+            // Dark cool ambient: the toon shader multiplies it with the shade color for the dark side.
+            Color ambient = new Color(0.06f, 0.065f, 0.10f);
             RenderSettings.sun = keyLight;
             RenderSettings.ambientMode = AmbientMode.Flat;
             RenderSettings.ambientLight = ambient;

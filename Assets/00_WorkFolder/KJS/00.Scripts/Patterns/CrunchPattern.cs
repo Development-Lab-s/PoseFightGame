@@ -1,0 +1,21 @@
+using System;
+using UnityEngine;
+
+namespace _00_WorkFolder.KJS._00.Scripts.Patterns
+{
+    [Serializable]
+    
+    public class CrunchPattern : AbstractPattern
+    {
+        public override bool Apply(DG.Tweening.Sequence sequence, PatternViews views)
+        {
+            return views.ShowCrunch(sequence, DurationSecond);
+        }
+ 
+        public override void ApplyTiming()
+        {
+            timing = Time.time;
+        }
+        
+    }
+}

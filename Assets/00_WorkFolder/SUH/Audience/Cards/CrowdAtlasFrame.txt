@@ -1,0 +1,4 @@
+centerX=-0.0417
+centerY=0.8714
+centerZ=0.2572
+side=1.8986
