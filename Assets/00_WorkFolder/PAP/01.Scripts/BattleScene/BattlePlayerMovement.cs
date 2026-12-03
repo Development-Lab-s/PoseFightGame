@@ -4,7 +4,6 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
 {
     public class BattlePlayerMovement : MonoBehaviour
     {
-        [SerializeField] private float nearestDistance = 3f;
         private const int currentBPM = 120;
         private float waitTiming = 0;
 
