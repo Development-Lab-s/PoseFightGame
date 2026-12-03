@@ -57,8 +57,8 @@ namespace Mori.PoseDetection
     private const float HookMaxElbowAngle = 140f;
     private const long CalibrationHoldMs = 1000;
     private const int CalibrationMinSamples = 8;
-    private const float SlipEnter = 0.40f;
-    private const float SlipExit = 0.22f;
+    private const float SlipEnter = 0.20f;
+    private const float SlipExit = 0.10f;
     private const float DuckEnter = 0.45f;
     private const float DuckExit = 0.28f;
 

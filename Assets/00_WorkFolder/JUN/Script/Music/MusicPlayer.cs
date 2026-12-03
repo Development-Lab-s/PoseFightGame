@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using _00_WorkFolder.JUN.Script.Music;
+using _00_WorkFolder.KJS._00.Scripts.Patterns;
 using Mori.PoseDetection;
 using UnityEngine;
 using UnityEngine.Playables;
@@ -16,17 +17,18 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
     [SerializeField, Min(0f)] private float _lateWindow = 0.50f;
     [SerializeField] private RectTransform _punchTarget;
     [SerializeField] private RectTransform _punchApproach;
-    [SerializeField, Min(0.01f)] private float _punchRingLead = 1.2f;
 
+    internal const float MinimumCueLeadSeconds = 0.5f;
     private const double PoseResultGrace = 0.15;
     private const PoseAction PunchActions = PoseAction.LeftPunch | PoseAction.RightPunch;
     private readonly List<PatternMarker> _pending = new();
     private PlayableDirector _director;
     private bool _waitingForCalibration;
     private Vector3 _punchApproachStartScale;
+    private PunchTimingRing _punchApproachRing;
 
     public MusicData Data => _musicData;
-    internal float EarlyWindow => _earlyWindow;
+    internal float CueLeadSeconds => Mathf.Max(MinimumCueLeadSeconds, _earlyWindow);
     internal float LateWindow => _lateWindow;
     public event Action<Pattern, double> PatternReached;
     public event Action<Pattern, PoseAction, TimingGrade, double?> PatternJudged;
@@ -39,7 +41,11 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
     {
         _director = GetComponent<PlayableDirector>();
         _director.playOnAwake = false;
-        if (_punchApproach != null) _punchApproachStartScale = _punchApproach.localScale;
+        if (_punchApproach != null)
+        {
+            _punchApproachStartScale = _punchApproach.localScale;
+            _punchApproachRing = _punchApproach.GetComponent<PunchTimingRing>();
+        }
         if (_punchTarget != null) _punchTarget.gameObject.SetActive(false);
     }
 
@@ -112,14 +118,16 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
         if (_director.state == PlayState.Playing)
         {
             double time = _director.time;
+            float leadSeconds = CueLeadSeconds;
             foreach (var note in _pending)
             {
                 double remaining = note.time - time;
-                if (remaining > _punchRingLead) break;
-                if (!note.Pattern.AcceptsPose(PunchActions)) continue;
+                if (remaining > leadSeconds) break;
+                if (remaining < -_lateWindow || !note.Pattern.AcceptsPose(PunchActions)) continue;
 
-                float progress = 1f - Mathf.Clamp01((float)(remaining / _punchRingLead));
+                float progress = 1f - Mathf.Clamp01((float)(remaining / leadSeconds));
                 _punchApproach.localScale = Vector3.Lerp(_punchApproachStartScale, Vector3.one, progress);
+                if (_punchApproachRing != null) _punchApproachRing.SetAligned(remaining <= 0.0);
                 target.SetActive(true);
                 return;
             }

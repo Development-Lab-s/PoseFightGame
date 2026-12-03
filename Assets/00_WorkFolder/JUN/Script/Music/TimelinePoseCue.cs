@@ -11,10 +11,8 @@ namespace _00_WorkFolder.JUN.Script.Music
 {
     public sealed class TimelinePoseCue : MonoBehaviour
     {
-        private const double MinimumLeadSeconds = 0.5;
         private const float PulseSeconds = 0.14f;
-        private static readonly Color UppercutBlue = new Color(0.13f, 0.55f, 1f);
-        private static readonly Color HookPurple = new Color(0.66f, 0.36f, 1f);
+        private static readonly Color HookOrange = new Color32(255, 156, 86, 255);
         private static readonly Color DodgeRed = new Color(1f, 0.15f, 0.20f);
 
         [SerializeField] private PlayableDirector _director;
@@ -23,15 +21,16 @@ namespace _00_WorkFolder.JUN.Script.Music
         [SerializeField] private TMP_Text _label;
         [SerializeField, Min(0f)] private float _lateSeconds = 0.32f;
 
-        private enum Edge { Left, Right, Top, LowerLeft, LowerRight }
+        private enum Lane { DodgeLeft, DodgeRight, DodgeTop, HookLeft, HookRight, UppercutLeft, UppercutRight }
 
         private readonly System.Random _labelRandom = new();
         private double _labelMarkerTime = double.NaN;
         private Vector2 _labelOffset;
         private MusicPlayer _musicPlayer;
+        private PoseTimingArrow _arrow;
         private TimelineAsset _timeline;
-        private (double Time, string Label, Edge Edge, Color Tint)[] _cues =
-            Array.Empty<(double, string, Edge, Color)>();
+        private (double Time, string Label, Lane Lane)[] _cues =
+            Array.Empty<(double, string, Lane)>();
 
         private void Awake()
         {
@@ -53,12 +52,12 @@ namespace _00_WorkFolder.JUN.Script.Music
             {
                 _timeline = timeline;
                 _cues = track == null
-                    ? Array.Empty<(double, string, Edge, Color)>()
+                    ? Array.Empty<(double, string, Lane)>()
                     : track.GetMarkers().OfType<PatternMarker>()
                         .Select(marker =>
                         {
                             var style = GetStyle(marker.Pattern);
-                            return (Time: marker.time, style.Label, style.Edge, style.Tint);
+                            return (Time: marker.time, style.Label, style.Lane);
                         })
                         .Where(cue => cue.Label != null)
                         .OrderBy(cue => cue.Time)
@@ -68,9 +67,7 @@ namespace _00_WorkFolder.JUN.Script.Music
             if (track != null && !track.muted)
             {
                 double time = _director.time;
-                double leadSeconds = _musicPlayer != null
-                    ? Math.Max(MinimumLeadSeconds, _musicPlayer.EarlyWindow)
-                    : MinimumLeadSeconds;
+                float leadSeconds = _musicPlayer != null ? _musicPlayer.CueLeadSeconds : MusicPlayer.MinimumCueLeadSeconds;
                 float lateSeconds = _musicPlayer != null ? _musicPlayer.LateWindow : _lateSeconds;
                 foreach (var cue in _cues)
                 {
@@ -78,8 +75,8 @@ namespace _00_WorkFolder.JUN.Script.Music
                     if (remaining < -lateSeconds) continue;
                     if (remaining > leadSeconds) break;
 
-                    ShowRegion(cue.Edge, cue.Tint, remaining, leadSeconds);
-                    ShowLabel(cue.Label, cue.Time, remaining, leadSeconds, lateSeconds);
+                    bool showsArrow = ShowCue(cue.Lane, remaining, leadSeconds);
+                    ShowLabel(cue.Label, cue.Time, remaining, leadSeconds, lateSeconds, showsArrow);
                     return;
                 }
             }
@@ -87,36 +84,70 @@ namespace _00_WorkFolder.JUN.Script.Music
             Hide();
         }
 
-        private void ShowRegion(Edge edge, Color tint, double remaining, double leadSeconds)
+        private bool ShowCue(Lane lane, double remaining, double leadSeconds)
         {
-            var (min, max) = edge switch
+            float progress = Mathf.Clamp01(1f - (float)(remaining / leadSeconds));
+            bool onBeat = remaining <= 0.0;
+            var (start, target, tint) = lane switch
             {
-                Edge.Left => (Vector2.zero, new Vector2(0.44f, 1f)),
-                Edge.Right => (new Vector2(0.56f, 0f), Vector2.one),
-                Edge.Top => (new Vector2(0f, 0.62f), Vector2.one),
-                Edge.LowerLeft => (Vector2.zero, new Vector2(0.44f, 0.38f)),
-                _ => (new Vector2(0.56f, 0f), new Vector2(1f, 0.38f)),
+                Lane.HookLeft => (new Vector2(0.21f, 0.43f), new Vector2(0.72f, 0.43f), HookOrange),
+                Lane.HookRight => (new Vector2(0.79f, 0.43f), new Vector2(0.28f, 0.43f), HookOrange),
+                Lane.UppercutLeft => (new Vector2(0.28f, 0.13f), new Vector2(0.28f, 0.67f), CameraPreviewView.SlipGuideColor),
+                Lane.UppercutRight => (new Vector2(0.72f, 0.13f), new Vector2(0.72f, 0.67f), CameraPreviewView.SlipGuideColor),
+                _ => (Vector2.zero, Vector2.zero, Color.clear),
+            };
+
+            if (start != target)
+            {
+                _region.enabled = false;
+                _meter.enabled = false;
+                if (_arrow == null) _arrow = CreateArrow();
+                _arrow.Show(start, target, progress, onBeat, tint);
+                return true;
+            }
+
+            if (_arrow != null) _arrow.enabled = false;
+            float pulse = onBeat ? Mathf.Clamp01(1f + (float)remaining / PulseSeconds) : 0f;
+            ShowDodgeRegion(lane, progress, pulse);
+            return false;
+        }
+
+        private PoseTimingArrow CreateArrow()
+        {
+            var cue = new GameObject("Pose Timing Arrow", typeof(RectTransform), typeof(PoseTimingArrow));
+            cue.layer = _label.gameObject.layer;
+            var arrow = cue.GetComponent<PoseTimingArrow>();
+            arrow.raycastTarget = false;
+            var rect = arrow.rectTransform;
+            rect.SetParent(_label.transform.parent, false);
+            rect.SetSiblingIndex(_label.transform.GetSiblingIndex());
+            Stretch(rect, Vector2.zero, Vector2.one);
+            return arrow;
+        }
+
+        private void ShowDodgeRegion(Lane lane, float fill, float pulse)
+        {
+            var (min, max) = lane switch
+            {
+                Lane.DodgeLeft => (Vector2.zero, new Vector2(0.44f, 1f)),
+                Lane.DodgeRight => (new Vector2(0.56f, 0f), Vector2.one),
+                _ => (new Vector2(0f, 0.62f), Vector2.one),
             };
             Stretch(_region.rectTransform, min, max);
-
-            float fill = Mathf.Clamp01(1f - (float)(remaining / leadSeconds));
-            var (fillMin, fillMax) = edge switch
+            var (fillMin, fillMax) = lane switch
             {
-                Edge.Left => (Vector2.zero, new Vector2(fill, 1f)),
-                Edge.Right => (new Vector2(1f - fill, 0f), Vector2.one),
-                Edge.Top => (new Vector2(0f, 1f - fill), Vector2.one),
-                _ => (Vector2.zero, new Vector2(1f, fill)),
+                Lane.DodgeLeft => (Vector2.zero, new Vector2(fill, 1f)),
+                Lane.DodgeRight => (new Vector2(1f - fill, 0f), Vector2.one),
+                _ => (new Vector2(0f, 1f - fill), Vector2.one),
             };
             Stretch(_meter.rectTransform, fillMin, fillMax);
-
-            float pulse = remaining <= 0.0 ? Mathf.Clamp01(1f + (float)remaining / PulseSeconds) : 0f;
-            _region.color = new Color(tint.r, tint.g, tint.b, 0.10f);
-            _meter.color = new Color(tint.r, tint.g, tint.b, 0.30f + pulse * 0.25f);
+            _region.color = new Color(DodgeRed.r, DodgeRed.g, DodgeRed.b, 0.10f);
+            _meter.color = new Color(DodgeRed.r, DodgeRed.g, DodgeRed.b, 0.30f + pulse * 0.25f);
             _region.enabled = true;
             _meter.enabled = fill > 0f;
         }
 
-        private void ShowLabel(string label, double markerTime, double remaining, double leadSeconds, float lateSeconds)
+        private void ShowLabel(string label, double markerTime, double remaining, double leadSeconds, float lateSeconds, bool showsArrow)
         {
             if (!_label.enabled || _labelMarkerTime != markerTime || _label.text != label)
             {
@@ -132,7 +163,9 @@ namespace _00_WorkFolder.JUN.Script.Music
             float height = Mathf.Sin(Mathf.PI * jump) * 84f - 60f * jump * jump;
             float pop = Mathf.Clamp01(elapsed / 0.24f);
             float scale = Mathf.Lerp(0.70f, 1f, pop) + Mathf.Sin(Mathf.PI * pop) * 0.30f;
-            _label.rectTransform.anchoredPosition = _labelOffset + Vector2.up * height;
+            _label.rectTransform.anchoredPosition = showsArrow
+                ? Vector2.up * (_arrow.rectTransform.rect.height * 0.22f)
+                : _labelOffset + Vector2.up * height;
             _label.rectTransform.localScale = Vector3.one * scale;
             _label.alpha = Mathf.Clamp01((float)(remaining + lateSeconds) / 0.16f);
             _label.enabled = true;
@@ -148,25 +181,31 @@ namespace _00_WorkFolder.JUN.Script.Music
 
         private void OnDisable() => Hide();
 
+        private void OnDestroy()
+        {
+            if (_arrow != null) Destroy(_arrow.gameObject);
+        }
+
         private void Hide()
         {
             if (_region != null) _region.enabled = false;
             if (_meter != null) _meter.enabled = false;
             if (_label != null) _label.enabled = false;
+            if (_arrow != null) _arrow.enabled = false;
         }
 
-        private static (string Label, Edge Edge, Color Tint) GetStyle(Pattern pattern)
+        private static (string Label, Lane Lane) GetStyle(Pattern pattern)
         {
             if (pattern == null) return default;
             return pattern.RequiredPoses switch
             {
-                PoseAction.Duck => ("DUCK", Edge.Top, DodgeRed),
-                PoseAction.LeftSlip => ("SLIP LEFT", Edge.Right, DodgeRed),
-                PoseAction.RightSlip => ("SLIP RIGHT", Edge.Left, DodgeRed),
-                PoseAction.LeftUppercut => ("UPPER LEFT", Edge.LowerLeft, UppercutBlue),
-                PoseAction.RightUppercut => ("UPPER RIGHT", Edge.LowerRight, UppercutBlue),
-                PoseAction.LeftHook => ("HOOK LEFT", Edge.Left, HookPurple),
-                PoseAction.RightHook => ("HOOK RIGHT", Edge.Right, HookPurple),
+                PoseAction.Duck => ("DUCK", Lane.DodgeTop),
+                PoseAction.LeftSlip => ("SLIP LEFT", Lane.DodgeRight),
+                PoseAction.RightSlip => ("SLIP RIGHT", Lane.DodgeLeft),
+                PoseAction.LeftUppercut => ("UPPER LEFT", Lane.UppercutLeft),
+                PoseAction.RightUppercut => ("UPPER RIGHT", Lane.UppercutRight),
+                PoseAction.LeftHook => ("HOOK LEFT", Lane.HookLeft),
+                PoseAction.RightHook => ("HOOK RIGHT", Lane.HookRight),
                 _ => default,
             };
         }
