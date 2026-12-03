@@ -11,9 +11,9 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
     [SerializeField] private MusicData _musicData;
     [SerializeField] private bool _playOnStart = true;
     [SerializeField] private PoseDetectionRunner _poseRunner;
-    [SerializeField, Min(0f)] private float _perfectWindow = 0.13f;
-    [SerializeField, Min(0f)] private float _earlyWindow = 0.40f;
-    [SerializeField, Min(0f)] private float _lateWindow = 0.32f;
+    [SerializeField, Min(0f)] private float _perfectWindow = 0.22f;
+    [SerializeField, Min(0f)] private float _earlyWindow = 0.55f;
+    [SerializeField, Min(0f)] private float _lateWindow = 0.50f;
     [SerializeField] private RectTransform _punchTarget;
     [SerializeField] private RectTransform _punchApproach;
     [SerializeField, Min(0.01f)] private float _punchRingLead = 1.2f;
@@ -26,6 +26,8 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
     private Vector3 _punchApproachStartScale;
 
     public MusicData Data => _musicData;
+    internal float EarlyWindow => _earlyWindow;
+    internal float LateWindow => _lateWindow;
     public event Action<Pattern, double> PatternReached;
     public event Action<Pattern, PoseAction, TimingGrade, double?> PatternJudged;
 
@@ -175,6 +177,5 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
 
         // Share the authored target time, even when the frame receives it slightly later.
         PatternReached?.Invoke(pattern, marker.time);
-        Debug.Log($"{pattern.name} | target {marker.time:F3}s", this);
     }
 }

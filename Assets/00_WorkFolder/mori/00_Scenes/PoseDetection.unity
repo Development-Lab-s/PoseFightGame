@@ -635,6 +635,7 @@ MonoBehaviour:
   _minDetectionConfidence: 0.5
   _minPresenceConfidence: 0.5
   _minTrackingConfidence: 0.5
+  _debugPose: 1
 --- !u!114 &1229135962
 MonoBehaviour:
   m_ObjectHideFlags: 0

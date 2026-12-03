@@ -11,9 +11,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
         private readonly Transform _jump;
         private readonly Transform _crunch;
         private readonly Transform _fade;
-        private readonly Transform _guard;
         private readonly Image[] _fadeImages;
-        private readonly Image[] _guardImages;
         private readonly RectTransform _declineCircle;
         private readonly Vector2 _circleStartSize;
         private GameObject _visibleImage;
@@ -24,9 +22,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
             _jump = patternImages?.Find("Jump Warning");
             _crunch = patternImages?.Find("Crunch Warning");
             _fade = patternImages?.Find("Fade Warning");
-            _guard = patternImages?.Find("Guard Warning");
             _fadeImages = FindWarningImages(_fade);
-            _guardImages = FindWarningImages(_guard);
             _declineCircle = _punch?.Find("DeclineCircle") as RectTransform;
 
             if (_declineCircle != null) _circleStartSize = _declineCircle.sizeDelta;
@@ -34,7 +30,6 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
             if (_jump != null) _jump.gameObject.SetActive(false);
             if (_crunch != null) _crunch.gameObject.SetActive(false);
             if (_fade != null) _fade.gameObject.SetActive(false);
-            if (_guard != null) _guard.gameObject.SetActive(false);
         }
 
         public bool ShowPunch(Sequence sequence, float duration)
@@ -55,9 +50,6 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
 
         public bool ShowFade(Sequence sequence, float duration) =>
             ShowRandomWarning(_fade, _fadeImages, sequence, duration);
-
-        public bool ShowGuard(Sequence sequence, float duration) =>
-            ShowRandomWarning(_guard, _guardImages, sequence, duration);
 
         private bool ShowRandomWarning(Transform warning, Image[] images, Sequence sequence, float duration)
         {

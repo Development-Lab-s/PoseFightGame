@@ -11,12 +11,15 @@ namespace Mori.PoseDetection
   {
     None = 0,
     LeftPunch = 1 << 0,
-    LeftGuard = 1 << 1,
-    RightGuard = 1 << 2,
+    // Serialized pattern assets store these bit values.
     Duck = 1 << 3,
     LeftSlip = 1 << 4,
     RightSlip = 1 << 5,
     RightPunch = 1 << 6,
+    LeftUppercut = 1 << 7,
+    RightUppercut = 1 << 8,
+    LeftHook = 1 << 9,
+    RightHook = 1 << 10,
   }
 
   public sealed class PoseCatalog
@@ -24,17 +27,12 @@ namespace Mori.PoseDetection
     private static readonly PoseAction[] Actions =
     {
       PoseAction.LeftPunch, PoseAction.RightPunch,
-      PoseAction.LeftGuard, PoseAction.RightGuard, PoseAction.Duck,
-      PoseAction.LeftSlip, PoseAction.RightSlip,
+      PoseAction.LeftUppercut, PoseAction.RightUppercut,
+      PoseAction.LeftHook, PoseAction.RightHook,
+      PoseAction.Duck, PoseAction.LeftSlip, PoseAction.RightSlip,
     };
 
     internal const float MinVisibility = 0.5f;
-    internal const float GuardEnterAngle = 110f;
-    internal const float GuardExitAngle = 125f;
-    internal const float GuardEnterDistance = 0.95f;
-    internal const float GuardExitDistance = 1.05f;
-    private const float GuardEnterMaxFaceDepth = 0.50f;
-    private const float GuardExitMaxFaceDepth = 0.60f;
     internal const float PunchMinWristVisibility = 0.30f;
     internal const float PunchMinForwardReach = 0.25f;
     internal const float PunchMinForwardChange = 0.10f;
@@ -44,6 +42,19 @@ namespace Mori.PoseDetection
     private const float PunchReturnMargin = 0.08f;
     internal const long PunchWindowMs = 350;
     private const long PunchCooldownMs = 180;
+    private const long ArmGestureWindowMs = 330;
+    private const long ArmGestureMinDurationMs = 60;
+    private const float UppercutStartHeight = -0.24f;
+    private const float UppercutEndHeight = -0.05f;
+    private const float UppercutMinRise = 0.35f;
+    private const float UppercutMinForearmRise = 0.12f;
+    private const float UppercutMinForwardReach = 0.12f;
+    private const float HookStartLateral = 0.08f;
+    private const float HookEndLateral = 0.30f;
+    private const float HookMinSweep = 0.32f;
+    private const float HookMaxHeightChange = 0.22f;
+    private const float HookMinForwardReach = 0.12f;
+    private const float HookMaxElbowAngle = 140f;
     private const long CalibrationHoldMs = 1000;
     private const int CalibrationMinSamples = 8;
     private const float SlipEnter = 0.40f;
@@ -55,13 +66,21 @@ namespace Mori.PoseDetection
     {
       public readonly Queue<(long Timestamp, float Depth, float Reach)> WristSamples =
         new Queue<(long Timestamp, float Depth, float Reach)>();
+      public readonly Queue<(long Timestamp, float Height, float Lateral)> GestureSamples =
+        new Queue<(long Timestamp, float Height, float Lateral)>();
       public float? ReturnDepth;
       public float? ArmLength;
       public long LastPunchTimestamp = -1;
 
-      public void Reset()
+      public void ClearSamples()
       {
         WristSamples.Clear();
+        GestureSamples.Clear();
+      }
+
+      public void Reset()
+      {
+        ClearSamples();
         ReturnDepth = null;
         ArmLength = null;
         LastPunchTimestamp = -1;
@@ -118,8 +137,7 @@ namespace Mori.PoseDetection
       var held = GetScreenPose(screenJoints, mirrored);
       var world = result.poseWorldLandmarks;
       var joints = world != null && world.Count > 0 ? world[0].landmarks : null;
-      bool leftPunch = false;
-      bool rightPunch = false;
+      PoseAction armActions = PoseAction.None;
       int leftOffset = mirrored ? 1 : 0;
       int rightOffset = 1 - leftOffset;
       if (TryGetPoint(joints, 11 + leftOffset, out var leftShoulder) &&
@@ -128,34 +146,32 @@ namespace Mori.PoseDetection
         float shoulderWidth = Vector3.Distance(leftShoulder, rightShoulder);
         if (shoulderWidth > 0.001f)
         {
-          Vector3? nose = TryGetPoint(joints, 0, out var head) ? head : (Vector3?)null;
-          leftPunch = EvaluateArm(joints, 13 + leftOffset, 15 + leftOffset, leftShoulder, nose, shoulderWidth,
-            timestamp, _leftArm, PoseAction.LeftGuard, ref held);
-          rightPunch = EvaluateArm(joints, 13 + rightOffset, 15 + rightOffset, rightShoulder, nose, shoulderWidth,
-            timestamp, _rightArm, PoseAction.RightGuard, ref held);
+          float leftInward = Mathf.Sign(rightShoulder.x - leftShoulder.x);
+          armActions = EvaluateArm(joints, leftOffset, leftShoulder, shoulderWidth,
+            leftInward, timestamp, _leftArm, true);
+          armActions |= EvaluateArm(joints, rightOffset, rightShoulder, shoulderWidth,
+            -leftInward, timestamp, _rightArm, false);
         }
         else
         {
-          _leftArm.WristSamples.Clear();
-          _rightArm.WristSamples.Clear();
+          _leftArm.ClearSamples();
+          _rightArm.ClearSamples();
         }
       }
       else
       {
-        _leftArm.WristSamples.Clear();
-        _rightArm.WristSamples.Clear();
+        _leftArm.ClearSamples();
+        _rightArm.ClearSamples();
       }
 
       var entered = held & ~HeldPoses;
       HeldPoses = held;
       // Record the starting pose without treating calibration as a game input.
       if (!wasCalibrated) return;
-      if (leftPunch) entered |= PoseAction.LeftPunch;
-      if (rightPunch) entered |= PoseAction.RightPunch;
+      entered |= armActions;
       foreach (var action in Actions)
       {
         if ((entered & action) == 0) continue;
-        Debug.Log($"[Pose] {action} ({timestamp} ms)");
         PoseRecognized?.Invoke(action, timestamp);
       }
     }
@@ -238,44 +254,86 @@ namespace Mori.PoseDetection
       return PoseAction.None;
     }
 
-    private bool EvaluateArm(List<Landmark> joints, int elbowIndex, int wristIndex, Vector3 shoulder,
-      Vector3? nose, float shoulderWidth, long timestamp, ArmState arm,
-      PoseAction guardAction, ref PoseAction held)
+    private PoseAction EvaluateArm(List<Landmark> joints, int offset, Vector3 shoulder,
+      float shoulderWidth, float inward, long timestamp, ArmState arm, bool isLeft)
     {
+      int elbowIndex = 13 + offset;
+      int wristIndex = 15 + offset;
+      PoseAction punchAction = isLeft ? PoseAction.LeftPunch : PoseAction.RightPunch;
+      PoseAction uppercutAction = isLeft ? PoseAction.LeftUppercut : PoseAction.RightUppercut;
+      PoseAction hookAction = isLeft ? PoseAction.LeftHook : PoseAction.RightHook;
       if (!TryGetPoint(joints, wristIndex, out var wrist, PunchMinWristVisibility))
       {
-        arm.WristSamples.Clear();
-        return false;
+        arm.ClearSamples();
+        return PoseAction.None;
       }
 
       float forwardReach = (shoulder.z - wrist.z) / shoulderWidth;
       float reach = Vector3.Distance(shoulder, wrist) / shoulderWidth;
       bool hasElbow = TryGetPoint(joints, elbowIndex, out var elbow);
       bool hasClearWrist = (joints[wristIndex].visibility ?? 0f) >= MinVisibility;
+      if (hasElbow && hasClearWrist)
+      {
+        float wristHeight = (shoulder.y - wrist.y) / shoulderWidth;
+        float forearmRise = (elbow.y - wrist.y) / shoulderWidth;
+        float lateral = (wrist.x - shoulder.x) * inward / shoulderWidth;
+        float elbowAngle = Vector3.Angle(shoulder - elbow, wrist - elbow);
+        PoseAction gesture = EvaluateArmGesture(arm, wristHeight, forearmRise, forwardReach, lateral,
+          elbowAngle, timestamp, uppercutAction, hookAction);
+        if (gesture != PoseAction.None)
+        {
+          arm.WristSamples.Clear();
+          return gesture;
+        }
+      }
+      else
+      {
+        arm.GestureSamples.Clear();
+      }
+
       bool punch = EvaluatePunch(arm, forwardReach, reach, timestamp);
-      if (!hasElbow || !hasClearWrist) return punch;
+      if (punch) arm.GestureSamples.Clear();
+      PoseAction action = punch ? punchAction : PoseAction.None;
+      if (!hasElbow || !hasClearWrist) return action;
 
       var upperArm = shoulder - elbow;
       var forearm = wrist - elbow;
       if (upperArm.sqrMagnitude < 0.000001f || forearm.sqrMagnitude < 0.000001f)
-        return punch;
+        return action;
 
       float armLength = (upperArm.magnitude + forearm.magnitude) / shoulderWidth;
       arm.ArmLength = arm.ArmLength.HasValue ? Mathf.Lerp(arm.ArmLength.Value, armLength, 0.15f) : armLength;
-      if (punch || !nose.HasValue) return punch;
+      return action;
+    }
 
-      bool wasGuarding = (HeldPoses & guardAction) != 0;
-      float guardMaxFaceDepth = wasGuarding ? GuardExitMaxFaceDepth : GuardEnterMaxFaceDepth;
-      if (nose.Value.z - wrist.z > guardMaxFaceDepth * shoulderWidth) return false;
+    private static PoseAction EvaluateArmGesture(ArmState arm, float height, float forearmRise,
+      float forwardReach, float lateral, float elbowAngle, long timestamp, PoseAction uppercut, PoseAction hook)
+    {
+      var samples = arm.GestureSamples;
+      while (samples.Count > 0 && timestamp - samples.Peek().Timestamp > ArmGestureWindowMs)
+        samples.Dequeue();
 
-      float angle = Vector3.Angle(upperArm, forearm);
-      float guardAngle = wasGuarding ? GuardExitAngle : GuardEnterAngle;
-      float guardDistance = wasGuarding ? GuardExitDistance : GuardEnterDistance;
-      if (angle <= guardAngle &&
-          Vector3.Distance(wrist, nose.Value) <= guardDistance * shoulderWidth)
-        held |= guardAction;
+      bool canBeUppercut = height >= UppercutEndHeight && forearmRise >= UppercutMinForearmRise &&
+        forwardReach >= UppercutMinForwardReach;
+      bool canBeHook = lateral >= HookEndLateral && forwardReach >= HookMinForwardReach &&
+        elbowAngle > 0f && elbowAngle < HookMaxElbowAngle;
+      PoseAction gesture = PoseAction.None;
+      foreach (var sample in samples)
+      {
+        if (timestamp - sample.Timestamp < ArmGestureMinDurationMs) break;
+        if (canBeUppercut && sample.Height <= UppercutStartHeight && height - sample.Height >= UppercutMinRise)
+        {
+          gesture = uppercut;
+          break;
+        }
+        if (canBeHook && sample.Lateral <= HookStartLateral && lateral - sample.Lateral >= HookMinSweep &&
+            Mathf.Abs(height - sample.Height) <= HookMaxHeightChange)
+          gesture = hook;
+      }
 
-      return punch;
+      if (gesture != PoseAction.None) samples.Clear();
+      else samples.Enqueue((timestamp, height, lateral));
+      return gesture;
     }
 
     private static bool EvaluatePunch(ArmState arm, float forwardReach, float reach, long timestamp)
