@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ffe733c76527e1c49a0d6f7f5d1d69d9, type: 3}
+  m_Name: WallSpotRig
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.SUH.ArenaFX.Scripts.Data.WallSpotRigSO
+  <color>k__BackingField: {r: 1, g: 0.96, b: 0.9, a: 1}
+  <lightIntensity>k__BackingField: 5000
+  <spotAngle>k__BackingField: 5.5
+  <shadows>k__BackingField: 0
+  <beamMaterial>k__BackingField: {fileID: 2100000, guid: 1a7340823ae3591459ee8093ac693c9e, type: 2}
+  <beamIntensity>k__BackingField: 0.8
+  <beamStartRadius>k__BackingField: 0.5
+  <beamLengthRatio>k__BackingField: 0.97
+  <starFlareMaterial>k__BackingField: {fileID: 2100000, guid: 285e6dca7d6019a40825cbb319df6697, type: 2}
+  <streakFlareMaterial>k__BackingField: {fileID: 2100000, guid: 749237923e3a2e74799462d8c638088d, type: 2}
+  <starSize>k__BackingField: 9
+  <streakSize>k__BackingField: {x: 44, y: 11}
+  <targetScatter>k__BackingField: 6
+  <seed>k__BackingField: 7

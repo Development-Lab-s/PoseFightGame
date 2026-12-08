@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
-using PoseFight.Toon;
+using _00_WorkFolder.SUH.Toon.Scripts;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -35,96 +35,6 @@ namespace PoseFight.Toon.Editor
             "Banner", "Material.004", "Material.005",
         };
 
-        // One-shot auto apply: if this file exists after a script reload, the toon look is applied
-        // to the open scene (only when it is the toon scene) and the file is deleted.
-        const string ApplyRequestFile = "Library/PoseFightToon.apply";
-        const string TargetSceneName = "characterScene_toon";
-
-        static double _nextRequestCheck;
-
-        [InitializeOnLoadMethod]
-        static void RegisterApplyRequestWatcher()
-        {
-            EditorApplication.update -= PollApplyRequest;
-            EditorApplication.update += PollApplyRequest;
-        }
-
-        static void PollApplyRequest()
-        {
-            if (EditorApplication.timeSinceStartup < _nextRequestCheck) return;
-            _nextRequestCheck = EditorApplication.timeSinceStartup + 1.0;
-
-            if (File.Exists(DumpRequestFile) && !EditorApplication.isCompiling)
-            {
-                File.Delete(DumpRequestFile);
-                DumpSourceMaterials();
-            }
-
-            if (!File.Exists(ApplyRequestFile)) return;
-            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating)
-                return;
-            Scene scene = SceneManager.GetActiveScene();
-            if (scene.name != TargetSceneName) return;
-
-            File.Delete(ApplyRequestFile);
-            Debug.Log($"[PoseFight Toon] Auto-applying toon look to '{scene.name}'...");
-            try
-            {
-                Apply(scene, false);
-            }
-            catch (System.Exception e)
-            {
-                Debug.LogError($"[PoseFight Toon] Failed: {e}");
-            }
-        }
-
-        const string DumpRequestFile = "Library/PoseFightToon.dump";
-        const string DumpOutputFile = "Library/PoseFightToonDump.txt";
-
-        // Diagnostics: writes the source material setup of every toon material to Library/PoseFightToonDump.txt
-        static void DumpSourceMaterials()
-        {
-            var sb = new System.Text.StringBuilder();
-            foreach (string guid in AssetDatabase.FindAssets("t:Material", new[] { MaterialFolder }))
-            {
-                var toon = AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(guid));
-                string src = toon.GetTag("PoseFightToonSource", false);
-                sb.AppendLine($"== {toon.name}  src={src}");
-                string[] parts = src.Split(':');
-                if (parts.Length != 2) continue;
-                string srcPath = AssetDatabase.GUIDToAssetPath(parts[0]);
-                Material srcMat = null;
-                foreach (Object o in AssetDatabase.LoadAllAssetsAtPath(srcPath))
-                    if (o is Material m && AssetDatabase.TryGetGUIDAndLocalFileIdentifier(m, out _, out long id) && id.ToString() == parts[1])
-                        srcMat = m;
-                if (srcMat == null) { sb.AppendLine("   (source not found)"); continue; }
-                sb.AppendLine($"   shader={srcMat.shader.name} queue={srcMat.renderQueue} keywords=[{string.Join(",", srcMat.shaderKeywords)}]");
-                Shader sh = srcMat.shader;
-                for (int i = 0; i < sh.GetPropertyCount(); i++)
-                {
-                    string n = sh.GetPropertyName(i);
-                    switch (sh.GetPropertyType(i))
-                    {
-                        case UnityEngine.Rendering.ShaderPropertyType.Texture:
-                            Texture t = srcMat.GetTexture(n);
-                            if (t != null) sb.AppendLine($"   tex {n} = {t.name} ({t.width}x{t.height}) scale={srcMat.GetTextureScale(n)} offset={srcMat.GetTextureOffset(n)}");
-                            break;
-                        case UnityEngine.Rendering.ShaderPropertyType.Color:
-                            sb.AppendLine($"   col {n} = {srcMat.GetColor(n)}");
-                            break;
-                        case UnityEngine.Rendering.ShaderPropertyType.Vector:
-                            sb.AppendLine($"   vec {n} = {srcMat.GetVector(n)}");
-                            break;
-                        default:
-                            sb.AppendLine($"   flt {n} = {srcMat.GetFloat(n)}");
-                            break;
-                    }
-                }
-            }
-            File.WriteAllText(DumpOutputFile, sb.ToString());
-            Debug.Log($"[PoseFight Toon] Dumped source materials to {DumpOutputFile}");
-        }
-
         [MenuItem("Tools/PoseFight/Toon/Apply Toon Look To Open Scene")]
         public static void ApplyToOpenScene()
         {
@@ -135,7 +45,8 @@ namespace PoseFight.Toon.Editor
         {
             if (confirm && !EditorUtility.DisplayDialog("PoseFight Toon",
                     $"'{scene.name}' 씬에 툰 머티리얼 / 툰 볼륨 / 라이팅을 적용합니다.\n" +
-                    "(씬 변경은 Ctrl+Z로 되돌릴 수 있고, 저장은 직접 해주세요)", "적용", "취소"))
+                    "씬 안의 변경은 Ctrl+Z로 되돌릴 수 있지만, 라이팅 설정, 렌더러 에셋, 새 머티리얼 파일은 되돌려지지 않습니다.\n" +
+                    "(저장은 직접 해주세요)", "적용", "취소"))
                 return;
 
             Shader toonShader = Shader.Find(ToonShaderName);
@@ -610,8 +521,11 @@ namespace PoseFight.Toon.Editor
         {
             Light keyLight = null;
             foreach (GameObject root in scene.GetRootGameObjects())
+            {
                 foreach (Light l in root.GetComponentsInChildren<Light>(true))
                     if (l.type == LightType.Directional) { keyLight = l; break; }
+                if (keyLight != null) break;
+            }
 
             if (keyLight == null)
             {

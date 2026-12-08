@@ -12317,6 +12317,22 @@ Transform:
   - {fileID: 1536273602}
   m_Father: {fileID: 851994551}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &371658958 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8139030437700997137, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+  m_PrefabInstance: {fileID: 1276329189}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9918c94f42485bd468cb6d871843d12d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.SUH.ArenaShow.Scripts.ShowOverlay
+--- !u!224 &371658959 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+  m_PrefabInstance: {fileID: 1276329189}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &374785637 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -7031962153670263563, guid: 0c81f1c845952de49b5cafe2b5061395, type: 3}
@@ -18345,6 +18361,7 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4507059109331306063, guid: d01a7898e47aac24692034e1e7d724bc, type: 3}
   m_PrefabInstance: {fileID: 1110118285}
   m_PrefabAsset: {fileID: 0}
+<<<<<<< Updated upstream
 --- !u!1 &555599045
 GameObject:
   m_ObjectHideFlags: 0
@@ -18397,6 +18414,8 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1278349979}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+=======
+>>>>>>> Stashed changes
 --- !u!1001 &559284297
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26219,11 +26238,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8329460133400399697, guid: 1ea66b3719baced478c98949f917f3ba, type: 3}
   m_PrefabInstance: {fileID: 1132998153284551736}
   m_PrefabAsset: {fileID: 0}
---- !u!95 &659199726 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 273899597067460692, guid: 1ea66b3719baced478c98949f917f3ba, type: 3}
-  m_PrefabInstance: {fileID: 1132998153284551736}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &659199727 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6979018099565082907, guid: 1ea66b3719baced478c98949f917f3ba, type: 3}
@@ -26241,8 +26255,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 19aaf5417bf517345bf3152ff7c4ea75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PoseFight.ArenaShow.ShowAnimatorCue
-  animator: {fileID: 659199726}
   crossFade: 0.15
+  idleState: IDLE
 --- !u!114 &659199729
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26255,7 +26269,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a47046f92efe804fa450dd25df74499, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PoseFight.ArenaShow.ShowWalker
-  animator: {fileID: 659199726}
   paths:
   - name: 0_GateWalkOut
     points:
@@ -37191,6 +37204,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83a097d635a419541a31c2e6018352da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PoseFight.ArenaShow.WalkoutGate
+  data: {fileID: 11400000, guid: 84b5f5ef00f106c448409692b14f29e8, type: 2}
   leds:
   - {fileID: 789994303}
   - {fileID: 1663712943}
@@ -37202,15 +37216,10 @@ MonoBehaviour:
   - {fileID: 2143539424}
   - {fileID: 2056612713}
   - {fileID: 753258169}
-  ledColor: {r: 2, g: 0.4, b: 0.28, a: 2}
-  pulseSpeed: 0.5
-  pulseAmount: 0.35
+  ledColor: {r: 1, g: 0.2, b: 0.14, a: 1}
   strobeLights:
   - {fileID: 2104432528}
-  strobeRate: 8
-  strobeLedBoost: 2.2
   backLight: {fileID: 506485507}
-  backLightBoost: 1.6
 --- !u!4 &873757208
 Transform:
   m_ObjectHideFlags: 0
@@ -47077,6 +47086,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83a097d635a419541a31c2e6018352da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PoseFight.ArenaShow.WalkoutGate
+  data: {fileID: 11400000, guid: 84b5f5ef00f106c448409692b14f29e8, type: 2}
   leds:
   - {fileID: 19289185}
   - {fileID: 2069223257}
@@ -47088,15 +47098,10 @@ MonoBehaviour:
   - {fileID: 407252636}
   - {fileID: 1712680270}
   - {fileID: 2063610077}
-  ledColor: {r: 0.7, g: 1.2, b: 2, a: 2}
-  pulseSpeed: 0.5
-  pulseAmount: 0.35
+  ledColor: {r: 0.35, g: 0.6, b: 1, a: 1}
   strobeLights:
   - {fileID: 222192228}
-  strobeRate: 8
-  strobeLedBoost: 2.2
   backLight: {fileID: 1602751229}
-  backLightBoost: 1.6
 --- !u!4 &1190356353
 Transform:
   m_ObjectHideFlags: 0
@@ -50520,6 +50525,103 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9612b6a5928757449bc066ca586553d4, type: 3}
+--- !u!1001 &1276329189
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1278349979}
+    m_Modifications:
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1519101247389251570, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1609582857198610059, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
+      propertyPath: m_Name
+      value: Overlay
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 69f17234f08f3cd4c96a085e461b6613, type: 3}
 --- !u!1001 &1277285976
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -50622,7 +50724,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4c571869d2b3b334aac3fe782c0ed7e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PoseFight.ArenaShow.ArenaShowDirector
+  data: {fileID: 11400000, guid: 36623aaa4a9c08048a95008520e892a9, type: 2}
   targetCamera: {fileID: 75722911}
+  overlay: {fileID: 371658958}
+  crowdFlashes: {fileID: 2087451393}
+  followSpot: {fileID: 1979099758}
+  playOnStart: 1
   shots:
   - name: Arena Open
     duration: 7
@@ -51234,6 +51341,22 @@ MonoBehaviour:
               m_StringArgument: 
               m_BoolArgument: 0
             m_CallState: 2
+    - time: 0.02
+      action:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 659199728}
+            m_TargetAssemblyTypeName: PoseFight.ArenaShow.ShowAnimatorCue, Assembly-CSharp
+            m_MethodName: CrossFade
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: WALK_SHOVE
+              m_BoolArgument: 0
+            m_CallState: 2
     - time: 0
       action:
         m_PersistentCalls:
@@ -51333,6 +51456,22 @@ MonoBehaviour:
               m_IntArgument: 2
               m_FloatArgument: 0
               m_StringArgument: 
+              m_BoolArgument: 0
+            m_CallState: 2
+    - time: 0.02
+      action:
+        m_PersistentCalls:
+          m_Calls:
+          - m_Target: {fileID: 659199728}
+            m_TargetAssemblyTypeName: PoseFight.ArenaShow.ShowAnimatorCue, Assembly-CSharp
+            m_MethodName: CrossFade
+            m_Mode: 5
+            m_Arguments:
+              m_ObjectArgument: {fileID: 0}
+              m_ObjectArgumentAssemblyTypeName: 
+              m_IntArgument: 0
+              m_FloatArgument: 0
+              m_StringArgument: WALK_STAIRS
               m_BoolArgument: 0
             m_CallState: 2
     - time: 0
@@ -51636,6 +51775,7 @@ MonoBehaviour:
       subtitle: 
       accent: {r: 0.25, g: 0.55, b: 1, a: 1}
     events: []
+<<<<<<< Updated upstream
   playOnStart: 1
   allowSkip: 1
   skipWithMouse: 0
@@ -51650,6 +51790,8 @@ MonoBehaviour:
   ambientFlashRate: 1.5
   letterboxOutTime: 0.9
   dipBlackHold: 0.35
+=======
+>>>>>>> Stashed changes
   hideDuringShow:
   - {fileID: 1267404746}
   disableDuringShow: []
@@ -51670,69 +51812,7 @@ MonoBehaviour:
         m_CallState: 2
   onShowFinished:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1441392506}
-        m_TargetAssemblyTypeName: PoseFight.ArenaShow.ShowClipPlayer, Assembly-CSharp
-        m_MethodName: SnapClosed
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 659199729}
-        m_TargetAssemblyTypeName: PoseFight.ArenaShow.ShowWalker, Assembly-CSharp
-        m_MethodName: ReturnHome
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 659199728}
-        m_TargetAssemblyTypeName: PoseFight.ArenaShow.ShowAnimatorCue, Assembly-CSharp
-        m_MethodName: CrossFade
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: IDLE
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1190356352}
-        m_TargetAssemblyTypeName: PoseFight.ArenaShow.WalkoutGate, Assembly-CSharp
-        m_MethodName: StopStrobe
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 873757207}
-        m_TargetAssemblyTypeName: PoseFight.ArenaShow.WalkoutGate, Assembly-CSharp
-        m_MethodName: StopStrobe
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  drawGizmos: 1
-  previewFromShot: 0
+      m_Calls: []
 --- !u!4 &1278349979
 Transform:
   m_ObjectHideFlags: 0
@@ -51746,7 +51826,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 555599047}
+  - {fileID: 371658959}
   - {fileID: 2087451394}
   - {fileID: 1979099759}
   - {fileID: 1190356353}
@@ -58841,6 +58921,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4feadb7fa00bb8458cdf2dc32b7d314, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PoseFight.ArenaFX.WallSpotRig
+  data: {fileID: 11400000, guid: e519935e97067ab4bb383f9f24932dd3, type: 2}
   arenaCenter: {x: -0.3, y: 0, z: 0.5}
   wallSides: 6
   wallStartAngle: 0
@@ -58849,93 +58930,6 @@ MonoBehaviour:
   perWall: 4
   spread: 0.75
   targetHeight: 2.3
-  targetScatter: 6
-  seed: 7
-  color: {r: 1, g: 0.96, b: 0.9, a: 1}
-  lightIntensity: 5000
-  spotAngle: 5.5
-  shadows: 0
-  beamMaterial: {fileID: 2100000, guid: 1a7340823ae3591459ee8093ac693c9e, type: 2}
-  beamIntensity: 0.8
-  beamStartRadius: 0.5
-  beamLengthRatio: 0.97
-  starFlareMaterial: {fileID: 2100000, guid: 285e6dca7d6019a40825cbb319df6697, type: 2}
-  streakFlareMaterial: {fileID: 2100000, guid: 749237923e3a2e74799462d8c638088d, type: 2}
-  starSize: 9
-  streakSize: {x: 44, y: 11}
-  fixtures:
-  - head: {fileID: 1950054886}
-    light: {fileID: 1950054888}
-    beam: {fileID: 967563834}
-  - head: {fileID: 1725264146}
-    light: {fileID: 1725264148}
-    beam: {fileID: 955011207}
-  - head: {fileID: 375980489}
-    light: {fileID: 375980491}
-    beam: {fileID: 1522882439}
-  - head: {fileID: 588119465}
-    light: {fileID: 588119467}
-    beam: {fileID: 1863297457}
-  - head: {fileID: 1085382642}
-    light: {fileID: 1085382644}
-    beam: {fileID: 1324755599}
-  - head: {fileID: 816303576}
-    light: {fileID: 816303578}
-    beam: {fileID: 1181230968}
-  - head: {fileID: 1428448184}
-    light: {fileID: 1428448186}
-    beam: {fileID: 1235922854}
-  - head: {fileID: 1995268082}
-    light: {fileID: 1995268084}
-    beam: {fileID: 97532894}
-  - head: {fileID: 702239406}
-    light: {fileID: 702239408}
-    beam: {fileID: 1437407826}
-  - head: {fileID: 181323905}
-    light: {fileID: 181323907}
-    beam: {fileID: 1583625946}
-  - head: {fileID: 1743156000}
-    light: {fileID: 1743156002}
-    beam: {fileID: 1362730601}
-  - head: {fileID: 1851463234}
-    light: {fileID: 1851463236}
-    beam: {fileID: 832371492}
-  - head: {fileID: 1883630500}
-    light: {fileID: 1883630502}
-    beam: {fileID: 1861825628}
-  - head: {fileID: 1009008855}
-    light: {fileID: 1009008857}
-    beam: {fileID: 1677495002}
-  - head: {fileID: 218775985}
-    light: {fileID: 218775987}
-    beam: {fileID: 1286512374}
-  - head: {fileID: 880714595}
-    light: {fileID: 880714597}
-    beam: {fileID: 1361108616}
-  - head: {fileID: 475999373}
-    light: {fileID: 475999375}
-    beam: {fileID: 2060683061}
-  - head: {fileID: 450856636}
-    light: {fileID: 450856638}
-    beam: {fileID: 140241342}
-  - head: {fileID: 483510501}
-    light: {fileID: 483510503}
-    beam: {fileID: 687319348}
-  - head: {fileID: 748881471}
-    light: {fileID: 748881473}
-    beam: {fileID: 1377145745}
-  - head: {fileID: 1911682853}
-    light: {fileID: 1911682855}
-    beam: {fileID: 2145933032}
-  - head: {fileID: 1918867735}
-    light: {fileID: 1918867737}
-    beam: {fileID: 819631958}
-  - head: {fileID: 423329687}
-    light: {fileID: 423329689}
-    beam: {fileID: 510055207}
-  - head: {fileID: 384967947}
-    light: {fileID: 384967949}
-    beam: {fileID: 1160621256}
 --- !u!1001 &1498016940
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -64925,25 +64919,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0b514b4f7b6439f4a82202317fd5a02a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PoseFight.ArenaShow.CrowdWalkoutReaction
+  data: {fileID: 11400000, guid: b521e3a53829a3a48982a7675eb3f5dd, type: 2}
   director: {fileID: 1278349978}
   seatsRoot: {fileID: 851994551}
   excludeGroups:
   - Ringside
-  playerReaction: 3
-  bossReaction: 3
-  bossBooChance: 0
-  radius: 9
-  sitRadiusScale: 1.35
-  standDelayMax: 0.6
-  minStandTime: 2.5
-  sitDelayMax: 1.2
-  fadeTime: 0.45
-  standForwardOffset: 0.68
-  snapToFloor: 1
-  stepTimeScale: 1.3
-  faceSubject: 1
-  maxTurnAngle: 150
-  turnSpeed: 220
 --- !u!1001 &1684305427
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -91405,34 +91385,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dbd452b3e4c5b04b9a9f9ba727aee07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PoseFight.ArenaFX.CrowdSweepLights
+  data: {fileID: 11400000, guid: a67c75ad0eb442747b752a4854735462, type: 2}
   count: 12
   rigRadius: 12.13327
   rigHeight: 16.90665
-  beamMaterial: {fileID: 2100000, guid: 1a7340823ae3591459ee8093ac693c9e, type: 2}
-  color: {r: 0.12, g: 0.38, b: 1, a: 1}
-  accentEvery: 0
-  accentColor: {r: 0.55, g: 0.85, b: 1, a: 1}
-  lightIntensity: 12000
-  lightRange: 140
-  spotAngle: 6
-  beamIntensity: 3.2
-  beamLength: 110
-  starFlareMaterial: {fileID: 2100000, guid: adcc23f2ddc4359448792530f43f9b1a, type: 2}
-  streakFlareMaterial: {fileID: 2100000, guid: f7e91d8ad7a945d4a8a3d6a64fcf799d, type: 2}
-  starSize: 4.5
-  streakSize: {x: 18, y: 4}
   arenaCenter: {x: -0.29612607, y: 0, z: 0.52856696}
   standsMinRadius: 24
   standsMaxRadius: 80
   standsHeight: {x: 1.5, y: 18}
-  ringTargetHeight: 3
-  sequence: 000000000100000002000000
-  patternDuration: 7
-  sweepSpeed: 0.55
-  sweepArc: 55
-  aimSharpness: 3.5
-  shimmer: 0.08
-  changeDip: 0.7
   fixtures:
   - head: {fileID: 834841415}
     light: {fileID: 834841416}
@@ -91470,9 +91430,6 @@ MonoBehaviour:
   - head: {fileID: 385929234}
     light: {fileID: 385929235}
     beam: {fileID: 1561098894}
-  targetFocusSeconds: 6
-  targetFocusIntensity: 0.22
-  targetFocusBeam: 0.55
 --- !u!4 &2002127107
 Transform:
   m_ObjectHideFlags: 0
@@ -93889,26 +93846,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8dd0cd3eafb3234aba32400729c280c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PoseFight.ArenaShow.CrowdCameraFlashes
+  data: {fileID: 11400000, guid: 88344aa5d8bda8a48845b8e831237eeb, type: 2}
   seatAnchors: {fileID: 4900000, guid: dfdbf88a05332914f992eef28118080a, type: 3}
-  headHeight: 0.95
-  fallbackRadius: {x: 22, y: 86}
-  fallbackHeight: {x: 1.9, y: 18}
-  arenaCenter: {x: 0, y: 0, z: 0}
-  flashMaterial: {fileID: 2100000, guid: a1ce7d344af138544ab87abd96c68b9c, type: 2}
-  sizeRange: {x: 1.1, y: 2}
-  lifetimeRange: {x: 0.09, y: 0.17}
-  doubleFlashChance: 0.3
-  warmChance: 0.15
-  coolColor: {r: 0.9, g: 0.95, b: 1, a: 1}
-  warmColor: {r: 1, g: 0.86, b: 0.7, a: 1}
-  minScreenSize: 0.0045
-  maxScreenSize: 0.35
   viewCamera: {fileID: 75722911}
-  distanceScaleStart: 12
-  distanceScalePower: 0.9
-  rate: 2
-  focusBias: 0.6
-  focusRadius: 22
 --- !u!4 &2087451394
 Transform:
   m_ObjectHideFlags: 0
@@ -104991,11 +104931,15 @@ PrefabInstance:
     - target: {fileID: 2572175516291182509, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     - target: {fileID: 2572175516291182509, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_sharedMaterial
       value: 
+<<<<<<< Updated upstream
       objectReference: {fileID: 1589726404}
+=======
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+>>>>>>> Stashed changes
     - target: {fileID: 2572175516291182509, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4294375158
@@ -105091,11 +105035,15 @@ PrefabInstance:
     - target: {fileID: 5363378353104475008, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     - target: {fileID: 5363378353104475008, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_sharedMaterial
       value: 
+<<<<<<< Updated upstream
       objectReference: {fileID: 1589726404}
+=======
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+>>>>>>> Stashed changes
     - target: {fileID: 5363378353104475008, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4294375158
@@ -105107,11 +105055,15 @@ PrefabInstance:
     - target: {fileID: 6027666532004980031, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     - target: {fileID: 6027666532004980031, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_sharedMaterial
       value: 
+<<<<<<< Updated upstream
       objectReference: {fileID: 1589726404}
+=======
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+>>>>>>> Stashed changes
     - target: {fileID: 6027666532004980031, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4294375158
@@ -105123,11 +105075,15 @@ PrefabInstance:
     - target: {fileID: 7565103042746614527, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     - target: {fileID: 7565103042746614527, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_sharedMaterial
       value: 
+<<<<<<< Updated upstream
       objectReference: {fileID: 1589726404}
+=======
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+>>>>>>> Stashed changes
     - target: {fileID: 7565103042746614527, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4294375158
@@ -105139,11 +105095,15 @@ PrefabInstance:
     - target: {fileID: 7960787329449604119, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_fontAsset
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
     - target: {fileID: 7960787329449604119, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_sharedMaterial
       value: 
+<<<<<<< Updated upstream
       objectReference: {fileID: 1589726404}
+=======
+      objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+>>>>>>> Stashed changes
     - target: {fileID: 7960787329449604119, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4280558626

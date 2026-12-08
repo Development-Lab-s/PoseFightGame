@@ -2,144 +2,101 @@ using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
-namespace PoseFight.ArenaFX
+namespace _00_WorkFolder.SUH.ArenaFX.Scripts
 {
-    /// <summary>
-    /// Drives the arena light rigs at runtime for a tense mood:
-    /// slow searching sweeps, breathing intensity, rare power flickers, and heartbeat pulses on accent rigs.
-    /// Only runs in play mode; the scene keeps the authored rest pose.
-    /// </summary>
-    public class ArenaTensionDirector : MonoBehaviour
+    public sealed class ArenaTensionDirector : MonoBehaviour
     {
         [Serializable]
-        public class Rig
+        public sealed class Rig
         {
             public string label;
-            [Tooltip("Rotated for the sweep. Usually the spot light's transform (beam is its child).")]
             public Transform pivot;
             public Light light;
             public ArenaLightBeam beam;
-            [Tooltip("Sweep amplitude in degrees (x = yaw, y = pitch).")]
-            public Vector2 sweepAngles = new Vector2(8f, 4f);
-            public float sweepSpeed = 0.12f;
-            [Tooltip("Pulse with the heartbeat instead of breathing/flickering.")]
+            public Vector2 sweepAngles = new(8f, 4f);
+            public float sweepSpeed = .12f;
             public bool heartbeat;
-
-            [NonSerialized] public Quaternion baseRotation;
-            [NonSerialized] public float baseIntensity;
-            [NonSerialized] public float seed;
         }
 
-        public Rig[] rigs = Array.Empty<Rig>();
+        private const float FlickerNoise = 35f;
+        private const float FlickerOffChance = .45f;
+        private const float FlickerSoftDepth = .25f;
 
-        [Header("Breathing")]
-        public float breathSpeed = 0.25f;
-        [Range(0f, 1f)] public float breathAmount = 0.12f;
+        [SerializeField] private Rig[] rigs = Array.Empty<Rig>();
+        [SerializeField] private float breathSpeed = .25f;
+        [SerializeField] private float breathAmount = .12f;
+        [SerializeField] private float heartbeatBpm = 68f;
+        [SerializeField] private float heartbeatFloor = .25f;
+        [SerializeField] private float flickersPerMinute = 5f;
+        [SerializeField] private float flickerDepth = .65f;
+        [SerializeField] private float flickerDuration = .3f;
 
-        [Header("Heartbeat (accent rigs)")]
-        public float heartbeatBpm = 68f;
-        [Range(0f, 1f)] public float heartbeatFloor = 0.25f;
+        private Quaternion[] _baseRotations;
+        private float[] _baseIntensities;
+        private float[] _seeds;
+        private float _flickerStart = -10f;
+        private float _nextFlicker;
 
-        [Header("Power flicker")]
-        [Tooltip("Average flickers per minute (0 = off).")]
-        public float flickersPerMinute = 5f;
-        [Range(0f, 1f)] public float flickerDepth = 0.65f;
-        public float flickerDuration = 0.3f;
-
-        bool _captured;
-        float _flickerStart = -10f;
-        float _nextFlicker;
-
-        void OnEnable()
+        private void OnEnable()
         {
-            Capture();
+            _baseRotations = Array.ConvertAll(rigs, rig => rig.pivot.localRotation);
+            _baseIntensities = Array.ConvertAll(rigs, rig => rig.light.intensity);
+            _seeds = Array.ConvertAll(rigs, _ => Random.Range(0f, 100f));
             ScheduleFlicker(Time.time);
         }
 
-        void OnDisable() => Restore();
-
-        void Capture()
+        private void OnDisable()
         {
-            foreach (Rig rig in rigs)
-            {
-                if (rig == null) continue;
-                if (rig.pivot != null) rig.baseRotation = rig.pivot.localRotation;
-                if (rig.light != null) rig.baseIntensity = rig.light.intensity;
-                rig.seed = Random.Range(0f, 100f);
-            }
-            _captured = true;
+            for (int i = 0; i < rigs.Length; i++) Apply(i, _baseRotations[i], 1f);
         }
 
-        void Restore()
+        private void Update()
         {
-            if (!_captured) return;
-            foreach (Rig rig in rigs)
+            float time = Time.time;
+            if (time >= _nextFlicker)
             {
-                if (rig == null) continue;
-                if (rig.pivot != null) rig.pivot.localRotation = rig.baseRotation;
-                if (rig.light != null) rig.light.intensity = rig.baseIntensity;
-                if (rig.beam != null) rig.beam.runtimeMultiplier = 1f;
-            }
-            _captured = false;
-        }
-
-        void ScheduleFlicker(float now)
-        {
-            if (flickersPerMinute <= 0f) { _nextFlicker = float.MaxValue; return; }
-            float mean = 60f / flickersPerMinute;
-            _nextFlicker = now + Random.Range(0.4f, 1.6f) * mean;
-        }
-
-        void Update()
-        {
-            float t = Time.time;
-
-            float breath = 1f + breathAmount * Mathf.Sin(t * breathSpeed * Mathf.PI * 2f);
-
-            if (t >= _nextFlicker)
-            {
-                _flickerStart = t;
-                ScheduleFlicker(t);
-            }
-            float flicker = 1f;
-            float sinceFlicker = t - _flickerStart;
-            if (sinceFlicker < flickerDuration)
-            {
-                // Choppy on/off stutter during the flicker window.
-                bool off = Mathf.PerlinNoise(t * 35f, 7.3f) > 0.45f;
-                flicker = off ? 1f - flickerDepth : 1f - flickerDepth * 0.25f;
+                _flickerStart = time;
+                ScheduleFlicker(time);
             }
 
-            float beat = Heartbeat(t);
-
-            foreach (Rig rig in rigs)
+            float mood = Breath(time) * Flicker(time);
+            float beat = Mathf.Lerp(heartbeatFloor, 1f, Heartbeat(time));
+            for (int i = 0; i < rigs.Length; i++)
             {
-                if (rig == null) continue;
-
-                if (rig.pivot != null)
-                {
-                    float st = t * rig.sweepSpeed;
-                    float yaw = (Mathf.PerlinNoise(st, rig.seed) - 0.5f) * 2f * rig.sweepAngles.x;
-                    float pitch = (Mathf.PerlinNoise(rig.seed, st) - 0.5f) * 2f * rig.sweepAngles.y;
-                    rig.pivot.localRotation = rig.baseRotation * Quaternion.Euler(pitch, yaw, 0f);
-                }
-
-                float m = rig.heartbeat
-                    ? Mathf.Lerp(heartbeatFloor, 1f, beat)
-                    : breath * flicker;
-
-                if (rig.light != null) rig.light.intensity = rig.baseIntensity * m;
-                if (rig.beam != null) rig.beam.runtimeMultiplier = m;
+                Rig rig = rigs[i];
+                float sweep = time * rig.sweepSpeed;
+                float yaw = (Mathf.PerlinNoise(sweep, _seeds[i]) - .5f) * 2f * rig.sweepAngles.x;
+                float pitch = (Mathf.PerlinNoise(_seeds[i], sweep) - .5f) * 2f * rig.sweepAngles.y;
+                Apply(i, _baseRotations[i] * Quaternion.Euler(pitch, yaw, 0f), rig.heartbeat ? beat : mood);
             }
         }
 
-        // "Lub-dub": a strong beat followed by a softer one, then rest.
-        float Heartbeat(float t)
+        private void Apply(int index, Quaternion rotation, float level)
+        {
+            Rig rig = rigs[index];
+            rig.pivot.localRotation = rotation;
+            rig.light.intensity = _baseIntensities[index] * level;
+            rig.beam.Multiplier = level;
+        }
+
+        private void ScheduleFlicker(float now) =>
+            _nextFlicker = flickersPerMinute > 0f ? now + Random.Range(.4f, 1.6f) * 60f / flickersPerMinute : float.MaxValue;
+
+        private float Breath(float time) => 1f + breathAmount * Mathf.Sin(time * breathSpeed * Mathf.PI * 2f);
+
+        private float Flicker(float time)
+        {
+            if (time - _flickerStart >= flickerDuration) return 1f;
+            bool off = Mathf.PerlinNoise(time * FlickerNoise, 7.3f) > FlickerOffChance;
+            return 1f - flickerDepth * (off ? 1f : FlickerSoftDepth);
+        }
+
+        private float Heartbeat(float time)
         {
             float period = 60f / Mathf.Max(heartbeatBpm, 1f);
-            float ph = (t % period) / period;
-            float lub = Mathf.Exp(-Mathf.Pow((ph - 0.06f) / 0.045f, 2f));
-            float dub = 0.65f * Mathf.Exp(-Mathf.Pow((ph - 0.24f) / 0.05f, 2f));
+            float phase = time % period / period;
+            float lub = Mathf.Exp(-Mathf.Pow((phase - .06f) / .045f, 2f));
+            float dub = .65f * Mathf.Exp(-Mathf.Pow((phase - .24f) / .05f, 2f));
             return Mathf.Clamp01(lub + dub);
         }
     }

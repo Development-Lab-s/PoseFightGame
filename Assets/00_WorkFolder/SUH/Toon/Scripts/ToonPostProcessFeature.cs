@@ -3,21 +3,16 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.RenderGraphModule;
 using UnityEngine.Rendering.Universal;
 
-namespace PoseFight.Toon
+namespace _00_WorkFolder.SUH.Toon.Scripts
 {
-    /// <summary>
-    /// URP renderer feature that renders the <see cref="ToonVolume"/> override (Render Graph).
-    /// It does nothing unless a Volume with the Toon override and intensity > 0 affects the camera,
-    /// so it is safe to keep on a renderer shared with non-toon scenes.
-    /// </summary>
     [DisallowMultipleRendererFeature("PoseFight Toon Post Process")]
     public sealed class ToonPostProcessFeature : ScriptableRendererFeature
     {
-        [SerializeField] Shader shader;
-        [SerializeField] RenderPassEvent passEvent = RenderPassEvent.BeforeRenderingPostProcessing;
+        [SerializeField] private Shader shader;
+        [SerializeField] private RenderPassEvent passEvent = RenderPassEvent.BeforeRenderingPostProcessing;
 
-        Material _material;
-        ToonPass _pass;
+        private Material _material;
+        private ToonPass _pass;
 
         public Shader ToonShader
         {
@@ -40,7 +35,7 @@ namespace PoseFight.Toon
                 renderingData.cameraData.cameraType == CameraType.Reflection)
                 return;
 
-            var volume = VolumeManager.instance.stack.GetComponent<ToonVolume>();
+            ToonVolume volume = VolumeManager.instance.stack.GetComponent<ToonVolume>();
             if (volume == null || !volume.IsActive()) return;
 
             if (_material == null)
@@ -56,18 +51,18 @@ namespace PoseFight.Toon
             _material = null;
         }
 
-        sealed class ToonPass : ScriptableRenderPass
+        private sealed class ToonPass : ScriptableRenderPass
         {
-            static readonly int OutlineParamsId = Shader.PropertyToID("_ToonOutlineParams");
-            static readonly int OutlineColorId = Shader.PropertyToID("_ToonOutlineColor");
-            static readonly int ColorParamsId = Shader.PropertyToID("_ToonColorParams");
-            static readonly int TexelId = Shader.PropertyToID("_ToonTexel");
-            static readonly int PosterizeModeId = Shader.PropertyToID("_ToonPosterizeMode");
+            private static readonly int OutlineParamsId = Shader.PropertyToID("_ToonOutlineParams");
+            private static readonly int OutlineColorId = Shader.PropertyToID("_ToonOutlineColor");
+            private static readonly int ColorParamsId = Shader.PropertyToID("_ToonColorParams");
+            private static readonly int TexelId = Shader.PropertyToID("_ToonTexel");
+            private static readonly int PosterizeModeId = Shader.PropertyToID("_ToonPosterizeMode");
 
-            Material _material;
-            ToonVolume _volume;
+            private Material _material;
+            private ToonVolume _volume;
 
-            class PassData
+            private sealed class PassData
             {
                 public TextureHandle source;
                 public Material material;
@@ -88,9 +83,7 @@ namespace PoseFight.Toon
 
             public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData)
             {
-                if (_material == null || _volume == null) return;
-
-                var resourceData = frameData.Get<UniversalResourceData>();
+                UniversalResourceData resourceData = frameData.Get<UniversalResourceData>();
                 if (resourceData.isActiveTargetBackBuffer) return;
 
                 TextureHandle source = resourceData.activeColorTexture;
@@ -117,7 +110,7 @@ namespace PoseFight.Toon
                     1f / Mathf.Max(1, desc.width), 1f / Mathf.Max(1, desc.height),
                     desc.width, desc.height));
 
-                using (var builder = renderGraph.AddRasterRenderPass<PassData>("PoseFight Toon", out var passData, profilingSampler))
+                using (IRasterRenderGraphBuilder builder = renderGraph.AddRasterRenderPass("PoseFight Toon", out PassData passData, profilingSampler))
                 {
                     passData.source = source;
                     passData.material = _material;
@@ -129,10 +122,8 @@ namespace PoseFight.Toon
                         builder.UseTexture(resourceData.cameraNormalsTexture);
                     builder.SetRenderAttachment(destination, 0);
 
-                    builder.SetRenderFunc(static (PassData data, RasterGraphContext ctx) =>
-                    {
-                        Blitter.BlitTexture(ctx.cmd, data.source, new Vector4(1, 1, 0, 0), data.material, 0);
-                    });
+                    builder.SetRenderFunc(static (PassData pass, RasterGraphContext context) =>
+                        Blitter.BlitTexture(context.cmd, pass.source, new Vector4(1f, 1f, 0f, 0f), pass.material, 0));
                 }
 
                 resourceData.cameraColor = destination;
