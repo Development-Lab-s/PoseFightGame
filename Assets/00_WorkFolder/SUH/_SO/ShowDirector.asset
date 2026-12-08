@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d42dcf2213c1a244d8c239ddea4b6613, type: 3}
+  m_Script: {fileID: 11500000, guid: e0b7b41e9429ecf499a4e616c93c5515, type: 3}
   m_Name: ShowDirector
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.SUH.ArenaShow.Scripts.Data.ShowDirectorSO
   <allowSkip>k__BackingField: 1

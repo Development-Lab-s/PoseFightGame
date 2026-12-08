@@ -1,3 +1,4 @@
+#if MEDIAPIPE_PRESENT
 // Copyright (c) 2023 homuler. Derived from the MIT-licensed MediaPipe sample.
 using System;
 using System.Collections;
@@ -186,3 +187,14 @@ namespace Mori.PoseDetection
     }
   }
 }
+
+#else
+namespace Mori.PoseDetection
+{
+  public class PoseDetectionRunner : UnityEngine.MonoBehaviour
+  {
+    public PoseCatalog Catalog { get; } = new PoseCatalog();
+    internal double SecondsSinceFrame(long timestamp) => 0d;
+  }
+}
+#endif

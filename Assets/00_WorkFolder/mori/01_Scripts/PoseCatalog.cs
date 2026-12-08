@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+#if MEDIAPIPE_PRESENT
 using Mediapipe.Tasks.Components.Containers;
 using Mediapipe.Tasks.Vision.PoseLandmarker;
+#endif
 using UnityEngine;
 
 namespace Mori.PoseDetection
@@ -19,6 +21,7 @@ namespace Mori.PoseDetection
     RightPunch = 1 << 6,
   }
 
+#if MEDIAPIPE_PRESENT
   public sealed class PoseCatalog
   {
     private static readonly PoseAction[] Actions =
@@ -324,4 +327,11 @@ namespace Mori.PoseDetection
       return true;
     }
   }
+#else
+  public sealed class PoseCatalog
+  {
+    public event System.Action<PoseAction, long> PoseRecognized { add { } remove { } }
+    public bool IsCalibrated => true;
+  }
+#endif
 }

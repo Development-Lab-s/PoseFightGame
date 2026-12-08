@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe7bf1413e5823c40882d70f20f95f6d, type: 3}
+  m_Script: {fileID: 11500000, guid: 1c536b27d064d494eb5a6bc1e3733cf5, type: 3}
   m_Name: WalkoutReaction
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.SUH.ArenaShow.Scripts.Data.WalkoutReactionSO
   <playerReaction>k__BackingField: 3

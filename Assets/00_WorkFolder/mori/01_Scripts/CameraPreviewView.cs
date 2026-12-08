@@ -1,3 +1,4 @@
+#if MEDIAPIPE_PRESENT
 using Mediapipe.Unity;
 using UnityEngine;
 using Screen = Mediapipe.Unity.Screen;
@@ -105,3 +106,5 @@ namespace Mori.PoseDetection
     }
   }
 }
+
+#endif

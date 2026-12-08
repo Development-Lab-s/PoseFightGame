@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 58f682fa3866ed6459e8e529ce2092b7, type: 3}
+  m_Script: {fileID: 11500000, guid: 66f7df127b2f12d45b3148addab0d7e7, type: 3}
   m_Name: CrowdFlash
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.SUH.ArenaShow.Scripts.Data.CrowdFlashSO
   <flashMaterial>k__BackingField: {fileID: 2100000, guid: a1ce7d344af138544ab87abd96c68b9c, type: 2}

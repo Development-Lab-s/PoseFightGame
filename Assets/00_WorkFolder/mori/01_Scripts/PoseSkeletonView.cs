@@ -1,3 +1,4 @@
+#if MEDIAPIPE_PRESENT
 using Mediapipe.Tasks.Vision.PoseLandmarker;
 using Mediapipe.Unity;
 using UnityEngine;
@@ -92,3 +93,5 @@ namespace Mori.PoseDetection
     }
   }
 }
+
+#endif
