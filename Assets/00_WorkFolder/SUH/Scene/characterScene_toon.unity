@@ -18361,61 +18361,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4507059109331306063, guid: d01a7898e47aac24692034e1e7d724bc, type: 3}
   m_PrefabInstance: {fileID: 1110118285}
   m_PrefabAsset: {fileID: 0}
-<<<<<<< Updated upstream
---- !u!1 &555599045
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 555599047}
-  - component: {fileID: 555599046}
-  m_Layer: 0
-  m_Name: Overlay
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &555599046
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 555599045}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9918c94f42485bd468cb6d871843d12d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PoseFight.ArenaShow.ShowOverlay
-  screenFlashSprite: {fileID: 21300000, guid: 891797a8cd731974ea4655bad87f5745, type: 3}
-  font: {fileID: 0}
-  roundedSprite: {fileID: 21300000, guid: db388e7306ce7e444a13fbb6f69e4ecc, type: 3}
-  sortingOrder: 200
-  letterboxHeight: 118
-  skipHint: "\uAE38\uAC8C \uB20C\uB7EC \uAC74\uB108\uB6F0\uAE30"
-  lowerThirdMargin: {x: 96, y: 44}
-  lowerThirdScale: 1
---- !u!4 &555599047
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 555599045}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1278349979}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-=======
->>>>>>> Stashed changes
 --- !u!1001 &559284297
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -51775,23 +51720,6 @@ MonoBehaviour:
       subtitle: 
       accent: {r: 0.25, g: 0.55, b: 1, a: 1}
     events: []
-<<<<<<< Updated upstream
-  playOnStart: 1
-  allowSkip: 1
-  skipWithMouse: 0
-  skipInputGrace: 0.6
-  overlay: {fileID: 555599046}
-  crowdFlashes: {fileID: 2087451393}
-  followSpot: {fileID: 1979099758}
-  followSpotHeight: 15
-  followSpotBack: 5
-  followSpotTargetIntensity: 0.4
-  eyeHeight: 1.75
-  ambientFlashRate: 1.5
-  letterboxOutTime: 0.9
-  dipBlackHold: 0.35
-=======
->>>>>>> Stashed changes
   hideDuringShow:
   - {fileID: 1267404746}
   disableDuringShow: []
@@ -104935,11 +104863,7 @@ PrefabInstance:
     - target: {fileID: 2572175516291182509, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-<<<<<<< Updated upstream
-      objectReference: {fileID: 1589726404}
-=======
       objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
->>>>>>> Stashed changes
     - target: {fileID: 2572175516291182509, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4294375158
@@ -105039,11 +104963,7 @@ PrefabInstance:
     - target: {fileID: 5363378353104475008, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-<<<<<<< Updated upstream
-      objectReference: {fileID: 1589726404}
-=======
       objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
->>>>>>> Stashed changes
     - target: {fileID: 5363378353104475008, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4294375158
@@ -105059,11 +104979,7 @@ PrefabInstance:
     - target: {fileID: 6027666532004980031, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-<<<<<<< Updated upstream
-      objectReference: {fileID: 1589726404}
-=======
       objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
->>>>>>> Stashed changes
     - target: {fileID: 6027666532004980031, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4294375158
@@ -105079,11 +104995,7 @@ PrefabInstance:
     - target: {fileID: 7565103042746614527, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-<<<<<<< Updated upstream
-      objectReference: {fileID: 1589726404}
-=======
       objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
->>>>>>> Stashed changes
     - target: {fileID: 7565103042746614527, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4294375158
@@ -105099,11 +105011,7 @@ PrefabInstance:
     - target: {fileID: 7960787329449604119, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_sharedMaterial
       value: 
-<<<<<<< Updated upstream
-      objectReference: {fileID: 1589726404}
-=======
       objectReference: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
->>>>>>> Stashed changes
     - target: {fileID: 7960787329449604119, guid: e1c630344d1c6774390f6d87bd8d8f10, type: 3}
       propertyPath: m_fontColor32.rgba
       value: 4280558626
