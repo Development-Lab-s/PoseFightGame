@@ -44,7 +44,7 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
         private void Awake()
         {
             _particles = GetComponentInChildren<ParticleSystem>();
-            _view = viewCamera.transform;
+            _view = (viewCamera ? viewCamera : Camera.main).transform;
             _rate = data.rate;
             ApplyLook();
             ReadSeats();

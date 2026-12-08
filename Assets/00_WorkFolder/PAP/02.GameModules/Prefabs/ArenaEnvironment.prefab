@@ -2194,6 +2194,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4feadb7fa00bb8458cdf2dc32b7d314, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PoseFight.ArenaFX.WallSpotRig
+  data: {fileID: 11400000, guid: e519935e97067ab4bb383f9f24932dd3, type: 2}
   arenaCenter: {x: -0.3, y: 0, z: 0.5}
   wallSides: 6
   wallStartAngle: 0
@@ -2202,93 +2203,6 @@ MonoBehaviour:
   perWall: 4
   spread: 0.75
   targetHeight: 2.3
-  targetScatter: 6
-  seed: 7
-  color: {r: 1, g: 0.96, b: 0.9, a: 1}
-  lightIntensity: 5000
-  spotAngle: 5.5
-  shadows: 0
-  beamMaterial: {fileID: 2100000, guid: 1a7340823ae3591459ee8093ac693c9e, type: 2}
-  beamIntensity: 0.8
-  beamStartRadius: 0.5
-  beamLengthRatio: 0.97
-  starFlareMaterial: {fileID: 2100000, guid: 285e6dca7d6019a40825cbb319df6697, type: 2}
-  streakFlareMaterial: {fileID: 2100000, guid: 749237923e3a2e74799462d8c638088d, type: 2}
-  starSize: 9
-  streakSize: {x: 44, y: 11}
-  fixtures:
-  - head: {fileID: 3696501506979170346}
-    light: {fileID: 821486755201451122}
-    beam: {fileID: 1128942492152828380}
-  - head: {fileID: 3997440848535655909}
-    light: {fileID: 3448126510851452155}
-    beam: {fileID: 4606456288562560421}
-  - head: {fileID: 7557100276450830563}
-    light: {fileID: 8248557887752753425}
-    beam: {fileID: 3089180336895364362}
-  - head: {fileID: 9028437281447244829}
-    light: {fileID: 8780450279333394012}
-    beam: {fileID: 6771682296901883012}
-  - head: {fileID: 7816513115151498245}
-    light: {fileID: 7313577043320696886}
-    beam: {fileID: 371604083917288890}
-  - head: {fileID: 8306629010664719691}
-    light: {fileID: 8368281046978646424}
-    beam: {fileID: 3134390871340064495}
-  - head: {fileID: 2713544058051718952}
-    light: {fileID: 2327267595692669459}
-    beam: {fileID: 8532337819038591255}
-  - head: {fileID: 98241852243621603}
-    light: {fileID: 6562377069592869618}
-    beam: {fileID: 5461647613772138006}
-  - head: {fileID: 3443513529833989448}
-    light: {fileID: 4833675212958374247}
-    beam: {fileID: 1351968524929849593}
-  - head: {fileID: 7016345875371321684}
-    light: {fileID: 4071867351357384193}
-    beam: {fileID: 6262463673354509474}
-  - head: {fileID: 8421908272521370955}
-    light: {fileID: 5426564884796746326}
-    beam: {fileID: 61929538104325612}
-  - head: {fileID: 3334360993746628657}
-    light: {fileID: 8431143922881498627}
-    beam: {fileID: 1233424938106780229}
-  - head: {fileID: 3325922865678454349}
-    light: {fileID: 6846578052468100039}
-    beam: {fileID: 4499101420818149621}
-  - head: {fileID: 3191670083136637441}
-    light: {fileID: 397704850522993397}
-    beam: {fileID: 2675996377382445522}
-  - head: {fileID: 5835052919675134844}
-    light: {fileID: 2815016503482434619}
-    beam: {fileID: 7290448157069602236}
-  - head: {fileID: 1246408126035631284}
-    light: {fileID: 7720411222858181041}
-    beam: {fileID: 5466317117396554987}
-  - head: {fileID: 7367274832702207410}
-    light: {fileID: 6040470276086943918}
-    beam: {fileID: 7877619405265964597}
-  - head: {fileID: 5591611002848325211}
-    light: {fileID: 8301042191232045841}
-    beam: {fileID: 421166734850359296}
-  - head: {fileID: 1560183573041534085}
-    light: {fileID: 4945644540656201364}
-    beam: {fileID: 5256400298433371009}
-  - head: {fileID: 2899746716710949319}
-    light: {fileID: 4652110077698679891}
-    beam: {fileID: 9067235168900123130}
-  - head: {fileID: 5190408361689409564}
-    light: {fileID: 2831929763178847719}
-    beam: {fileID: 7970799118129325839}
-  - head: {fileID: 1967262805536876009}
-    light: {fileID: 7196209646200955685}
-    beam: {fileID: 974848656409495267}
-  - head: {fileID: 5959474684296233153}
-    light: {fileID: 6471754298953266262}
-    beam: {fileID: 2682213182879658447}
-  - head: {fileID: 7061350313738215896}
-    light: {fileID: 7563945697931054065}
-    beam: {fileID: 5731651533434618161}
 --- !u!1 &923539452044558207
 GameObject:
   m_ObjectHideFlags: 0
@@ -18584,26 +18498,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8dd0cd3eafb3234aba32400729c280c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PoseFight.ArenaShow.CrowdCameraFlashes
+  data: {fileID: 11400000, guid: 88344aa5d8bda8a48845b8e831237eeb, type: 2}
   seatAnchors: {fileID: 4900000, guid: dfdbf88a05332914f992eef28118080a, type: 3}
-  headHeight: 0.95
-  fallbackRadius: {x: 22, y: 86}
-  fallbackHeight: {x: 1.9, y: 18}
-  arenaCenter: {x: 0, y: 0, z: 0}
-  flashMaterial: {fileID: 2100000, guid: a1ce7d344af138544ab87abd96c68b9c, type: 2}
-  sizeRange: {x: 1.1, y: 2}
-  lifetimeRange: {x: 0.09, y: 0.17}
-  doubleFlashChance: 0.3
-  warmChance: 0.15
-  coolColor: {r: 0.9, g: 0.95, b: 1, a: 1}
-  warmColor: {r: 1, g: 0.86, b: 0.7, a: 1}
-  minScreenSize: 0.0045
-  maxScreenSize: 0.35
   viewCamera: {fileID: 0}
-  distanceScaleStart: 12
-  distanceScalePower: 0.9
-  rate: 2
-  focusBias: 0.6
-  focusRadius: 22
 --- !u!1 &3917620663143810810
 GameObject:
   m_ObjectHideFlags: 0
@@ -28532,34 +28429,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dbd452b3e4c5b04b9a9f9ba727aee07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PoseFight.ArenaFX.CrowdSweepLights
+  data: {fileID: 11400000, guid: a67c75ad0eb442747b752a4854735462, type: 2}
   count: 12
   rigRadius: 12.13327
   rigHeight: 16.90665
-  beamMaterial: {fileID: 2100000, guid: 1a7340823ae3591459ee8093ac693c9e, type: 2}
-  color: {r: 0.12, g: 0.38, b: 1, a: 1}
-  accentEvery: 0
-  accentColor: {r: 0.55, g: 0.85, b: 1, a: 1}
-  lightIntensity: 12000
-  lightRange: 140
-  spotAngle: 6
-  beamIntensity: 3.2
-  beamLength: 110
-  starFlareMaterial: {fileID: 2100000, guid: adcc23f2ddc4359448792530f43f9b1a, type: 2}
-  streakFlareMaterial: {fileID: 2100000, guid: f7e91d8ad7a945d4a8a3d6a64fcf799d, type: 2}
-  starSize: 4.5
-  streakSize: {x: 18, y: 4}
   arenaCenter: {x: -0.29612607, y: 0, z: 0.52856696}
   standsMinRadius: 24
   standsMaxRadius: 80
   standsHeight: {x: 1.5, y: 18}
-  ringTargetHeight: 3
-  sequence: 000000000100000002000000
-  patternDuration: 7
-  sweepSpeed: 0.55
-  sweepArc: 55
-  aimSharpness: 3.5
-  shimmer: 0.08
-  changeDip: 0.7
   fixtures:
   - head: {fileID: 481241236729103236}
     light: {fileID: 676206939453566439}
@@ -28597,9 +28474,6 @@ MonoBehaviour:
   - head: {fileID: 622259470278776806}
     light: {fileID: 8393775865445140747}
     beam: {fileID: 453960541194479953}
-  targetFocusSeconds: 6
-  targetFocusIntensity: 0.22
-  targetFocusBeam: 0.55
 --- !u!1 &5952898515528063644
 GameObject:
   m_ObjectHideFlags: 0
