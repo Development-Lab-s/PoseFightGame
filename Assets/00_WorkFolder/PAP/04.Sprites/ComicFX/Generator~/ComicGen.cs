@@ -635,8 +635,9 @@ public static class ComicGen
         var splinters = new List<PointF[]>();
         float total = 0;
         foreach (float s in scales) total += s * .86f;
-        float unit = Math.Min((W * .82f) / total, H * .66f);
-        float x0 = (W - total * unit) * .5f + unit * .06f;
+        // letters sit right of centre; the motion tail sweeps in from the left edge underneath them
+        float unit = Math.Min((W * .7f) / total, H * .62f);
+        float x0 = (W - total * unit) * .5f + W * .08f;
         const float lean = .32f;
         for (int gi = 0; gi < text.Length; gi++)
         {
@@ -675,6 +676,32 @@ public static class ComicGen
             }
             x0 += gs * .86f;
         }
+        // motion tail: one long brush stroke under the letters - hair-thin at the left edge, swelling under the word,
+        // then flicking up past the last letter to a point. It shares the letters' fill and outline.
+        var tail = Spline(new[]
+        {
+            new PointF(W * .01f, H * (.9f + (float)rng.NextDouble() * .03f)), new PointF(W * .22f, H * .86f),
+            new PointF(W * .5f, H * .82f), new PointF(W * .78f, H * .72f), new PointF(W * .9f, H * .52f),
+            new PointF(W * .97f, H * (.26f + (float)rng.NextDouble() * .06f))
+        }, 20);
+        float tailW = H * .11f;
+        polys.Add(Brush(tail, t => tailW * (float)Math.Pow(Math.Sin(Math.PI * Math.Pow(t, .8)), .9) * (.25f + .75f * Clamp01(t * 2.2f)), rng, tailW * .05f));
+        // dry-brush hairs fraying off the tail's thin end, pointing back where the word came from
+        for (int k = 0; k < 9; k++)
+        {
+            int at = 2 + rng.Next(tail.Length / 3);
+            PointF a = tail[at], b = tail[Math.Min(at + 3, tail.Length - 1)];
+            float dx = a.X - b.X, dy = a.Y - b.Y, len = (float)Math.Sqrt(dx * dx + dy * dy);
+            if (len < 1e-3f) continue;
+            dx /= len; dy /= len;
+            float off = (float)(rng.NextDouble() - .5) * tailW * 1.6f;
+            float sl = W * (float)(.08 + rng.NextDouble() * .16);
+            var start = new PointF(a.X - dy * off, a.Y + dx * off);
+            var line = new[] { start, new PointF(start.X + dx * sl, start.Y + dy * sl - H * .01f) };
+            float sw = tailW * (float)(.1 + rng.NextDouble() * .16);
+            streaks.Add(Brush(Spline(line, 6), t => sw * (1 - t), rng, 0));
+        }
+
         // black splinters bursting around the word
         for (int k = 0; k < 9; k++)
         {

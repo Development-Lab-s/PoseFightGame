@@ -4,15 +4,12 @@ using UnityEngine.UI;
 namespace _00_WorkFolder.PAP._01.Scripts.ComicFX
 {
     // Manga focus lines: thin wedges rushing in from the screen edge toward the impact point.
-    // Tint comes from Graphic.color so the controller can switch ink (strike) and blood red (hit);
-    // a share of the lines use Accent (light streaks between the ink, as in the reference).
+    // Ink for a strike and blood red for a hit are two objects with different Graphic.color.
+    // The layout stays the same for the whole burst so the MMF spin / grow on the RectTransform reads as rotation.
     public sealed class ComicSpeedLines : ComicFxGraphic
     {
-        public Color Accent { get; set; } = Color.white;
-
-        private const float Life = .34f;
+        private const float Life = .4f;
         private const float AccentShare = .35f;
-        private const float RedrawInterval = .045f;
         private const int MinLines = 34;
         private const int MaxLines = 58;
         private const float WideStretch = 1.55f;
@@ -21,8 +18,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.ComicFX
 
         protected override void Draw(VertexHelper mesh, Rect rect, float size, float t)
         {
-            // New random layout every few frames gives the flickering hand-drawn feel.
-            var rng = new System.Random(Seed + Mathf.FloorToInt(Elapsed / RedrawInterval) * 7919);
+            var rng = new System.Random(Seed);
             int lines = Mathf.RoundToInt(Mathf.Lerp(MinLines, MaxLines, Strength));
             float clear = size * Mathf.Lerp(.30f, .19f, Strength) * (1f + t * .55f);
             float reach = Mathf.Sqrt(rect.width * rect.width + rect.height * rect.height);

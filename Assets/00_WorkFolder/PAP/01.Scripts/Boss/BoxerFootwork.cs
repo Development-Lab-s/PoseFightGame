@@ -11,34 +11,30 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
         private const float Bpm = 120f;
         private const float Beat = 60f / Bpm;
 
-        // 서클링
-        private const float HalfGap = 1.1f;          // 적 ~ 가운데 점 거리 (카메라 거리 2.2의 절반)
-        private const float CircleSpeed = 30f;       // 도는 속도 (도/초)
-        private const float SpeedSharpness = 2.5f;   // 속도가 바뀌는 빠르기 (작을수록 묵직하게)
-        private const float BeatPush = 0.35f;        // 박자마다 발로 밀어내는 느낌 (0이면 일정 속도)
-        private const int TurnEveryMin = 4;          // 몇 박자마다 방향을 바꿀지 (최소~최대)
+        private const float HalfGap = 1.1f;         
+        private const float CircleSpeed = 30f;      
+        private const float SpeedSharpness = 2.5f;   
+        private const float BeatPush = 0.35f;        
+        private const int TurnEveryMin = 4;          
         private const int TurnEveryMax = 8;
 
-        // 링 위 자리 옮기기: 링 포인트(모서리·가장자리)를 차례로 돌아다닌다
-        private const float SpotJitter = 0.4f;       // 포인트 근처 어디쯤 설지 (매번 조금씩 다르게)
+        private const float SpotJitter = 0.4f;      
         private const float WanderSmoothTime = 1.5f;
         private const float WanderMaxSpeed = 1.2f;
         private const int WanderEvery = 6;
 
-        // 몸
-        private const float HopHeight = 0.05f;       // 박자마다 통통
-        private const float SwayRange = 0.1f;        // 2박에 한 번 좌우로 흔들기
-        private const float DepthRange = 0.15f;      // 앞뒤로 거리 재기
-        private const float TwistAngle = 12f;        // 도는 쪽으로 몸통 틀기
-        private const float MoveLean = 6f;           // 도는 쪽으로 기울기
+        private const float HopHeight = 0.05f;       
+        private const float SwayRange = 0.1f;        
+        private const float DepthRange = 0.15f;     
+        private const float TwistAngle = 12f;       
+        private const float MoveLean = 6f;           
 
-        // 위빙
         private const int WeaveEvery = 4;
         private const float WeaveSide = 0.22f;
         private const float WeaveDip = 0.15f;
         private const float WeaveLean = 14f;
 
-        // 공격: 뒤로 당겼다가(윈드업) → 앞으로 들어가고(런지) → 제자리로
+
         private const float WindUpDistance = 0.15f;
         private const float WindUpTime = 0.2f;
         private const float LungeDistance = 0.6f;
@@ -153,8 +149,8 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
         private void UpdateBody()
         {
             Vector3 toward = TowardView();
-            Vector3 right = Vector3.Cross(toward, Vector3.up);   // 플레이어가 볼 때 오른쪽 = 양수 속도로 도는 쪽
-            float move = _speed / CircleSpeed;                    // -1 ~ 1, 어느 쪽으로 도는 중인지
+            Vector3 right = Vector3.Cross(toward, Vector3.up);
+            float move = _speed / CircleSpeed; 
 
             float hop = Mathf.Abs(Mathf.Sin(Time.time * Mathf.PI / Beat)) * HopHeight;
             float sway = Mathf.Sin(Time.time * Mathf.PI / (Beat * 2f)) * SwayRange;
@@ -172,7 +168,6 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
                                  * _bodyHomeRotation;
         }
 
-        // ---------- 공격 (Enemy에서 호출) ----------
 
         public void WindUp()
         {
@@ -206,14 +201,11 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
             return _attackTween;
         }
 
-        // ---------- 도우미 ----------
 
-        // 0~1, 박자 순간에 1 (발로 밀어내는 순간)
         private static float BeatWave() => 0.5f + 0.5f * Mathf.Cos(Time.time * 2f * Mathf.PI / Beat);
 
         private static Vector3 Forward(float angle) => Quaternion.Euler(0f, angle, 0f) * Vector3.forward;
 
-        // 플레이어(카메라) 쪽, 이 오브젝트 기준 로컬 방향
         private Vector3 TowardView()
         {
             if (_view == null) return Vector3.back;

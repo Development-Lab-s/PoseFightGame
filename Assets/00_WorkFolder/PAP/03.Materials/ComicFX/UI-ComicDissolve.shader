@@ -40,7 +40,7 @@ Shader "PAP/UI/ComicDissolve"
         Cull Off
         Lighting Off
         ZWrite Off
-        ZTest [unity_GUIZTestMode]
+        ZTest Always   // drawings on the world canvas show through the enemy and the ring
         Blend SrcAlpha OneMinusSrcAlpha
         ColorMask [_ColorMask]
 

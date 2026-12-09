@@ -5,7 +5,6 @@ using Screen = Mediapipe.Unity.Screen;
 
 namespace Mori.PoseDetection
 {
-  /// <summary>Draws results; disabling this component does not stop detection.</summary>
   public class PoseSkeletonView : MonoBehaviour
   {
     [SerializeField] private PoseDetectionRunner _runner;
@@ -37,7 +36,6 @@ namespace Mori.PoseDetection
     {
       if (_screen != null) _screen.Initialize(source);
       if (_annotations == null) return;
-      // The sample's Annotation Layer prefab uses Transform; its drawing area needs a RectTransform.
       var layer = _annotations.transform.parent.gameObject;
       if (!layer.TryGetComponent<RectTransform>(out var rect))
       {
