@@ -2,41 +2,38 @@ using UnityEngine;
 using UnityEngine.Animations;
 using UnityEngine.Playables;
 
-namespace PoseFight.ArenaShow
+namespace _00_WorkFolder.SUH.ArenaShow.Scripts
 {
-    /// <summary>
-    /// AnimationClip 하나를 이 오브젝트의 Animator 로 재생 (컨트롤러 없이). 링 철장 문 열기/닫기용.
-    /// 클립이 끝나면 마지막 프레임 상태를 유지한다.
-    /// </summary>
-    [RequireComponent(typeof(Animator))]
-    public class ShowClipPlayer : MonoBehaviour
+    public sealed class ShowClipPlayer : MonoBehaviour, IShowResettable
     {
-        public AnimationClip openClip;
-        public AnimationClip closeClip;
+        [SerializeField] private AnimationClip openClip;
+        [SerializeField] private AnimationClip closeClip;
 
-        PlayableGraph _graph;
+        private Animator _animator;
+        private PlayableGraph _graph;
 
-        public void Play(AnimationClip clip) => Run(clip, 0.0);
+        private void Awake() => _animator = GetComponent<Animator>();
 
-        /// <summary>클립의 마지막 프레임으로 바로 맞춤 (스킵할 때).</summary>
-        public void Snap(AnimationClip clip) => Run(clip, clip != null ? clip.length : 0.0);
+        private void OnDestroy() => DestroyGraph();
 
-        public void PlayOpen() => Play(openClip);
-        public void PlayClose() => Play(closeClip);
-        public void SnapClosed() => Snap(closeClip);
-        public void SnapOpen() => Snap(openClip);
+        public void PlayOpen() => Run(openClip, 0d);
 
-        void Run(AnimationClip clip, double time)
+        public void SnapOpen() => Run(openClip, openClip.length);
+
+        public void SnapClosed() => Run(closeClip, closeClip.length);
+
+        public void ResetShow() => SnapClosed();
+
+        private void Run(AnimationClip clip, double time)
         {
-            if (clip == null) return;
-            if (_graph.IsValid()) _graph.Destroy();
-            AnimationClipPlayable playable = AnimationPlayableUtilities.PlayClip(GetComponent<Animator>(), clip, out _graph);
+            DestroyGraph();
+            AnimationClipPlayable playable = AnimationPlayableUtilities.PlayClip(_animator, clip, out _graph);
             playable.SetTime(time);
-            playable.SetDuration(clip.length); // 끝나면 마지막 프레임에서 멈춤
+            playable.SetDuration(clip.length);
             _graph.Evaluate();
         }
 
-        void OnDestroy()
+        private void DestroyGraph()
         {
             if (_graph.IsValid()) _graph.Destroy();
         }

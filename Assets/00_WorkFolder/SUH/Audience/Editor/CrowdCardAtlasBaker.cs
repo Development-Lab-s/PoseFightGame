@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using _00_WorkFolder.SUH.Audience.Scripts;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -300,8 +301,7 @@ namespace PoseFight.Audience.EditorTools
                 oldSun = RenderSettings.sun; oldAmb = RenderSettings.ambientLight; oldMode = RenderSettings.ambientMode;
                 if (lights)
                 {
-                    var key = GameObject.Find("Toon Key Light");
-                    sceneKey = key != null ? key.GetComponent<Light>() : null;
+                    sceneKey = oldSun;
                     if (sceneKey != null) { keyWasOn = sceneKey.enabled; sceneKey.enabled = false; }
                     lightGo = new GameObject("__BakeLight") { hideFlags = HideFlags.HideAndDontSave };
                     var L = lightGo.AddComponent<Light>();

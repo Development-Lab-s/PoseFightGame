@@ -29,8 +29,8 @@ namespace _00_WorkFolder.JUN.Script.Music
         private MusicPlayer _musicPlayer;
         private PoseTimingArrow _arrow;
         private TimelineAsset _timeline;
-        private (double Time, string Label, Lane Lane)[] _cues =
-            Array.Empty<(double, string, Lane)>();
+        private (double Time, string Label, Lane Lane, PatternMarker Marker)[] _cues =
+            Array.Empty<(double, string, Lane, PatternMarker)>();
 
         private void Awake()
         {
@@ -52,12 +52,12 @@ namespace _00_WorkFolder.JUN.Script.Music
             {
                 _timeline = timeline;
                 _cues = track == null
-                    ? Array.Empty<(double, string, Lane)>()
+                    ? Array.Empty<(double, string, Lane, PatternMarker)>()
                     : track.GetMarkers().OfType<PatternMarker>()
                         .Select(marker =>
                         {
                             var style = GetStyle(marker.Pattern);
-                            return (Time: marker.time, style.Label, style.Lane);
+                            return (Time: marker.time, style.Label, style.Lane, Marker: marker);
                         })
                         .Where(cue => cue.Label != null)
                         .OrderBy(cue => cue.Time)
@@ -66,14 +66,17 @@ namespace _00_WorkFolder.JUN.Script.Music
 
             if (track != null && !track.muted)
             {
-                double time = _director.time;
-                float leadSeconds = _musicPlayer != null ? _musicPlayer.CueLeadSeconds : MusicPlayer.MinimumCueLeadSeconds;
+                double time = _musicPlayer != null ? _musicPlayer.PlaybackTime : _director.time;
                 float lateSeconds = _musicPlayer != null ? _musicPlayer.LateWindow : _lateSeconds;
                 foreach (var cue in _cues)
                 {
                     double remaining = cue.Time - time;
                     if (remaining < -lateSeconds) continue;
-                    if (remaining > leadSeconds) break;
+                    float leadSeconds = _musicPlayer != null
+                        ? _musicPlayer.GetCueLeadSeconds(cue.Marker)
+                        : cue.Marker.MinimumCueLeadSeconds;
+                    if (remaining > leadSeconds) continue;
+                    if (_musicPlayer != null && !_musicPlayer.IsPending(cue.Marker)) continue;   // 이미 판정됨 → 다음 큐
 
                     bool showsArrow = ShowCue(cue.Lane, remaining, leadSeconds);
                     ShowLabel(cue.Label, cue.Time, remaining, leadSeconds, lateSeconds, showsArrow);
@@ -86,8 +89,8 @@ namespace _00_WorkFolder.JUN.Script.Music
 
         private bool ShowCue(Lane lane, double remaining, double leadSeconds)
         {
-            float progress = Mathf.Clamp01(1f - (float)(remaining / leadSeconds));
             bool onBeat = remaining <= 0.0;
+            float progress = onBeat ? 1f : Mathf.Clamp01(1f - (float)(remaining / leadSeconds));
             var (start, target, tint) = lane switch
             {
                 Lane.HookLeft => (new Vector2(0.21f, 0.43f), new Vector2(0.72f, 0.43f), HookOrange),

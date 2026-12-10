@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using _00_WorkFolder.SUH.Audience.Scripts;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
@@ -97,7 +98,11 @@ namespace PoseFight.Audience.EditorTools
                 SkinnedMeshRenderer main = System.Array.Find(smrs, r => r.name == MainPart);
                 if (main == null)
                 {
-                    foreach (var r in smrs) if (main == null || r.sharedMesh.vertexCount > main.sharedMesh.vertexCount) main = r;
+                    foreach (var r in smrs)
+                    {
+                        if (r.sharedMesh == null) continue;
+                        if (main == null || r.sharedMesh.vertexCount > main.sharedMesh.vertexCount) main = r;
+                    }
                 }
                 if (main == null) { Debug.LogError("[AudienceVariantBuilder] " + name + " has no skinned mesh."); return null; }
 
@@ -117,8 +122,9 @@ namespace PoseFight.Audience.EditorTools
                     p.size = p.baseTex != null ? Mathf.Min(Mathf.NextPowerOfTwo(Mathf.Max(p.baseTex.width, p.baseTex.height)), maxTex) : 64;
                     parts.Add(p);
                 }
+                if (parts.Count == 0) { Debug.LogError("[AudienceVariantBuilder] " + name + " has no parts to merge."); return null; }
                 // Main part first so its bones/bindposes are the base of the merged mesh.
-                parts.Sort((a, b) => a.smr == main ? -1 : b.smr == main ? 1 : b.size.CompareTo(a.size));
+                parts.Sort((a, b) => a == b ? 0 : a.smr == main ? -1 : b.smr == main ? 1 : b.size.CompareTo(a.size));
 
                 Vector2Int atlasSize = Pack(parts);
                 string basePath = dir + name + "_Atlas_Base.png";
@@ -343,11 +349,14 @@ namespace PoseFight.Audience.EditorTools
                 var off = new Vector2((float)p.rect.x / atlas.x, (float)p.rect.y / atlas.y);
                 var scale = new Vector2((float)p.rect.width / atlas.x, (float)p.rect.height / atlas.y);
                 var uv = m.uv;
+                bool tiled = false;
                 for (int i = 0; i < v.Length; i++)
                 {
                     Vector2 u = i < uv.Length ? uv[i] : Vector2.zero;
+                    tiled |= u.x < -0.001f || u.x > 1.001f || u.y < -0.001f || u.y > 1.001f;
                     uvs.Add(new Vector2(Mathf.Clamp01(u.x) * scale.x + off.x, Mathf.Clamp01(u.y) * scale.y + off.y));
                 }
+                if (tiled) Debug.LogWarning($"[AudienceVariantBuilder] {p.smr.name}: UV가 0~1 밖이라 아틀라스에서 잘려 보일 수 있습니다 (타일링 텍스처).");
                 bonesPerVertex.AddRange(m.GetBonesPerVertex());
                 foreach (var w in m.GetAllBoneWeights())
                     weights.Add(new BoneWeight1 { boneIndex = w.boneIndex < map.Length ? map[w.boneIndex] : 0, weight = w.weight });

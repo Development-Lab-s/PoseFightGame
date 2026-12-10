@@ -1,9 +1,9 @@
-using System;
 using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System;
 
 namespace _00_WorkFolder.KJS._00.Scripts.Patterns
 {
@@ -15,7 +15,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
         
         [field: Header("Events")]
         public event Action<int> OnMissed;
-        public event Action<string> OnFitted;
+        public event Action<string> OnFitText;
         public event Action<int> OnScoreAdded;
     
         [Header("Timings")]
@@ -26,9 +26,14 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
         [Header("Pattern UI")]
         [SerializeField] private Transform patternImages;
         
-        private PatternViews _views;
+        [SerializeField] private PatternViews _views;
         private bool _noteStarted;
         private Sequence _activeSequence;
+
+        [Header("Combo")]
+        public int goodCombo;
+        public int perfectCombo;
+        public int currentCombo;
         
         
         [SerializeReference] private List<AbstractPattern> patterns;
@@ -46,11 +51,6 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
             {
                 Destroy(gameObject);
             }
-        }
-
-        private void Start()
-        {
-            _views = new PatternViews(patternImages);
         }
 
         private void Update()
@@ -90,13 +90,10 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
                 try
                 {
                     if (!pattern.Apply(sequence, _views))
-                    {
-                        Debug.LogError($"Configure the UI for {pattern.GetType().Name} on PatternManager.", this);
                         continue;
-                    }
-
+                    
                     CurrentPattern = pattern;
-                    _noteStarted = true;
+                    _noteStarted = pattern.AcceptsTimingInput;
                     sequence.OnComplete(() =>
                     {
                         if (!_noteStarted) return;
@@ -133,17 +130,23 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
             
             if (difference<= perfectTiming)
             {
-                OnFitted?.Invoke("Perfect!!");
+                OnFitText?.Invoke("Perfect!!");
+                perfectCombo++;
+                currentCombo++;
                 OnScoreAdded?.Invoke(10);
             }
             else if (difference <= goodTiming)
             {
-                OnFitted?.Invoke("Good!");
+                goodCombo++;
+                currentCombo++;
+                OnFitText?.Invoke("Good!");
                 OnScoreAdded?.Invoke(5);
             }
             else if (difference <= badTiming)
             {
-                OnFitted?.Invoke("Bad");
+                perfectCombo = 0;
+                goodCombo = 0;
+                OnFitText?.Invoke("Bad");
                 OnScoreAdded?.Invoke(2);
             }
             else
@@ -154,7 +157,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
 
         private void ReportMiss()
         {
-            OnFitted?.Invoke("Missed...");
+            OnFitText?.Invoke("Missed...");
             OnMissed?.Invoke(10);
             OnScoreAdded?.Invoke(-1);
         }

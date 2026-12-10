@@ -1,122 +1,126 @@
 using UnityEngine;
 
-namespace PoseFight.ArenaFX
+namespace _00_WorkFolder.SUH.ArenaFX.Scripts
 {
-    /// <summary>
-    /// Builds an open cone mesh along local +Z (source at the origin) for the "PoseFight/Light Beam" shader.
-    /// Put it on a child of a spot light so the beam follows the light's aim.
-    /// The mesh is generated at load time and not saved into the scene.
-    /// </summary>
     [ExecuteAlways]
-    [RequireComponent(typeof(MeshFilter), typeof(MeshRenderer))]
-    public class ArenaLightBeam : MonoBehaviour
+    public sealed class ArenaLightBeam : MonoBehaviour
     {
-        [Header("Shape")]
-        [Min(0.1f)] public float length = 40f;
-        [Min(0f)] public float startRadius = 0.4f;
-        [Min(0f)] public float endRadius = 4.5f;
-        [Range(6, 64)] public int radialSegments = 32;
-        [Range(1, 16)] public int lengthSegments = 8;
+        private static readonly int ColorId = Shader.PropertyToID("_Color");
+        private static readonly Color Unset = new(-1f, -1f, -1f, -1f);
 
-        [Header("Look")]
-        [ColorUsage(false, true)] public Color color = new Color(1f, 0.95f, 0.85f);
-        [Min(0f)] public float intensity = 1f;
+        [SerializeField] private float length = 40f;
+        [SerializeField] private float startRadius = .4f;
+        [SerializeField] private float endRadius = 4.5f;
+        [SerializeField] private int radialSegments = 32;
+        [SerializeField] private int lengthSegments = 8;
+        [SerializeField] private Color color = new(1f, .95f, .85f);
+        [SerializeField] private float intensity = 1f;
 
-        /// <summary>Animated multiplier driven by ArenaTensionDirector (not serialized).</summary>
-        [System.NonSerialized] public float runtimeMultiplier = 1f;
+        private Mesh _mesh;
+        private MeshRenderer _renderer;
+        private MaterialPropertyBlock _block;
+        private Color _applied = Unset;
+        private bool _dirty = true;
 
-        static readonly int ColorId = Shader.PropertyToID("_Color");
+        public float Multiplier { get; set; } = 1f;
 
-        Mesh _mesh;
-        MeshRenderer _renderer;
-        MaterialPropertyBlock _block;
-        bool _dirty = true;
-
-        void OnEnable()
+        private void OnEnable()
         {
-            _dirty = true;
+            _renderer = GetComponent<MeshRenderer>();
+            _block = new MaterialPropertyBlock();
+            _mesh = new Mesh { name = "ArenaLightBeamCone", hideFlags = HideFlags.HideAndDontSave };
+            GetComponent<MeshFilter>().sharedMesh = _mesh;
+            _applied = Unset;
             Rebuild();
             ApplyColor();
         }
 
-        void OnValidate() => _dirty = true;
+        private void OnDisable() => DestroyImmediate(_mesh);
 
-        void LateUpdate()
+        private void OnValidate()
         {
-            if (_dirty || _mesh == null) Rebuild();
+            _dirty = true;
+            _applied = Unset;
+        }
+
+        private void LateUpdate()
+        {
+            if (_dirty) Rebuild();
             ApplyColor();
         }
 
-        void OnDestroy()
+        public void Shape(float beamLength, float radiusStart, float radiusEnd, int radial, int rows)
         {
-            if (_mesh == null) return;
-            if (Application.isPlaying) Destroy(_mesh);
-            else DestroyImmediate(_mesh);
+            length = beamLength;
+            startRadius = radiusStart;
+            endRadius = radiusEnd;
+            radialSegments = radial;
+            lengthSegments = rows;
+            _dirty = true;
         }
 
-        void ApplyColor()
+        public void Tint(Color tint, float strength)
         {
-            if (_renderer == null) _renderer = GetComponent<MeshRenderer>();
-            if (_block == null) _block = new MaterialPropertyBlock();
-            _renderer.GetPropertyBlock(_block);
-            _block.SetColor(ColorId, color * (intensity * runtimeMultiplier));
+            color = tint;
+            intensity = strength;
+        }
+
+        private void ApplyColor()
+        {
+            Color tint = color * (intensity * Multiplier);
+            if (tint == _applied) return;
+            _applied = tint;
+            _block.SetColor(ColorId, tint);
             _renderer.SetPropertyBlock(_block);
         }
 
-        public void Rebuild()
+        private void Rebuild()
         {
             _dirty = false;
-            if (_mesh == null)
-            {
-                _mesh = new Mesh { name = "ArenaLightBeamCone", hideFlags = HideFlags.HideAndDontSave };
-            }
-
             int ring = radialSegments + 1;
-            int rows = lengthSegments + 1;
-            var vertices = new Vector3[ring * rows];
-            var normals = new Vector3[ring * rows];
-            var uvs = new Vector2[ring * rows];
-            var triangles = new int[radialSegments * lengthSegments * 6];
-
+            int count = ring * (lengthSegments + 1);
+            Vector3[] vertices = new Vector3[count];
+            Vector3[] normals = new Vector3[count];
+            Vector2[] uvs = new Vector2[count];
             float slope = (endRadius - startRadius) / length;
-            for (int j = 0; j < rows; j++)
+            for (int i = 0; i < count; i++)
             {
-                float t = j / (float)lengthSegments;
-                float r = Mathf.Lerp(startRadius, endRadius, t);
-                float z = t * length;
-                for (int i = 0; i < ring; i++)
-                {
-                    float u = i / (float)radialSegments;
-                    float a = u * Mathf.PI * 2f;
-                    float cx = Mathf.Cos(a), cy = Mathf.Sin(a);
-                    int idx = j * ring + i;
-                    vertices[idx] = new Vector3(cx * r, cy * r, z);
-                    normals[idx] = new Vector3(cx, cy, -slope).normalized;
-                    uvs[idx] = new Vector2(u, t);
-                }
-            }
-
-            int k = 0;
-            for (int j = 0; j < lengthSegments; j++)
-            {
-                for (int i = 0; i < radialSegments; i++)
-                {
-                    int a = j * ring + i;
-                    int b = a + ring;
-                    triangles[k++] = a; triangles[k++] = b; triangles[k++] = a + 1;
-                    triangles[k++] = a + 1; triangles[k++] = b; triangles[k++] = b + 1;
-                }
+                float along = i / ring / (float)lengthSegments;
+                float around = i % ring / (float)radialSegments;
+                float angle = around * Mathf.PI * 2f;
+                float radius = Mathf.Lerp(startRadius, endRadius, along);
+                Vector2 spoke = new(Mathf.Cos(angle), Mathf.Sin(angle));
+                vertices[i] = new Vector3(spoke.x * radius, spoke.y * radius, along * length);
+                normals[i] = new Vector3(spoke.x, spoke.y, -slope).normalized;
+                uvs[i] = new Vector2(around, along);
             }
 
             _mesh.Clear();
             _mesh.vertices = vertices;
             _mesh.normals = normals;
             _mesh.uv = uvs;
-            _mesh.triangles = triangles;
+            _mesh.triangles = Triangles(ring);
             _mesh.RecalculateBounds();
+        }
 
-            var filter = GetComponent<MeshFilter>();
-            filter.sharedMesh = _mesh;
+        private int[] Triangles(int ring)
+        {
+            int quads = radialSegments * lengthSegments;
+            int[] triangles = new int[quads * 6];
+            for (int quad = 0; quad < quads; quad++)
+            {
+                int a = quad / radialSegments * ring + quad % radialSegments;
+                int b = a + ring;
+                int k = quad * 6;
+                triangles[k] = a;
+                triangles[k + 1] = b;
+                triangles[k + 2] = a + 1;
+                triangles[k + 3] = a + 1;
+                triangles[k + 4] = b;
+                triangles[k + 5] = b + 1;
+            }
+
+            return triangles;
         }
     }
 }
