@@ -16,6 +16,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         [SerializeField] private CinemachineCamera battleCamera;
         [SerializeField] private BoxerFootwork footwork;
         [SerializeField] private PlayableDirector cutscene;   // 비워두면 씬 시작하자마자 열린다
+        [SerializeField] private PosePatternBattle patterns;  // 화면이 열리면 포즈 패턴 시작
 
         private const float CloseTime = 0.35f;   // 컷씬 끝 → 위아래에서 닫히는 시간
         private const float HoldTime = 0.3f;     // 닫힌 채로 잠깐 멈춤
@@ -67,7 +68,11 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
 
             DOTween.Sequence()
                 .AppendInterval(HoldTime)
-                .AppendCallback(() => footwork.enabled = true)
+                .AppendCallback(() =>
+                {
+                    footwork.enabled = true;
+                    if (patterns != null) patterns.StartBattle();
+                })
                 .Append(topBar.DOScaleY(0f, OpenTime).SetEase(Ease.InOutCubic))
                 .Join(bottomBar.DOScaleY(0f, OpenTime).SetEase(Ease.InOutCubic))
                 .Join(DOTween.To(() => battleCamera.Lens.FieldOfView, SetFov, _battleFov, FovSettleTime).SetEase(Ease.OutCubic))

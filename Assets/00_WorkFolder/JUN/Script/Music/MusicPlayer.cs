@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using _00_WorkFolder.JUN.Script.Music;
+using _00_WorkFolder.KJS._00.Scripts.Patterns;
 using Mori.PoseDetection;
 using UnityEngine;
 using UnityEngine.Playables;
@@ -11,21 +12,25 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
     [SerializeField] private MusicData _musicData;
     [SerializeField] private bool _playOnStart = true;
     [SerializeField] private PoseDetectionRunner _poseRunner;
-    [SerializeField, Min(0f)] private float _perfectWindow = 0.13f;
-    [SerializeField, Min(0f)] private float _earlyWindow = 0.40f;
-    [SerializeField, Min(0f)] private float _lateWindow = 0.32f;
+    [SerializeField, Min(0f)] private float _perfectWindow = 0.22f;
+    [SerializeField, Min(0f)] private float _earlyWindow = 0.55f;
+    [SerializeField, Min(0f)] private float _lateWindow = 0.50f;
     [SerializeField] private RectTransform _punchTarget;
     [SerializeField] private RectTransform _punchApproach;
-    [SerializeField, Min(0.01f)] private float _punchRingLead = 1.2f;
 
+    internal const float MinimumCueLeadSeconds = 1.6f;   // 큐가 타격 1.6초 전부터 뜬다 (원래 0.5, 실제로는 early 창 0.6초 전)
     private const double PoseResultGrace = 0.15;
     private const PoseAction PunchActions = PoseAction.LeftPunch | PoseAction.RightPunch;
     private readonly List<PatternMarker> _pending = new();
     private PlayableDirector _director;
     private bool _waitingForCalibration;
     private Vector3 _punchApproachStartScale;
+    private PunchTimingRing _punchApproachRing;
 
     public MusicData Data => _musicData;
+    internal float CueLeadSeconds => Mathf.Max(MinimumCueLeadSeconds, _earlyWindow);
+    internal float LateWindow => _lateWindow;
+    internal bool IsPending(PatternMarker marker) => _pending.Contains(marker);   // 판정 끝난 큐는 화면에서 바로 뺀다 (연타용)
     public event Action<Pattern, double> PatternReached;
     public event Action<Pattern, PoseAction, TimingGrade, double?> PatternJudged;
 
@@ -37,7 +42,11 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
     {
         _director = GetComponent<PlayableDirector>();
         _director.playOnAwake = false;
-        if (_punchApproach != null) _punchApproachStartScale = _punchApproach.localScale;
+        if (_punchApproach != null)
+        {
+            _punchApproachStartScale = _punchApproach.localScale;
+            _punchApproachRing = _punchApproach.GetComponent<PunchTimingRing>();
+        }
         if (_punchTarget != null) _punchTarget.gameObject.SetActive(false);
     }
 
@@ -100,6 +109,24 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
         if (_director.state != PlayState.Playing) return;
         while (_pending.Count > 0 && _director.time - _pending[0].time > _lateWindow + PoseResultGrace)
             Resolve(0, PoseAction.None, TimingGrade.Miss, null);
+        JudgeHeldDodge();
+    }
+
+    // 보정: 덕/슬립을 미리 해두고 버티고 있어도 타격 시점이 되면 피한 걸로 인정 (GOOD)
+    // HeldPoses엔 덕/슬립만 들어가서 펀치 마커엔 영향 없음
+    private void JudgeHeldDodge()
+    {
+        if (_poseRunner == null) return;
+        PoseAction held = _poseRunner.Catalog.HeldPoses;
+        if (held == PoseAction.None) return;
+        for (int i = 0; i < _pending.Count; i++)
+        {
+            double delta = _director.time - _pending[i].time;
+            if (delta < 0.0) break;
+            if (!_pending[i].Pattern.AcceptsPose(held)) continue;
+            Resolve(i, held, TimingGrade.Good, delta);
+            return;
+        }
     }
 
     private void LateUpdate()
@@ -110,14 +137,16 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
         if (_director.state == PlayState.Playing)
         {
             double time = _director.time;
+            float leadSeconds = CueLeadSeconds;
             foreach (var note in _pending)
             {
                 double remaining = note.time - time;
-                if (remaining > _punchRingLead) break;
-                if (!note.Pattern.AcceptsPose(PunchActions)) continue;
+                if (remaining > leadSeconds) break;
+                if (remaining < -_lateWindow || !note.Pattern.AcceptsPose(PunchActions)) continue;
 
-                float progress = 1f - Mathf.Clamp01((float)(remaining / _punchRingLead));
+                float progress = 1f - Mathf.Clamp01((float)(remaining / leadSeconds));
                 _punchApproach.localScale = Vector3.Lerp(_punchApproachStartScale, Vector3.one, progress);
+                if (_punchApproachRing != null) _punchApproachRing.SetAligned(remaining <= 0.0);
                 target.SetActive(true);
                 return;
             }
@@ -175,6 +204,5 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
 
         // Share the authored target time, even when the frame receives it slightly later.
         PatternReached?.Invoke(pattern, marker.time);
-        Debug.Log($"{pattern.name} | target {marker.time:F3}s", this);
     }
 }

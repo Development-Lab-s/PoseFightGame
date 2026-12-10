@@ -33,8 +33,10 @@ namespace _00_WorkFolder.PAP._01.Scripts
         private const float IntroTime = 1.6f;
         private const float HitKick = 1f;         // 내가 맞았을 때
         private const float HitTime = 0.45f;
-        private const float PunchKick = 0.6f;     // 내가 때렸을 때
-        private const float PunchTime = 0.3f;
+        private const float PunchKickMin = 0.35f; // 내가 때렸을 때 (Bad ~ Perfect)
+        private const float PunchKick = 1f;
+        private const float PunchTimeMin = 0.25f;
+        private const float PunchTime = 0.45f;
 
         private ChromaticAberration _rgb;
         private float _base = CalmBase;
@@ -72,14 +74,24 @@ namespace _00_WorkFolder.PAP._01.Scripts
 
         public void Release() => TweenTension(0f);
 
+        // ---------- 충격 (체력 변화 / 테스트 키) ----------
+
+        public void Punch(int amount)
+        {
+            float s = Mathf.InverseLerp(1, 7, amount);
+            Kick(Mathf.Lerp(PunchKickMin, PunchKick, s), Mathf.Lerp(PunchTimeMin, PunchTime, s));
+        }
+
+        public void Hit() => Kick(HitKick, HitTime);
+
         // ---------- 상황 ----------
 
         private void OnHealthChanged(int current, int max)
         {
             if (_lastHealth >= 0)
             {
-                if (current < _lastHealth) Kick(HitKick, HitTime);
-                else if (current > _lastHealth) Kick(PunchKick, PunchTime);
+                if (current < _lastHealth) Hit();
+                else if (current > _lastHealth) Punch(current - _lastHealth);
             }
             _lastHealth = current;
 
