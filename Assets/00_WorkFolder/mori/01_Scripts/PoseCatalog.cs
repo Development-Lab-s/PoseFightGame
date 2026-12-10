@@ -22,7 +22,7 @@ namespace Mori.PoseDetection
     RightHook = 1 << 10,
   }
 
-  public sealed class PoseCatalog
+  public sealed partial class PoseCatalog   // 메뉴용 스와이프·주먹은 PoseCatalog.MenuGestures.cs
   {
     private static readonly PoseAction[] Actions =
     {
@@ -36,10 +36,10 @@ namespace Mori.PoseDetection
     // 펀치는 가만히 있어도 잡히는 일이 있어서 원래 값 쪽으로 절반쯤 되돌림 (흐릿한 손목 떨림이 펀치로 잡히던 것 방지)
     internal const float MinVisibility = 0.5f;               // (0.5) 원래대로
     internal const float PunchMinWristVisibility = 0.30f;    // (0.30) 원래대로
-    internal const float PunchMinForwardReach = 0.22f;       // (0.25)
-    internal const float PunchMinForwardChange = 0.09f;      // (0.10)
-    internal const float PunchMinReachChange = 0.19f;        // (0.22)
-    internal const float PunchMinArmExtension = 0.80f;       // (0.85)
+    internal const float PunchMinForwardReach = 0.20f;       // (0.25) 잽이 잘 안 잡혀서 0.22 → 0.20
+    internal const float PunchMinForwardChange = 0.085f;     // (0.10) 0.09 → 0.085
+    internal const float PunchMinReachChange = 0.17f;        // (0.22) 0.19 → 0.17
+    internal const float PunchMinArmExtension = 0.77f;       // (0.85) 0.80 → 0.77
     private const float PunchFallbackReach = 1.08f;          // (1.15)
     private const float PunchReturnRatio = 0.5f;             // 연타: 다음 펀치 전에 팔을 절반만 당겨도 됨 (원래: 시작 위치 + 0.08까지)
     internal const long PunchWindowMs = 450;                 // (350)
@@ -115,6 +115,7 @@ namespace Mori.PoseDetection
       _leftArm.Reset();
       _rightArm.Reset();
       HeldPoses = PoseAction.None;
+      ResetMenuGestures();
     }
 
     internal void Evaluate(PoseLandmarkerResult result, long timestamp, bool mirrored)
@@ -129,6 +130,7 @@ namespace Mori.PoseDetection
 
       var poses = result.poseLandmarks;
       var screenJoints = poses != null && poses.Count > 0 ? poses[0].landmarks : null;
+      EvaluateMenuGestures(screenJoints, timestamp, mirrored);   // 캘리브레이션 없이 동작
       bool wasCalibrated = IsCalibrated;
       if (!wasCalibrated)
       {

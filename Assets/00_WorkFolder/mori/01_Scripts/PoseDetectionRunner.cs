@@ -188,6 +188,7 @@ namespace Mori.PoseDetection
       }
 
       bool mirrored = Source?.isFrontFacing == true;
+      if (Source != null && Source.textureWidth > 0) Catalog.ScreenAspect = Source.textureHeight / (float)Source.textureWidth;
       Catalog.Evaluate(_publishedResult, LatestTimestamp, mirrored);
       LogArmPose(_publishedResult, LatestTimestamp, mirrored);
       ResultReceived?.Invoke(_publishedResult, LatestTimestamp);
