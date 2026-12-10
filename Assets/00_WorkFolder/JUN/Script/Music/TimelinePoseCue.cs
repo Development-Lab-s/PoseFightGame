@@ -68,18 +68,23 @@ namespace _00_WorkFolder.JUN.Script.Music
             {
                 double time = _musicPlayer != null ? _musicPlayer.PlaybackTime : _director.time;
                 float lateSeconds = _musicPlayer != null ? _musicPlayer.LateWindow : _lateSeconds;
-                foreach (var cue in _cues)
+                for (int i = _cues.Length - 1; i >= 0; i--)
                 {
-                    double remaining = cue.Time - time;
-                    if (remaining < -lateSeconds) continue;
+                    var cue = _cues[i];
                     float leadSeconds = _musicPlayer != null
                         ? _musicPlayer.GetCueLeadSeconds(cue.Marker)
                         : cue.Marker.MinimumCueLeadSeconds;
-                    if (remaining > leadSeconds) continue;
-                    if (_musicPlayer != null && !_musicPlayer.IsPending(cue.Marker)) continue;   // 이미 판정됨 → 다음 큐
+                    double previousTime = i > 0 ? _cues[i - 1].Time : -1.0;
+                    double startTime = PoseCueTiming.GetStartTime(cue.Time, leadSeconds, previousTime);
+                    if (time < startTime) continue;
 
-                    bool showsArrow = ShowCue(cue.Lane, remaining, leadSeconds);
-                    ShowLabel(cue.Label, cue.Time, remaining, leadSeconds, lateSeconds, showsArrow);
+                    bool pending = _musicPlayer == null || _musicPlayer.IsPending(cue.Marker);
+                    if (!PoseCueTiming.HasTimeToShow(cue.Time, time, lateSeconds, pending)) break;
+
+                    double remaining = cue.Time - time;
+                    float progress = PoseCueTiming.GetProgress(cue.Time, startTime, time);
+                    bool showsArrow = ShowCue(cue.Lane, remaining, progress);
+                    ShowLabel(cue.Label, cue.Time, remaining, time - startTime, lateSeconds, showsArrow);
                     return;
                 }
             }
@@ -87,10 +92,9 @@ namespace _00_WorkFolder.JUN.Script.Music
             Hide();
         }
 
-        private bool ShowCue(Lane lane, double remaining, double leadSeconds)
+        private bool ShowCue(Lane lane, double remaining, float progress)
         {
             bool onBeat = remaining <= 0.0;
-            float progress = onBeat ? 1f : Mathf.Clamp01(1f - (float)(remaining / leadSeconds));
             var (start, target, tint) = lane switch
             {
                 Lane.HookLeft => (new Vector2(0.21f, 0.43f), new Vector2(0.72f, 0.43f), HookOrange),
@@ -150,7 +154,7 @@ namespace _00_WorkFolder.JUN.Script.Music
             _meter.enabled = fill > 0f;
         }
 
-        private void ShowLabel(string label, double markerTime, double remaining, double leadSeconds, float lateSeconds, bool showsArrow)
+        private void ShowLabel(string label, double markerTime, double remaining, double elapsedSeconds, float lateSeconds, bool showsArrow)
         {
             if (!_label.enabled || _labelMarkerTime != markerTime || _label.text != label)
             {
@@ -161,7 +165,7 @@ namespace _00_WorkFolder.JUN.Script.Music
                     ((float)_labelRandom.NextDouble() - 0.5f) * 48f + 42f);
             }
 
-            float elapsed = (float)(leadSeconds - remaining);
+            float elapsed = (float)elapsedSeconds;
             float jump = Mathf.Clamp01(elapsed / 0.70f);
             float height = Mathf.Sin(Mathf.PI * jump) * 84f - 60f * jump * jump;
             float pop = Mathf.Clamp01(elapsed / 0.24f);
@@ -196,6 +200,8 @@ namespace _00_WorkFolder.JUN.Script.Music
             if (_label != null) _label.enabled = false;
             if (_arrow != null) _arrow.enabled = false;
         }
+
+        internal static bool HasDirectionalCue(Pattern pattern) => GetStyle(pattern).Label != null;
 
         private static (string Label, Lane Lane) GetStyle(Pattern pattern)
         {

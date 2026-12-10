@@ -1,4 +1,3 @@
-using System;
 using System.Globalization;
 using UnityEditor;
 using UnityEditor.Timeline;
@@ -10,7 +9,7 @@ namespace _00_WorkFolder.JUN.Script.Music
     internal sealed class CueLeadTimeDrawer : PropertyDrawer
     {
         private static readonly GUIContent StartTimeLabel = new(
-            "UI Start Time (s)", "Earliest cue time on the timeline, before any overlap with other cues.");
+            "UI Start Time (s)", "When this cue starts after accounting for the previous cue on the same display.");
 
         public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
             => 2f * EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing;
@@ -29,19 +28,16 @@ namespace _00_WorkFolder.JUN.Script.Music
             var marker = (PatternMarker)property.serializedObject.targetObject;
             string startTime = property.serializedObject.isEditingMultipleObjects || marker.Pattern == null
                 ? "—"
-                : GetStartTime(marker).ToString("0.###", CultureInfo.InvariantCulture);
+                : PoseCueTiming.GetMarkerStartTime(marker, GetPlayer(marker)).ToString("0.###", CultureInfo.InvariantCulture);
             EditorGUI.LabelField(position, StartTimeLabel, new GUIContent(startTime));
         }
 
-        private static double GetStartTime(PatternMarker marker)
+        private static MusicPlayer GetPlayer(PatternMarker marker)
         {
             var director = TimelineEditor.inspectedDirector;
-            float leadSeconds = marker.MinimumCueLeadSeconds;
-            if (director != null && marker.parent?.timelineAsset == TimelineEditor.inspectedAsset &&
-                director.TryGetComponent<MusicPlayer>(out var player))
-                leadSeconds = player.GetCueLeadSeconds(marker);
-
-            return Math.Max(0.0, marker.time - leadSeconds);
+            return director != null && marker.parent?.timelineAsset == TimelineEditor.inspectedAsset
+                ? director.GetComponent<MusicPlayer>()
+                : null;
         }
     }
 }
