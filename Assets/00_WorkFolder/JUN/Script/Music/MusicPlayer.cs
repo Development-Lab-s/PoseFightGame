@@ -40,7 +40,7 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
                 : time;
         }
     }
-    internal float GetCueLeadSeconds(PatternMarker marker) => Mathf.Max(marker.MinimumCueLeadSeconds, _earlyWindow);
+    public float GetCueLeadSeconds(PatternMarker marker) => Mathf.Max(marker.MinimumCueLeadSeconds, _earlyWindow);
     internal float LateWindow => _lateWindow;
     internal bool IsPending(PatternMarker marker) => _pending.Contains(marker);   // 판정 끝난 큐는 화면에서 바로 뺀다 (연타용)
     public event Action<Pattern, double> PatternReached;
