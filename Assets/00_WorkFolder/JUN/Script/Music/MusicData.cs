@@ -10,9 +10,11 @@ namespace _00_WorkFolder.JUN.Script.Music
         [SerializeField] private TimelineAsset _timeline;
         [SerializeField, Min(1f)] private double _bpm = 100.0;
         [SerializeField, Min(0f)] private double _firstBeatOffset;
+        [SerializeField] private bool _loop;
 
         public TimelineAsset Timeline => _timeline;
         public double BPM => _bpm;
+        public bool Loop => _loop;
 
         public double SnapToHalfBeat(double time)
         {

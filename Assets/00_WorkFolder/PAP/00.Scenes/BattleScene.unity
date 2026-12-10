@@ -8855,7 +8855,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da7821603c179ca4ba03b6237c8e9949, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicPlayer
-  _musicData: {fileID: 11400000, guid: daa38900855da2149bdd19c51d87763d, type: 2}
+  _musicData: {fileID: 11400000, guid: dce8568643bd4610a5709813cf9d8f23, type: 2}
   _playOnStart: 0
   _poseRunner: {fileID: 1064799468}
   _perfectWindow: 0.4
@@ -8872,13 +8872,13 @@ PlayableDirector:
   m_GameObject: {fileID: 761610271}
   m_Enabled: 1
   serializedVersion: 3
-  m_PlayableAsset: {fileID: 11400000, guid: 5b61dc70feb6caa41a0ac04cc3f9598c, type: 2}
+  m_PlayableAsset: {fileID: 11400000, guid: 4b86776c0533465d8e5480006f5b9a8c, type: 2}
   m_InitialState: 0
-  m_WrapMode: 2
+  m_WrapMode: 1
   m_DirectorUpdateMode: 0
   m_InitialTime: 0
   m_SceneBindings:
-  - key: {fileID: 8959608642698414303, guid: 5b61dc70feb6caa41a0ac04cc3f9598c, type: 2}
+  - key: {fileID: 8959608642698414303, guid: 4b86776c0533465d8e5480006f5b9a8c, type: 2}
     value: {fileID: 761610274}
   m_ExposedReferences:
     m_References: []
@@ -8895,7 +8895,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 0}
   m_PlayOnAwake: 0
-  m_Volume: 1
+  m_Volume: 0.6
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -21366,7 +21366,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 72ef2c950b1202c4c825a0d9cecd7b08, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 0.6
   m_Pitch: 1
   Loop: 1
