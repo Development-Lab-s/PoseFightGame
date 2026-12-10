@@ -361,7 +361,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 16392866}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: -0.05233596, w: 0.9986295}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.2, z: 0.45}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -884,78 +884,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 78024935}
   m_CullTransparentMesh: 1
---- !u!1 &80399874
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 80399875}
-  - component: {fileID: 80399877}
-  - component: {fileID: 80399876}
-  m_Layer: 0
-  m_Name: Sparkle 4
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &80399875
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 80399874}
-  m_LocalRotation: {x: 0, y: 0, z: -0.019451167, w: 0.9998108}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7388764, y: 0.7388764, z: 0.7388764}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 335228284}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 378.84396, y: 217.75093}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &80399876
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 80399874}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &80399877
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 80399874}
-  m_CullTransparentMesh: 1
 --- !u!1 &89270107
 GameObject:
   m_ObjectHideFlags: 0
@@ -1126,7 +1054,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 102340136}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.05233596, w: 0.9986295}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.2, z: 0.45}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1294,7 +1222,6 @@ RectTransform:
   - {fileID: 2060332966}
   - {fileID: 1896677199}
   - {fileID: 2033747253}
-  - {fileID: 134485795}
   m_Father: {fileID: 1938373076}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -2313,57 +2240,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 126941203}
   m_CullTransparentMesh: 1
---- !u!1 &134485793
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 134485795}
-  - component: {fileID: 134485794}
-  m_Layer: 0
-  m_Name: Sparkles
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!225 &134485794
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 134485793}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 0
-  m_IgnoreParentGroups: 0
---- !u!224 &134485795
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 134485793}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 874199174}
-  - {fileID: 653654766}
-  - {fileID: 734753302}
-  m_Father: {fileID: 108301432}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &143137200
 GameObject:
   m_ObjectHideFlags: 0
@@ -2732,7 +2608,6 @@ RectTransform:
   - {fileID: 962818158}
   - {fileID: 198685261}
   - {fileID: 191478392}
-  - {fileID: 1884148572}
   - {fileID: 1633414611}
   - {fileID: 738120997}
   - {fileID: 2084388402}
@@ -2766,78 +2641,6 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 10
   m_TargetDisplay: 0
---- !u!1 &182840624
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 182840625}
-  - component: {fileID: 182840627}
-  - component: {fileID: 182840626}
-  m_Layer: 0
-  m_Name: Sparkle 3
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &182840625
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 182840624}
-  m_LocalRotation: {x: 0, y: 0, z: -0.087205075, w: 0.9961904}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.90841264, y: 0.90841264, z: 0.90841264}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 483511616}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 58.068832, y: -11.143785}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &182840626
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 182840624}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &182840627
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 182840624}
-  m_CullTransparentMesh: 1
 --- !u!1 &186202228
 GameObject:
   m_ObjectHideFlags: 0
@@ -3196,7 +2999,6 @@ RectTransform:
   - {fileID: 687557455}
   - {fileID: 1147525489}
   - {fileID: 572930948}
-  - {fileID: 483511616}
   m_Father: {fileID: 117350707}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -3227,78 +3029,6 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 10
   m_TargetDisplay: 0
---- !u!1 &271228618
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 271228619}
-  - component: {fileID: 271228621}
-  - component: {fileID: 271228620}
-  m_Layer: 0
-  m_Name: Sparkle 2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &271228619
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 271228618}
-  m_LocalRotation: {x: 0, y: 0, z: 0.037948966, w: 0.9992797}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.3457128, y: 1.3457128, z: 1.3457128}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1884148572}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 319.26462, y: -136.41484}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &271228620
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 271228618}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &271228621
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 271228618}
-  m_CullTransparentMesh: 1
 --- !u!1 &292836569
 GameObject:
   m_ObjectHideFlags: 0
@@ -3370,78 +3100,6 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 292836569}
-  m_CullTransparentMesh: 1
---- !u!1 &293243930
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 293243931}
-  - component: {fileID: 293243933}
-  - component: {fileID: 293243932}
-  m_Layer: 0
-  m_Name: Sparkle 1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &293243931
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 293243930}
-  m_LocalRotation: {x: 0, y: 0, z: -0.058244295, w: 0.9983024}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.0136844, y: 1.0136844, z: 1.0136844}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 335228284}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -274.47205, y: 32.530647}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &293243932
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 293243930}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &293243933
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 293243930}
   m_CullTransparentMesh: 1
 --- !u!1 &299775306
 GameObject:
@@ -3844,59 +3502,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 333484482}
   m_CullTransparentMesh: 1
---- !u!1 &335228283
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 335228284}
-  - component: {fileID: 335228285}
-  m_Layer: 0
-  m_Name: Sparkles
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!224 &335228284
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 335228283}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1133705962}
-  - {fileID: 293243931}
-  - {fileID: 1979714927}
-  - {fileID: 1049478807}
-  - {fileID: 80399875}
-  m_Father: {fileID: 1528203709}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!225 &335228285
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 335228283}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 0
-  m_IgnoreParentGroups: 0
 --- !u!1 &348332378
 GameObject:
   m_ObjectHideFlags: 0
@@ -4970,130 +4575,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 481753393}
   m_CullTransparentMesh: 1
---- !u!1 &483511615
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 483511616}
-  - component: {fileID: 483511617}
-  m_Layer: 0
-  m_Name: Sparkles
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!224 &483511616
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 483511615}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 964176718}
-  - {fileID: 1619420731}
-  - {fileID: 516819690}
-  - {fileID: 182840625}
-  m_Father: {fileID: 270806420}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!225 &483511617
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 483511615}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 0
-  m_IgnoreParentGroups: 0
---- !u!1 &516819689
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 516819690}
-  - component: {fileID: 516819692}
-  - component: {fileID: 516819691}
-  m_Layer: 0
-  m_Name: Sparkle 2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &516819690
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 516819689}
-  m_LocalRotation: {x: 0, y: 0, z: 0.09676327, w: 0.99530745}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.3927598, y: 1.3927598, z: 1.3927598}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 483511616}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -358.3218, y: -103.28797}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &516819691
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 516819689}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &516819692
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 516819689}
-  m_CullTransparentMesh: 1
 --- !u!1 &518498417
 GameObject:
   m_ObjectHideFlags: 0
@@ -5815,78 +5296,6 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
---- !u!1 &653654765
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 653654766}
-  - component: {fileID: 653654768}
-  - component: {fileID: 653654767}
-  m_Layer: 0
-  m_Name: Sparkle 1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &653654766
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 653654765}
-  m_LocalRotation: {x: 0, y: 0, z: 0.070390426, w: 0.99751955}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.9182953, y: 0.9182953, z: 0.9182953}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 134485795}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 203.35466, y: 25.86672}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &653654767
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 653654765}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &653654768
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 653654765}
-  m_CullTransparentMesh: 1
 --- !u!1 &687557454
 GameObject:
   m_ObjectHideFlags: 0
@@ -6238,78 +5647,6 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 726808056}
-  m_CullTransparentMesh: 1
---- !u!1 &734753301
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 734753302}
-  - component: {fileID: 734753304}
-  - component: {fileID: 734753303}
-  m_Layer: 0
-  m_Name: Sparkle 2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &734753302
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 734753301}
-  m_LocalRotation: {x: 0, y: 0, z: -0.10391613, w: 0.99458605}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2103076, y: 1.2103076, z: 1.2103076}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 134485795}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -369.34503, y: 42.78266}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &734753303
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 734753301}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &734753304
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 734753301}
   m_CullTransparentMesh: 1
 --- !u!1 &738120996
 GameObject:
@@ -6910,78 +6247,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 820057044}
   m_CullTransparentMesh: 1
---- !u!1 &820859127
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 820859128}
-  - component: {fileID: 820859130}
-  - component: {fileID: 820859129}
-  m_Layer: 0
-  m_Name: Sparkle 1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &820859128
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 820859127}
-  m_LocalRotation: {x: 0, y: 0, z: -0.012962239, w: 0.999916}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.0288236, y: 1.0288236, z: 1.0288236}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1884148572}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -191.68408, y: 109.03942}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &820859129
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 820859127}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &820859130
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 820859127}
-  m_CullTransparentMesh: 1
 --- !u!1 &836261460
 GameObject:
   m_ObjectHideFlags: 0
@@ -7430,78 +6695,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 863637473}
   m_CullTransparentMesh: 1
---- !u!1 &874199173
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 874199174}
-  - component: {fileID: 874199176}
-  - component: {fileID: 874199175}
-  m_Layer: 0
-  m_Name: Sparkle 0
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &874199174
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 874199173}
-  m_LocalRotation: {x: 0, y: 0, z: 0.007836573, w: 0.9999693}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2205843, y: 1.2205843, z: 1.2205843}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 134485795}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -323.388, y: 101.96953}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &874199175
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 874199173}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &874199176
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 874199173}
-  m_CullTransparentMesh: 1
 --- !u!1 &874731673
 GameObject:
   m_ObjectHideFlags: 0
@@ -7600,7 +6793,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 884474953}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.05233596, w: 0.9986295}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.2, z: 0.45}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -9850,78 +9043,6 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
---- !u!1 &964176717
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 964176718}
-  - component: {fileID: 964176720}
-  - component: {fileID: 964176719}
-  m_Layer: 0
-  m_Name: Sparkle 0
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &964176718
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 964176717}
-  m_LocalRotation: {x: 0, y: 0, z: -0.070988156, w: 0.9974772}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.8055671, y: 0.8055671, z: 0.8055671}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 483511616}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -59.850735, y: 223.32184}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &964176719
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 964176717}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &964176720
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 964176717}
-  m_CullTransparentMesh: 1
 --- !u!1 &976130252
 GameObject:
   m_ObjectHideFlags: 0
@@ -9993,78 +9114,6 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 976130252}
-  m_CullTransparentMesh: 1
---- !u!1 &1011962664
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1011962665}
-  - component: {fileID: 1011962667}
-  - component: {fileID: 1011962666}
-  m_Layer: 0
-  m_Name: Sparkle 7
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1011962665
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1011962664}
-  m_LocalRotation: {x: 0, y: 0, z: 0.020274501, w: 0.9997945}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.82727027, y: 0.82727027, z: 0.82727027}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1884148572}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -365.3613, y: 176.49728}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1011962666
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1011962664}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &1011962667
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1011962664}
   m_CullTransparentMesh: 1
 --- !u!1 &1018708435
 GameObject:
@@ -10209,78 +9258,6 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1039481180}
-  m_CullTransparentMesh: 1
---- !u!1 &1049478806
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1049478807}
-  - component: {fileID: 1049478809}
-  - component: {fileID: 1049478808}
-  m_Layer: 0
-  m_Name: Sparkle 3
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1049478807
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1049478806}
-  m_LocalRotation: {x: 0, y: 0, z: 0.12860984, w: 0.9916953}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2320311, y: 1.2320311, z: 1.2320311}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 335228284}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 313.4083, y: 223.89088}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1049478808
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1049478806}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &1049478809
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1049478806}
   m_CullTransparentMesh: 1
 --- !u!1 &1056107450
 GameObject:
@@ -10804,78 +9781,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1128261707}
   m_CullTransparentMesh: 1
---- !u!1 &1133705961
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1133705962}
-  - component: {fileID: 1133705964}
-  - component: {fileID: 1133705963}
-  m_Layer: 0
-  m_Name: Sparkle 0
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1133705962
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1133705961}
-  m_LocalRotation: {x: 0, y: 0, z: -0.07178792, w: 0.99741995}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.9215571, y: 0.9215571, z: 0.9215571}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 335228284}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -88.692406, y: -63.795643}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1133705963
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1133705961}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &1133705964
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1133705961}
-  m_CullTransparentMesh: 1
 --- !u!1 &1147525488
 GameObject:
   m_ObjectHideFlags: 0
@@ -11248,78 +10153,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1182431292}
   m_CullTransparentMesh: 1
---- !u!1 &1206940675
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1206940676}
-  - component: {fileID: 1206940678}
-  - component: {fileID: 1206940677}
-  m_Layer: 0
-  m_Name: Sparkle 4
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1206940676
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1206940675}
-  m_LocalRotation: {x: 0, y: 0, z: -0.0032746992, w: 0.99999464}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.2224813, y: 1.2224813, z: 1.2224813}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1884148572}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -251.57698, y: -155.79349}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1206940677
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1206940675}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &1206940678
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1206940675}
-  m_CullTransparentMesh: 1
 --- !u!1 &1231963070
 GameObject:
   m_ObjectHideFlags: 0
@@ -11418,7 +10251,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1253955182}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: -0.05233596, w: 0.9986295}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0.2, z: 0.45}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -12219,10 +11052,6 @@ MonoBehaviour:
   - rid: 7464086578774933719
   - rid: 7464086578774933720
   - rid: 7464086578774933721
-  - rid: 7464086578774933722
-  - rid: 7464086578774933723
-  - rid: 7464086578774933724
-  - rid: 7464086578774933725
   - rid: 7464086548725104715
   - rid: 7464086548725104716
   - rid: 7464086548725104717
@@ -18070,511 +16899,6 @@ MonoBehaviour:
         StateOnSkip: 1
         SetStateOnPlayerComplete: 0
         StateOnPlayerComplete: 1
-    - rid: 7464086578774933722
-      type: {class: MMF_SetActive, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
-      data:
-        Active: 1
-        UniqueID: -1697785274
-        Label: 'Comic: sparkles on'
-        OriginalLabel: Set Active
-        ChannelMode: 0
-        Channel: 0
-        MMChannelDefinition: {fileID: 0}
-        Chance: 100
-        Timing:
-          TimescaleMode: 0
-          ExcludeFromHoldingPauses: 0
-          ContributeToTotalDuration: 1
-          InitialDelay: 0
-          CooldownDuration: 0
-          InterruptsOnStop: 1
-          NumberOfRepeats: 0
-          RepeatForever: 0
-          DelayBetweenRepeats: 1
-          PlayCount: 0
-          LimitPlayCount: 0
-          MaxPlayCount: 3
-          SetPlayCountToZeroOnReset: 0
-          MMFeedbacksDirectionCondition: 0
-          PlayDirection: 0
-          ConstantIntensity: 0
-          UseIntensityInterval: 0
-          IntensityIntervalMin: 0
-          IntensityIntervalMax: 0
-          Sequence: {fileID: 0}
-          TrackID: 0
-          Quantized: 0
-          TargetBPM: 120
-        AutomatedTargetAcquisition:
-          Mode: 0
-          ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
-        RandomizeDuration: 0
-        RandomDurationMultiplier: {x: 0.5, y: 2}
-        UseRange: 0
-        RangeDistance: 5
-        UseRangeFalloff: 0
-        RangeFalloff:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        RemapRangeFalloff: {x: 0, y: 1}
-        AutomaticShakerSetupButton:
-          ButtonText: 
-        Owner: {fileID: 1365865713}
-        DebugActive: 0
-        TargetGameObject: {fileID: 134485793}
-        ExtraTargetGameObjects: []
-        IgnorePlayDirection: 0
-        SetStateOnInit: 0
-        StateOnInit: 1
-        SetStateOnPlay: 1
-        StateOnPlay: 0
-        SetStateOnStop: 0
-        StateOnStop: 1
-        SetStateOnReset: 0
-        StateOnReset: 1
-        SetStateOnSkip: 0
-        StateOnSkip: 1
-        SetStateOnPlayerComplete: 0
-        StateOnPlayerComplete: 1
-    - rid: 7464086578774933723
-      type: {class: MMF_Scale, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
-      data:
-        Active: 1
-        UniqueID: -1246666646
-        Label: 'Comic: sparkles burst'
-        OriginalLabel: Scale
-        ChannelMode: 0
-        Channel: 0
-        MMChannelDefinition: {fileID: 0}
-        Chance: 100
-        Timing:
-          TimescaleMode: 0
-          ExcludeFromHoldingPauses: 0
-          ContributeToTotalDuration: 1
-          InitialDelay: 0
-          CooldownDuration: 0
-          InterruptsOnStop: 1
-          NumberOfRepeats: 0
-          RepeatForever: 0
-          DelayBetweenRepeats: 1
-          PlayCount: 0
-          LimitPlayCount: 0
-          MaxPlayCount: 3
-          SetPlayCountToZeroOnReset: 0
-          MMFeedbacksDirectionCondition: 0
-          PlayDirection: 0
-          ConstantIntensity: 0
-          UseIntensityInterval: 0
-          IntensityIntervalMin: 0
-          IntensityIntervalMax: 0
-          Sequence: {fileID: 0}
-          TrackID: 0
-          Quantized: 0
-          TargetBPM: 120
-        AutomatedTargetAcquisition:
-          Mode: 0
-          ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
-        RandomizeDuration: 0
-        RandomDurationMultiplier: {x: 0.5, y: 2}
-        UseRange: 0
-        RangeDistance: 5
-        UseRangeFalloff: 0
-        RangeFalloff:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        RemapRangeFalloff: {x: 0, y: 1}
-        AutomaticShakerSetupButton:
-          ButtonText: 
-        Owner: {fileID: 1365865713}
-        DebugActive: 0
-        Mode: 0
-        AnimateScaleTarget: {fileID: 134485795}
-        MovementMode: 0
-        AnimateScaleDuration: 0.6
-        AnimatePositionSpeed: 1
-        RemapCurveZero: 0
-        RemapCurveOne: 1
-        Offset: 0
-        AnimateX: 1
-        AnimateScaleTweenX:
-          MMTweenDefinitionType: 0
-          MMTweenCurve: 8
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: AnimateX
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        AnimateY: 1
-        AnimateScaleTweenY:
-          MMTweenDefinitionType: 0
-          MMTweenCurve: 8
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: AnimateY
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        AnimateZ: 1
-        AnimateScaleTweenZ:
-          MMTweenDefinitionType: 0
-          MMTweenCurve: 8
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: AnimateZ
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        UniformScaling: 1
-        AllowAdditivePlays: 0
-        DetermineScaleOnPlay: 0
-        DestinationScale: {x: 0.5, y: 0.5, z: 0.5}
-        AnimateScaleX:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        AnimateScaleY:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        AnimateScaleZ:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-    - rid: 7464086578774933724
-      type: {class: MMF_CanvasGroup, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
-      data:
-        Active: 1
-        UniqueID: -1155377585
-        Label: 'Comic: sparkles erode'
-        OriginalLabel: CanvasGroup
-        ChannelMode: 0
-        Channel: 0
-        MMChannelDefinition: {fileID: 0}
-        Chance: 100
-        Timing:
-          TimescaleMode: 0
-          ExcludeFromHoldingPauses: 0
-          ContributeToTotalDuration: 1
-          InitialDelay: 0
-          CooldownDuration: 0
-          InterruptsOnStop: 1
-          NumberOfRepeats: 0
-          RepeatForever: 0
-          DelayBetweenRepeats: 1
-          PlayCount: 0
-          LimitPlayCount: 0
-          MaxPlayCount: 3
-          SetPlayCountToZeroOnReset: 0
-          MMFeedbacksDirectionCondition: 0
-          PlayDirection: 0
-          ConstantIntensity: 0
-          UseIntensityInterval: 0
-          IntensityIntervalMin: 0
-          IntensityIntervalMax: 0
-          Sequence: {fileID: 0}
-          TrackID: 0
-          Quantized: 0
-          TargetBPM: 120
-        AutomatedTargetAcquisition:
-          Mode: 0
-          ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
-        RandomizeDuration: 0
-        RandomDurationMultiplier: {x: 0.5, y: 2}
-        UseRange: 0
-        RangeDistance: 5
-        UseRangeFalloff: 0
-        RangeFalloff:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        RemapRangeFalloff: {x: 0, y: 1}
-        AutomaticShakerSetupButton:
-          ButtonText: 
-        Owner: {fileID: 1365865713}
-        DebugActive: 0
-        Mode: 0
-        Duration: 0.6
-        StartsOff: 0
-        EndsOff: 0
-        RelativeValues: 0
-        AllowAdditivePlays: 0
-        DisableOnStop: 0
-        OnlyPlayIfTargetIsActive: 0
-        TargetCanvasGroup: {fileID: 134485794}
-        AlphaCurve:
-          MMTweenDefinitionType: 1
-          MMTweenCurve: 4
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.45
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: 
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        RemapZero: 0
-        RemapOne: 1
-        InstantAlpha: 0
-        DestinationAlpha: 0
-    - rid: 7464086578774933725
-      type: {class: MMF_SetActive, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
-      data:
-        Active: 1
-        UniqueID: 92626997
-        Label: 'Comic: sparkles off'
-        OriginalLabel: Set Active
-        ChannelMode: 0
-        Channel: 0
-        MMChannelDefinition: {fileID: 0}
-        Chance: 100
-        Timing:
-          TimescaleMode: 0
-          ExcludeFromHoldingPauses: 0
-          ContributeToTotalDuration: 1
-          InitialDelay: 0.6
-          CooldownDuration: 0
-          InterruptsOnStop: 1
-          NumberOfRepeats: 0
-          RepeatForever: 0
-          DelayBetweenRepeats: 1
-          PlayCount: 0
-          LimitPlayCount: 0
-          MaxPlayCount: 3
-          SetPlayCountToZeroOnReset: 0
-          MMFeedbacksDirectionCondition: 0
-          PlayDirection: 0
-          ConstantIntensity: 0
-          UseIntensityInterval: 0
-          IntensityIntervalMin: 0
-          IntensityIntervalMax: 0
-          Sequence: {fileID: 0}
-          TrackID: 0
-          Quantized: 0
-          TargetBPM: 120
-        AutomatedTargetAcquisition:
-          Mode: 0
-          ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
-        RandomizeDuration: 0
-        RandomDurationMultiplier: {x: 0.5, y: 2}
-        UseRange: 0
-        RangeDistance: 5
-        UseRangeFalloff: 0
-        RangeFalloff:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        RemapRangeFalloff: {x: 0, y: 1}
-        AutomaticShakerSetupButton:
-          ButtonText: 
-        Owner: {fileID: 1365865713}
-        DebugActive: 0
-        TargetGameObject: {fileID: 134485793}
-        ExtraTargetGameObjects: []
-        IgnorePlayDirection: 0
-        SetStateOnInit: 0
-        StateOnInit: 1
-        SetStateOnPlay: 1
-        StateOnPlay: 1
-        SetStateOnStop: 0
-        StateOnStop: 1
-        SetStateOnReset: 0
-        StateOnReset: 1
-        SetStateOnSkip: 0
-        StateOnSkip: 1
-        SetStateOnPlayerComplete: 0
-        StateOnPlayerComplete: 1
 --- !u!4 &1365865714
 Transform:
   m_ObjectHideFlags: 0
@@ -19797,6 +18121,7 @@ MonoBehaviour:
   DebugActive: 0
   InScriptDrivenPause: 0
   FeedbacksList:
+  - rid: 7464086578774933799
   - rid: 7464086578774933692
   - rid: 7464086578774933637
   - rid: 7464086578774933638
@@ -19829,10 +18154,6 @@ MonoBehaviour:
   - rid: 7464086578774933769
   - rid: 7464086578774933770
   - rid: 7464086578774933771
-  - rid: 7464086578774933772
-  - rid: 7464086578774933773
-  - rid: 7464086578774933774
-  - rid: 7464086578774933775
   - rid: 7464086578774933776
   - rid: 7464086578774933777
   - rid: 7464086578774933778
@@ -19842,7 +18163,6 @@ MonoBehaviour:
   - rid: 7464086548725104744
   - rid: 7464086548725104745
   - rid: 7464086548725104746
-  - rid: 7464086548725104747
   - rid: 7464086548725104749
   - rid: 7464086548725104750
   - rid: 7464086548725104751
@@ -20779,289 +19099,6 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         AnimatePositionCurve:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-    - rid: 7464086548725104747
-      type: {class: MMF_Rotation, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
-      data:
-        Active: 1
-        UniqueID: -1072670745
-        Label: Enemy Wobble
-        OriginalLabel: Rotation
-        ChannelMode: 0
-        Channel: 0
-        MMChannelDefinition: {fileID: 0}
-        Chance: 100
-        Timing:
-          TimescaleMode: 0
-          ExcludeFromHoldingPauses: 0
-          ContributeToTotalDuration: 1
-          InitialDelay: 0
-          CooldownDuration: 0
-          InterruptsOnStop: 1
-          NumberOfRepeats: 0
-          RepeatForever: 0
-          DelayBetweenRepeats: 1
-          PlayCount: 0
-          LimitPlayCount: 0
-          MaxPlayCount: 3
-          SetPlayCountToZeroOnReset: 0
-          MMFeedbacksDirectionCondition: 0
-          PlayDirection: 0
-          ConstantIntensity: 0
-          UseIntensityInterval: 0
-          IntensityIntervalMin: 0
-          IntensityIntervalMax: 0
-          Sequence: {fileID: 0}
-          TrackID: 0
-          Quantized: 0
-          TargetBPM: 120
-        AutomatedTargetAcquisition:
-          Mode: 0
-          ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
-        RandomizeDuration: 0
-        RandomDurationMultiplier: {x: 0.5, y: 2}
-        UseRange: 0
-        RangeDistance: 5
-        UseRangeFalloff: 0
-        RangeFalloff:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        RemapRangeFalloff: {x: 0, y: 1}
-        AutomaticShakerSetupButton:
-          ButtonText: 
-        Owner: {fileID: 1453548638}
-        DebugActive: 0
-        AnimateRotationTarget: {fileID: 6979018098942278678}
-        Mode: 1
-        RotationSpace: 1
-        MovementMode: 0
-        AnimateRotationDuration: 0.45
-        AnimatePositionSpeed: 1
-        RemapCurveZero: 0
-        RemapCurveOne: 9.5
-        AnimateX: 0
-        AnimateRotationTweenX:
-          MMTweenDefinitionType: 1
-          MMTweenCurve: 4
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.3
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: AnimateX
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        AnimateY: 0
-        AnimateRotationTweenY:
-          MMTweenDefinitionType: 1
-          MMTweenCurve: 4
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.3
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: AnimateY
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        AnimateZ: 1
-        AnimateRotationTweenZ:
-          MMTweenDefinitionType: 1
-          MMTweenCurve: 4
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 137
-              weightedMode: 0
-              inWeight: 0.33333334
-              outWeight: 0.33333334
-            - serializedVersion: 3
-              time: 0.08
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 137
-              weightedMode: 0
-              inWeight: 0.33333334
-              outWeight: 0.33333334
-            - serializedVersion: 3
-              time: 0.3
-              value: -0.6
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 137
-              weightedMode: 0
-              inWeight: 0.33333334
-              outWeight: 0.33333334
-            - serializedVersion: 3
-              time: 0.55
-              value: 0.25
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 137
-              weightedMode: 0
-              inWeight: 0.33333334
-              outWeight: 0.33333334
-            - serializedVersion: 3
-              time: 1
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 137
-              weightedMode: 0
-              inWeight: 0.33333334
-              outWeight: 0.33333334
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: 
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        AllowAdditivePlays: 0
-        DetermineRotationOnPlay: 0
-        ToDestinationSpace: 0
-        DestinationAngles: {x: 0, y: 180, z: 0}
-        ToDestinationTransform: {fileID: 0}
-        ToDestinationTween:
-          MMTweenDefinitionType: 0
-          MMTweenCurve: 10
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: 
-          EnumConditionPropertyName: Mode
-          EnumConditions: 0000010000000000000000000000000000000000000000000000000000000000
-        AnimateRotationX:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        AnimateRotationY:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        AnimateRotationZ:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        ToDestinationCurve:
           serializedVersion: 2
           m_Curve: []
           m_PreInfinity: 2
@@ -26735,511 +24772,6 @@ MonoBehaviour:
         StateOnSkip: 1
         SetStateOnPlayerComplete: 0
         StateOnPlayerComplete: 1
-    - rid: 7464086578774933772
-      type: {class: MMF_SetActive, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
-      data:
-        Active: 1
-        UniqueID: 322833828
-        Label: 'Comic: sparkles on'
-        OriginalLabel: Set Active
-        ChannelMode: 0
-        Channel: 0
-        MMChannelDefinition: {fileID: 0}
-        Chance: 100
-        Timing:
-          TimescaleMode: 0
-          ExcludeFromHoldingPauses: 0
-          ContributeToTotalDuration: 1
-          InitialDelay: 0
-          CooldownDuration: 0
-          InterruptsOnStop: 1
-          NumberOfRepeats: 0
-          RepeatForever: 0
-          DelayBetweenRepeats: 1
-          PlayCount: 0
-          LimitPlayCount: 0
-          MaxPlayCount: 3
-          SetPlayCountToZeroOnReset: 0
-          MMFeedbacksDirectionCondition: 0
-          PlayDirection: 0
-          ConstantIntensity: 0
-          UseIntensityInterval: 0
-          IntensityIntervalMin: 0
-          IntensityIntervalMax: 0
-          Sequence: {fileID: 0}
-          TrackID: 0
-          Quantized: 0
-          TargetBPM: 120
-        AutomatedTargetAcquisition:
-          Mode: 0
-          ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
-        RandomizeDuration: 0
-        RandomDurationMultiplier: {x: 0.5, y: 2}
-        UseRange: 0
-        RangeDistance: 5
-        UseRangeFalloff: 0
-        RangeFalloff:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        RemapRangeFalloff: {x: 0, y: 1}
-        AutomaticShakerSetupButton:
-          ButtonText: 
-        Owner: {fileID: 1453548638}
-        DebugActive: 0
-        TargetGameObject: {fileID: 335228283}
-        ExtraTargetGameObjects: []
-        IgnorePlayDirection: 0
-        SetStateOnInit: 0
-        StateOnInit: 1
-        SetStateOnPlay: 1
-        StateOnPlay: 0
-        SetStateOnStop: 0
-        StateOnStop: 1
-        SetStateOnReset: 0
-        StateOnReset: 1
-        SetStateOnSkip: 0
-        StateOnSkip: 1
-        SetStateOnPlayerComplete: 0
-        StateOnPlayerComplete: 1
-    - rid: 7464086578774933773
-      type: {class: MMF_Scale, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
-      data:
-        Active: 1
-        UniqueID: 542000958
-        Label: 'Comic: sparkles burst'
-        OriginalLabel: Scale
-        ChannelMode: 0
-        Channel: 0
-        MMChannelDefinition: {fileID: 0}
-        Chance: 100
-        Timing:
-          TimescaleMode: 0
-          ExcludeFromHoldingPauses: 0
-          ContributeToTotalDuration: 1
-          InitialDelay: 0
-          CooldownDuration: 0
-          InterruptsOnStop: 1
-          NumberOfRepeats: 0
-          RepeatForever: 0
-          DelayBetweenRepeats: 1
-          PlayCount: 0
-          LimitPlayCount: 0
-          MaxPlayCount: 3
-          SetPlayCountToZeroOnReset: 0
-          MMFeedbacksDirectionCondition: 0
-          PlayDirection: 0
-          ConstantIntensity: 0
-          UseIntensityInterval: 0
-          IntensityIntervalMin: 0
-          IntensityIntervalMax: 0
-          Sequence: {fileID: 0}
-          TrackID: 0
-          Quantized: 0
-          TargetBPM: 120
-        AutomatedTargetAcquisition:
-          Mode: 0
-          ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
-        RandomizeDuration: 0
-        RandomDurationMultiplier: {x: 0.5, y: 2}
-        UseRange: 0
-        RangeDistance: 5
-        UseRangeFalloff: 0
-        RangeFalloff:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        RemapRangeFalloff: {x: 0, y: 1}
-        AutomaticShakerSetupButton:
-          ButtonText: 
-        Owner: {fileID: 1453548638}
-        DebugActive: 0
-        Mode: 0
-        AnimateScaleTarget: {fileID: 335228284}
-        MovementMode: 0
-        AnimateScaleDuration: 0.6
-        AnimatePositionSpeed: 1
-        RemapCurveZero: 0
-        RemapCurveOne: 1
-        Offset: 0
-        AnimateX: 1
-        AnimateScaleTweenX:
-          MMTweenDefinitionType: 0
-          MMTweenCurve: 8
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: AnimateX
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        AnimateY: 1
-        AnimateScaleTweenY:
-          MMTweenDefinitionType: 0
-          MMTweenCurve: 8
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: AnimateY
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        AnimateZ: 1
-        AnimateScaleTweenZ:
-          MMTweenDefinitionType: 0
-          MMTweenCurve: 8
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: AnimateZ
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        UniformScaling: 1
-        AllowAdditivePlays: 0
-        DetermineScaleOnPlay: 0
-        DestinationScale: {x: 0.5, y: 0.5, z: 0.5}
-        AnimateScaleX:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        AnimateScaleY:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        AnimateScaleZ:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-    - rid: 7464086578774933774
-      type: {class: MMF_CanvasGroup, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
-      data:
-        Active: 1
-        UniqueID: 1816707786
-        Label: 'Comic: sparkles erode'
-        OriginalLabel: CanvasGroup
-        ChannelMode: 0
-        Channel: 0
-        MMChannelDefinition: {fileID: 0}
-        Chance: 100
-        Timing:
-          TimescaleMode: 0
-          ExcludeFromHoldingPauses: 0
-          ContributeToTotalDuration: 1
-          InitialDelay: 0
-          CooldownDuration: 0
-          InterruptsOnStop: 1
-          NumberOfRepeats: 0
-          RepeatForever: 0
-          DelayBetweenRepeats: 1
-          PlayCount: 0
-          LimitPlayCount: 0
-          MaxPlayCount: 3
-          SetPlayCountToZeroOnReset: 0
-          MMFeedbacksDirectionCondition: 0
-          PlayDirection: 0
-          ConstantIntensity: 0
-          UseIntensityInterval: 0
-          IntensityIntervalMin: 0
-          IntensityIntervalMax: 0
-          Sequence: {fileID: 0}
-          TrackID: 0
-          Quantized: 0
-          TargetBPM: 120
-        AutomatedTargetAcquisition:
-          Mode: 0
-          ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
-        RandomizeDuration: 0
-        RandomDurationMultiplier: {x: 0.5, y: 2}
-        UseRange: 0
-        RangeDistance: 5
-        UseRangeFalloff: 0
-        RangeFalloff:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        RemapRangeFalloff: {x: 0, y: 1}
-        AutomaticShakerSetupButton:
-          ButtonText: 
-        Owner: {fileID: 1453548638}
-        DebugActive: 0
-        Mode: 0
-        Duration: 0.6
-        StartsOff: 0
-        EndsOff: 0
-        RelativeValues: 0
-        AllowAdditivePlays: 0
-        DisableOnStop: 0
-        OnlyPlayIfTargetIsActive: 0
-        TargetCanvasGroup: {fileID: 335228285}
-        AlphaCurve:
-          MMTweenDefinitionType: 1
-          MMTweenCurve: 4
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.45
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: 
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        RemapZero: 0
-        RemapOne: 1
-        InstantAlpha: 0
-        DestinationAlpha: 0
-    - rid: 7464086578774933775
-      type: {class: MMF_SetActive, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
-      data:
-        Active: 1
-        UniqueID: -949632602
-        Label: 'Comic: sparkles off'
-        OriginalLabel: Set Active
-        ChannelMode: 0
-        Channel: 0
-        MMChannelDefinition: {fileID: 0}
-        Chance: 100
-        Timing:
-          TimescaleMode: 0
-          ExcludeFromHoldingPauses: 0
-          ContributeToTotalDuration: 1
-          InitialDelay: 0.6
-          CooldownDuration: 0
-          InterruptsOnStop: 1
-          NumberOfRepeats: 0
-          RepeatForever: 0
-          DelayBetweenRepeats: 1
-          PlayCount: 0
-          LimitPlayCount: 0
-          MaxPlayCount: 3
-          SetPlayCountToZeroOnReset: 0
-          MMFeedbacksDirectionCondition: 0
-          PlayDirection: 0
-          ConstantIntensity: 0
-          UseIntensityInterval: 0
-          IntensityIntervalMin: 0
-          IntensityIntervalMax: 0
-          Sequence: {fileID: 0}
-          TrackID: 0
-          Quantized: 0
-          TargetBPM: 120
-        AutomatedTargetAcquisition:
-          Mode: 0
-          ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
-        RandomizeDuration: 0
-        RandomDurationMultiplier: {x: 0.5, y: 2}
-        UseRange: 0
-        RangeDistance: 5
-        UseRangeFalloff: 0
-        RangeFalloff:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        RemapRangeFalloff: {x: 0, y: 1}
-        AutomaticShakerSetupButton:
-          ButtonText: 
-        Owner: {fileID: 1453548638}
-        DebugActive: 0
-        TargetGameObject: {fileID: 335228283}
-        ExtraTargetGameObjects: []
-        IgnorePlayDirection: 0
-        SetStateOnInit: 0
-        StateOnInit: 1
-        SetStateOnPlay: 1
-        StateOnPlay: 1
-        SetStateOnStop: 0
-        StateOnStop: 1
-        SetStateOnReset: 0
-        StateOnReset: 1
-        SetStateOnSkip: 0
-        StateOnSkip: 1
-        SetStateOnPlayerComplete: 0
-        StateOnPlayerComplete: 1
     - rid: 7464086578774933776
       type: {class: MMF_SetActive, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
@@ -27745,6 +25277,92 @@ MonoBehaviour:
         StateOnSkip: 1
         SetStateOnPlayerComplete: 0
         StateOnPlayerComplete: 1
+    - rid: 7464086578774933799
+      type: {class: MMF_AnimatorPlayState, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
+      data:
+        Active: 1
+        UniqueID: 753124602
+        Label: 'Comic: enemy hit reaction'
+        OriginalLabel: 
+        ChannelMode: 0
+        Channel: 0
+        MMChannelDefinition: {fileID: 0}
+        Chance: 100
+        Timing:
+          TimescaleMode: 0
+          ExcludeFromHoldingPauses: 0
+          ContributeToTotalDuration: 1
+          InitialDelay: 0
+          CooldownDuration: 0
+          InterruptsOnStop: 1
+          NumberOfRepeats: 0
+          RepeatForever: 0
+          DelayBetweenRepeats: 1
+          PlayCount: 0
+          LimitPlayCount: 0
+          MaxPlayCount: 3
+          SetPlayCountToZeroOnReset: 0
+          MMFeedbacksDirectionCondition: 0
+          PlayDirection: 0
+          ConstantIntensity: 0
+          UseIntensityInterval: 0
+          IntensityIntervalMin: 0
+          IntensityIntervalMax: 0
+          Sequence: {fileID: 0}
+          TrackID: 0
+          Quantized: 0
+          TargetBPM: 120
+        AutomatedTargetAcquisition:
+          Mode: 0
+          ChildIndex: 0
+        RandomizeOutput: 0
+        RandomMultiplier: {x: 0.8, y: 1}
+        RandomizeDuration: 0
+        RandomDurationMultiplier: {x: 0.5, y: 2}
+        UseRange: 0
+        RangeDistance: 5
+        UseRangeFalloff: 0
+        RangeFalloff:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        RemapRangeFalloff: {x: 0, y: 1}
+        AutomaticShakerSetupButton:
+          ButtonText: 
+        Owner: {fileID: 1453548638}
+        DebugActive: 0
+        BoundAnimator: {fileID: 273899596184610137}
+        ExtraBoundAnimators: []
+        DeclaredDuration: 0.5
+        StateName: HIT_GOOD
+        Mode: 0
+        NormalizedTime: 0
+        FixedTime: 0
+        LayerIndex: 1
+        LayerName: Hit
+        SetLayerWeight: 0
+        TargetLayerIndex: 1
+        NewWeight: 0.5
 --- !u!1 &1457949355
 GameObject:
   m_ObjectHideFlags: 0
@@ -27994,7 +25612,6 @@ RectTransform:
   - {fileID: 617206758}
   - {fileID: 1430107786}
   - {fileID: 836261461}
-  - {fileID: 335228284}
   - {fileID: 646455975}
   m_Father: {fileID: 117350707}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -28208,78 +25825,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 443596391}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1561823839
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1561823840}
-  - component: {fileID: 1561823842}
-  - component: {fileID: 1561823841}
-  m_Layer: 0
-  m_Name: Sparkle 6
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1561823840
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1561823839}
-  m_LocalRotation: {x: 0, y: 0, z: 0.11397844, w: 0.99348325}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.70818543, y: 0.70818543, z: 0.70818543}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1884148572}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -178.95876, y: 55.231945}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1561823841
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1561823839}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &1561823842
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1561823839}
-  m_CullTransparentMesh: 1
 --- !u!1 &1563377957
 GameObject:
   m_ObjectHideFlags: 0
@@ -28828,78 +26373,6 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1613195166}
-  m_CullTransparentMesh: 1
---- !u!1 &1619420730
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1619420731}
-  - component: {fileID: 1619420733}
-  - component: {fileID: 1619420732}
-  m_Layer: 0
-  m_Name: Sparkle 1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1619420731
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1619420730}
-  m_LocalRotation: {x: 0, y: 0, z: 0.10500477, w: 0.9944717}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7283257, y: 0.7283257, z: 0.7283257}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 483511616}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -242.66437, y: -47.164974}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1619420732
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1619420730}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &1619420733
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1619420730}
   m_CullTransparentMesh: 1
 --- !u!1 &1620540771
 GameObject:
@@ -30608,6 +28081,7 @@ MonoBehaviour:
   DebugActive: 0
   InScriptDrivenPause: 0
   FeedbacksList:
+  - rid: 7464086578774933798
   - rid: 7464086578774933691
   - rid: 7464086578774933602
   - rid: 7464086578774933603
@@ -30643,10 +28117,6 @@ MonoBehaviour:
   - rid: 7464086578774933736
   - rid: 7464086578774933737
   - rid: 7464086578774933738
-  - rid: 7464086578774933739
-  - rid: 7464086578774933740
-  - rid: 7464086578774933741
-  - rid: 7464086578774933742
   - rid: 7464086578774933743
   - rid: 7464086578774933744
   - rid: 7464086578774933745
@@ -30664,7 +28134,6 @@ MonoBehaviour:
   - rid: 7464086548725104726
   - rid: 7464086548725104727
   - rid: 7464086548725104728
-  - rid: 7464086548725104729
   - rid: 7464086548725104731
   - rid: 7464086548725104732
   - rid: 7464086548725104733
@@ -31621,289 +29090,6 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         AnimatePositionCurve:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-    - rid: 7464086548725104729
-      type: {class: MMF_Rotation, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
-      data:
-        Active: 1
-        UniqueID: 100297770
-        Label: Enemy Wobble
-        OriginalLabel: Rotation
-        ChannelMode: 0
-        Channel: 0
-        MMChannelDefinition: {fileID: 0}
-        Chance: 100
-        Timing:
-          TimescaleMode: 0
-          ExcludeFromHoldingPauses: 0
-          ContributeToTotalDuration: 1
-          InitialDelay: 0
-          CooldownDuration: 0
-          InterruptsOnStop: 1
-          NumberOfRepeats: 0
-          RepeatForever: 0
-          DelayBetweenRepeats: 1
-          PlayCount: 0
-          LimitPlayCount: 0
-          MaxPlayCount: 3
-          SetPlayCountToZeroOnReset: 0
-          MMFeedbacksDirectionCondition: 0
-          PlayDirection: 0
-          ConstantIntensity: 0
-          UseIntensityInterval: 0
-          IntensityIntervalMin: 0
-          IntensityIntervalMax: 0
-          Sequence: {fileID: 0}
-          TrackID: 0
-          Quantized: 0
-          TargetBPM: 120
-        AutomatedTargetAcquisition:
-          Mode: 0
-          ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
-        RandomizeDuration: 0
-        RandomDurationMultiplier: {x: 0.5, y: 2}
-        UseRange: 0
-        RangeDistance: 5
-        UseRangeFalloff: 0
-        RangeFalloff:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        RemapRangeFalloff: {x: 0, y: 1}
-        AutomaticShakerSetupButton:
-          ButtonText: 
-        Owner: {fileID: 1859353961}
-        DebugActive: 0
-        AnimateRotationTarget: {fileID: 6979018098942278678}
-        Mode: 1
-        RotationSpace: 1
-        MovementMode: 0
-        AnimateRotationDuration: 0.45
-        AnimatePositionSpeed: 1
-        RemapCurveZero: 0
-        RemapCurveOne: 14
-        AnimateX: 0
-        AnimateRotationTweenX:
-          MMTweenDefinitionType: 1
-          MMTweenCurve: 4
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.3
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: AnimateX
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        AnimateY: 0
-        AnimateRotationTweenY:
-          MMTweenDefinitionType: 1
-          MMTweenCurve: 4
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.3
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: AnimateY
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        AnimateZ: 1
-        AnimateRotationTweenZ:
-          MMTweenDefinitionType: 1
-          MMTweenCurve: 4
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 137
-              weightedMode: 0
-              inWeight: 0.33333334
-              outWeight: 0.33333334
-            - serializedVersion: 3
-              time: 0.08
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 137
-              weightedMode: 0
-              inWeight: 0.33333334
-              outWeight: 0.33333334
-            - serializedVersion: 3
-              time: 0.3
-              value: -0.6
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 137
-              weightedMode: 0
-              inWeight: 0.33333334
-              outWeight: 0.33333334
-            - serializedVersion: 3
-              time: 0.55
-              value: 0.25
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 137
-              weightedMode: 0
-              inWeight: 0.33333334
-              outWeight: 0.33333334
-            - serializedVersion: 3
-              time: 1
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 137
-              weightedMode: 0
-              inWeight: 0.33333334
-              outWeight: 0.33333334
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: 
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        AllowAdditivePlays: 0
-        DetermineRotationOnPlay: 0
-        ToDestinationSpace: 0
-        DestinationAngles: {x: 0, y: 180, z: 0}
-        ToDestinationTransform: {fileID: 0}
-        ToDestinationTween:
-          MMTweenDefinitionType: 0
-          MMTweenCurve: 10
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: 
-          EnumConditionPropertyName: Mode
-          EnumConditions: 0000010000000000000000000000000000000000000000000000000000000000
-        AnimateRotationX:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        AnimateRotationY:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        AnimateRotationZ:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        ToDestinationCurve:
           serializedVersion: 2
           m_Curve: []
           m_PreInfinity: 2
@@ -38402,511 +35588,6 @@ MonoBehaviour:
         StateOnSkip: 1
         SetStateOnPlayerComplete: 0
         StateOnPlayerComplete: 1
-    - rid: 7464086578774933739
-      type: {class: MMF_SetActive, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
-      data:
-        Active: 1
-        UniqueID: -1521539096
-        Label: 'Comic: sparkles on'
-        OriginalLabel: Set Active
-        ChannelMode: 0
-        Channel: 0
-        MMChannelDefinition: {fileID: 0}
-        Chance: 100
-        Timing:
-          TimescaleMode: 0
-          ExcludeFromHoldingPauses: 0
-          ContributeToTotalDuration: 1
-          InitialDelay: 0
-          CooldownDuration: 0
-          InterruptsOnStop: 1
-          NumberOfRepeats: 0
-          RepeatForever: 0
-          DelayBetweenRepeats: 1
-          PlayCount: 0
-          LimitPlayCount: 0
-          MaxPlayCount: 3
-          SetPlayCountToZeroOnReset: 0
-          MMFeedbacksDirectionCondition: 0
-          PlayDirection: 0
-          ConstantIntensity: 0
-          UseIntensityInterval: 0
-          IntensityIntervalMin: 0
-          IntensityIntervalMax: 0
-          Sequence: {fileID: 0}
-          TrackID: 0
-          Quantized: 0
-          TargetBPM: 120
-        AutomatedTargetAcquisition:
-          Mode: 0
-          ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
-        RandomizeDuration: 0
-        RandomDurationMultiplier: {x: 0.5, y: 2}
-        UseRange: 0
-        RangeDistance: 5
-        UseRangeFalloff: 0
-        RangeFalloff:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        RemapRangeFalloff: {x: 0, y: 1}
-        AutomaticShakerSetupButton:
-          ButtonText: 
-        Owner: {fileID: 1859353961}
-        DebugActive: 0
-        TargetGameObject: {fileID: 1884148571}
-        ExtraTargetGameObjects: []
-        IgnorePlayDirection: 0
-        SetStateOnInit: 0
-        StateOnInit: 1
-        SetStateOnPlay: 1
-        StateOnPlay: 0
-        SetStateOnStop: 0
-        StateOnStop: 1
-        SetStateOnReset: 0
-        StateOnReset: 1
-        SetStateOnSkip: 0
-        StateOnSkip: 1
-        SetStateOnPlayerComplete: 0
-        StateOnPlayerComplete: 1
-    - rid: 7464086578774933740
-      type: {class: MMF_Scale, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
-      data:
-        Active: 1
-        UniqueID: 1312815350
-        Label: 'Comic: sparkles burst'
-        OriginalLabel: Scale
-        ChannelMode: 0
-        Channel: 0
-        MMChannelDefinition: {fileID: 0}
-        Chance: 100
-        Timing:
-          TimescaleMode: 0
-          ExcludeFromHoldingPauses: 0
-          ContributeToTotalDuration: 1
-          InitialDelay: 0
-          CooldownDuration: 0
-          InterruptsOnStop: 1
-          NumberOfRepeats: 0
-          RepeatForever: 0
-          DelayBetweenRepeats: 1
-          PlayCount: 0
-          LimitPlayCount: 0
-          MaxPlayCount: 3
-          SetPlayCountToZeroOnReset: 0
-          MMFeedbacksDirectionCondition: 0
-          PlayDirection: 0
-          ConstantIntensity: 0
-          UseIntensityInterval: 0
-          IntensityIntervalMin: 0
-          IntensityIntervalMax: 0
-          Sequence: {fileID: 0}
-          TrackID: 0
-          Quantized: 0
-          TargetBPM: 120
-        AutomatedTargetAcquisition:
-          Mode: 0
-          ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
-        RandomizeDuration: 0
-        RandomDurationMultiplier: {x: 0.5, y: 2}
-        UseRange: 0
-        RangeDistance: 5
-        UseRangeFalloff: 0
-        RangeFalloff:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        RemapRangeFalloff: {x: 0, y: 1}
-        AutomaticShakerSetupButton:
-          ButtonText: 
-        Owner: {fileID: 1859353961}
-        DebugActive: 0
-        Mode: 0
-        AnimateScaleTarget: {fileID: 1884148572}
-        MovementMode: 0
-        AnimateScaleDuration: 0.6
-        AnimatePositionSpeed: 1
-        RemapCurveZero: 0
-        RemapCurveOne: 1
-        Offset: 0
-        AnimateX: 1
-        AnimateScaleTweenX:
-          MMTweenDefinitionType: 0
-          MMTweenCurve: 8
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: AnimateX
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        AnimateY: 1
-        AnimateScaleTweenY:
-          MMTweenDefinitionType: 0
-          MMTweenCurve: 8
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: AnimateY
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        AnimateZ: 1
-        AnimateScaleTweenZ:
-          MMTweenDefinitionType: 0
-          MMTweenCurve: 8
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: AnimateZ
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        UniformScaling: 1
-        AllowAdditivePlays: 0
-        DetermineScaleOnPlay: 0
-        DestinationScale: {x: 0.5, y: 0.5, z: 0.5}
-        AnimateScaleX:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        AnimateScaleY:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        AnimateScaleZ:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-    - rid: 7464086578774933741
-      type: {class: MMF_CanvasGroup, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
-      data:
-        Active: 1
-        UniqueID: -309899501
-        Label: 'Comic: sparkles erode'
-        OriginalLabel: CanvasGroup
-        ChannelMode: 0
-        Channel: 0
-        MMChannelDefinition: {fileID: 0}
-        Chance: 100
-        Timing:
-          TimescaleMode: 0
-          ExcludeFromHoldingPauses: 0
-          ContributeToTotalDuration: 1
-          InitialDelay: 0
-          CooldownDuration: 0
-          InterruptsOnStop: 1
-          NumberOfRepeats: 0
-          RepeatForever: 0
-          DelayBetweenRepeats: 1
-          PlayCount: 0
-          LimitPlayCount: 0
-          MaxPlayCount: 3
-          SetPlayCountToZeroOnReset: 0
-          MMFeedbacksDirectionCondition: 0
-          PlayDirection: 0
-          ConstantIntensity: 0
-          UseIntensityInterval: 0
-          IntensityIntervalMin: 0
-          IntensityIntervalMax: 0
-          Sequence: {fileID: 0}
-          TrackID: 0
-          Quantized: 0
-          TargetBPM: 120
-        AutomatedTargetAcquisition:
-          Mode: 0
-          ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
-        RandomizeDuration: 0
-        RandomDurationMultiplier: {x: 0.5, y: 2}
-        UseRange: 0
-        RangeDistance: 5
-        UseRangeFalloff: 0
-        RangeFalloff:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        RemapRangeFalloff: {x: 0, y: 1}
-        AutomaticShakerSetupButton:
-          ButtonText: 
-        Owner: {fileID: 1859353961}
-        DebugActive: 0
-        Mode: 0
-        Duration: 0.6
-        StartsOff: 0
-        EndsOff: 0
-        RelativeValues: 0
-        AllowAdditivePlays: 0
-        DisableOnStop: 0
-        OnlyPlayIfTargetIsActive: 0
-        TargetCanvasGroup: {fileID: 1884148573}
-        AlphaCurve:
-          MMTweenDefinitionType: 1
-          MMTweenCurve: 4
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.45
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: 
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        RemapZero: 0
-        RemapOne: 1
-        InstantAlpha: 0
-        DestinationAlpha: 0
-    - rid: 7464086578774933742
-      type: {class: MMF_SetActive, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
-      data:
-        Active: 1
-        UniqueID: -2129797666
-        Label: 'Comic: sparkles off'
-        OriginalLabel: Set Active
-        ChannelMode: 0
-        Channel: 0
-        MMChannelDefinition: {fileID: 0}
-        Chance: 100
-        Timing:
-          TimescaleMode: 0
-          ExcludeFromHoldingPauses: 0
-          ContributeToTotalDuration: 1
-          InitialDelay: 0.6
-          CooldownDuration: 0
-          InterruptsOnStop: 1
-          NumberOfRepeats: 0
-          RepeatForever: 0
-          DelayBetweenRepeats: 1
-          PlayCount: 0
-          LimitPlayCount: 0
-          MaxPlayCount: 3
-          SetPlayCountToZeroOnReset: 0
-          MMFeedbacksDirectionCondition: 0
-          PlayDirection: 0
-          ConstantIntensity: 0
-          UseIntensityInterval: 0
-          IntensityIntervalMin: 0
-          IntensityIntervalMax: 0
-          Sequence: {fileID: 0}
-          TrackID: 0
-          Quantized: 0
-          TargetBPM: 120
-        AutomatedTargetAcquisition:
-          Mode: 0
-          ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
-        RandomizeDuration: 0
-        RandomDurationMultiplier: {x: 0.5, y: 2}
-        UseRange: 0
-        RangeDistance: 5
-        UseRangeFalloff: 0
-        RangeFalloff:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        RemapRangeFalloff: {x: 0, y: 1}
-        AutomaticShakerSetupButton:
-          ButtonText: 
-        Owner: {fileID: 1859353961}
-        DebugActive: 0
-        TargetGameObject: {fileID: 1884148571}
-        ExtraTargetGameObjects: []
-        IgnorePlayDirection: 0
-        SetStateOnInit: 0
-        StateOnInit: 1
-        SetStateOnPlay: 1
-        StateOnPlay: 1
-        SetStateOnStop: 0
-        StateOnStop: 1
-        SetStateOnReset: 0
-        StateOnReset: 1
-        SetStateOnSkip: 0
-        StateOnSkip: 1
-        SetStateOnPlayerComplete: 0
-        StateOnPlayerComplete: 1
     - rid: 7464086578774933743
       type: {class: MMF_SetActive, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
@@ -40422,6 +37103,92 @@ MonoBehaviour:
         StateOnSkip: 1
         SetStateOnPlayerComplete: 0
         StateOnPlayerComplete: 1
+    - rid: 7464086578774933798
+      type: {class: MMF_AnimatorPlayState, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
+      data:
+        Active: 1
+        UniqueID: -818441391
+        Label: 'Comic: enemy hit reaction'
+        OriginalLabel: 
+        ChannelMode: 0
+        Channel: 0
+        MMChannelDefinition: {fileID: 0}
+        Chance: 100
+        Timing:
+          TimescaleMode: 0
+          ExcludeFromHoldingPauses: 0
+          ContributeToTotalDuration: 1
+          InitialDelay: 0
+          CooldownDuration: 0
+          InterruptsOnStop: 1
+          NumberOfRepeats: 0
+          RepeatForever: 0
+          DelayBetweenRepeats: 1
+          PlayCount: 0
+          LimitPlayCount: 0
+          MaxPlayCount: 3
+          SetPlayCountToZeroOnReset: 0
+          MMFeedbacksDirectionCondition: 0
+          PlayDirection: 0
+          ConstantIntensity: 0
+          UseIntensityInterval: 0
+          IntensityIntervalMin: 0
+          IntensityIntervalMax: 0
+          Sequence: {fileID: 0}
+          TrackID: 0
+          Quantized: 0
+          TargetBPM: 120
+        AutomatedTargetAcquisition:
+          Mode: 0
+          ChildIndex: 0
+        RandomizeOutput: 0
+        RandomMultiplier: {x: 0.8, y: 1}
+        RandomizeDuration: 0
+        RandomDurationMultiplier: {x: 0.5, y: 2}
+        UseRange: 0
+        RangeDistance: 5
+        UseRangeFalloff: 0
+        RangeFalloff:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        RemapRangeFalloff: {x: 0, y: 1}
+        AutomaticShakerSetupButton:
+          ButtonText: 
+        Owner: {fileID: 1859353961}
+        DebugActive: 0
+        BoundAnimator: {fileID: 273899596184610137}
+        ExtraBoundAnimators: []
+        DeclaredDuration: 0.65
+        StateName: HIT_PERFECT
+        Mode: 0
+        NormalizedTime: 0
+        FixedTime: 0
+        LayerIndex: 1
+        LayerName: Hit
+        SetLayerWeight: 0
+        TargetLayerIndex: 1
+        NewWeight: 0.5
 --- !u!1 &1868057874
 GameObject:
   m_ObjectHideFlags: 0
@@ -40538,62 +37305,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1869518760}
   m_CullTransparentMesh: 1
---- !u!1 &1884148571
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1884148572}
-  - component: {fileID: 1884148573}
-  m_Layer: 0
-  m_Name: Sparkles
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!224 &1884148572
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1884148571}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1954118278}
-  - {fileID: 820859128}
-  - {fileID: 271228619}
-  - {fileID: 1896785863}
-  - {fileID: 1206940676}
-  - {fileID: 2046505876}
-  - {fileID: 1561823840}
-  - {fileID: 1011962665}
-  m_Father: {fileID: 163983628}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!225 &1884148573
-CanvasGroup:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1884148571}
-  m_Enabled: 1
-  m_Alpha: 1
-  m_Interactable: 1
-  m_BlocksRaycasts: 0
-  m_IgnoreParentGroups: 0
 --- !u!1 &1892913594
 GameObject:
   m_ObjectHideFlags: 0
@@ -40794,78 +37505,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &1896785862
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1896785863}
-  - component: {fileID: 1896785865}
-  - component: {fileID: 1896785864}
-  m_Layer: 0
-  m_Name: Sparkle 3
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1896785863
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1896785862}
-  m_LocalRotation: {x: 0, y: 0, z: 0.018105973, w: 0.9998361}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.3846483, y: 1.3846483, z: 1.3846483}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1884148572}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -93.438705, y: 21.04075}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1896785864
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1896785862}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &1896785865
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1896785862}
-  m_CullTransparentMesh: 1
 --- !u!1 &1898497176
 GameObject:
   m_ObjectHideFlags: 0
@@ -41333,78 +37972,6 @@ Transform:
   - {fileID: 108301432}
   m_Father: {fileID: 25113922}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1954118277
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1954118278}
-  - component: {fileID: 1954118280}
-  - component: {fileID: 1954118279}
-  m_Layer: 0
-  m_Name: Sparkle 0
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1954118278
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1954118277}
-  m_LocalRotation: {x: 0, y: 0, z: -0.09289718, w: 0.99567574}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.1025438, y: 1.1025438, z: 1.1025438}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1884148572}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -101.72105, y: 103.35196}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1954118279
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1954118277}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &1954118280
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1954118277}
-  m_CullTransparentMesh: 1
 --- !u!1 &1957200033
 GameObject:
   m_ObjectHideFlags: 0
@@ -41621,78 +38188,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1970978930}
   m_CullTransparentMesh: 1
---- !u!1 &1979714926
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1979714927}
-  - component: {fileID: 1979714929}
-  - component: {fileID: 1979714928}
-  m_Layer: 0
-  m_Name: Sparkle 2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1979714927
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1979714926}
-  m_LocalRotation: {x: 0, y: 0, z: 0.10613924, w: 0.9943513}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.821996, y: 0.821996, z: 0.821996}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 335228284}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 292.0414, y: -103.72292}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1979714928
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1979714926}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &1979714929
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1979714926}
-  m_CullTransparentMesh: 1
 --- !u!1 &1995903591
 GameObject:
   m_ObjectHideFlags: 0
@@ -41900,6 +38395,7 @@ MonoBehaviour:
   DebugActive: 0
   InScriptDrivenPause: 0
   FeedbacksList:
+  - rid: 7464086578774933800
   - rid: 7464086578774933693
   - rid: 7464086578774933660
   - rid: 7464086578774933661
@@ -41932,15 +38428,10 @@ MonoBehaviour:
   - rid: 7464086578774933790
   - rid: 7464086578774933791
   - rid: 7464086578774933792
-  - rid: 7464086578774933793
-  - rid: 7464086578774933794
-  - rid: 7464086578774933795
-  - rid: 7464086578774933796
   - rid: 7464086548725104758
   - rid: 7464086548725104759
   - rid: 7464086548725104760
   - rid: 7464086548725104761
-  - rid: 7464086548725104762
   - rid: 7464086548725104764
   - rid: 7464086548725104765
   - rid: 7464086548725104766
@@ -42752,289 +39243,6 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         AnimatePositionCurve:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-    - rid: 7464086548725104762
-      type: {class: MMF_Rotation, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
-      data:
-        Active: 1
-        UniqueID: -2110815801
-        Label: Enemy Wobble
-        OriginalLabel: Rotation
-        ChannelMode: 0
-        Channel: 0
-        MMChannelDefinition: {fileID: 0}
-        Chance: 100
-        Timing:
-          TimescaleMode: 0
-          ExcludeFromHoldingPauses: 0
-          ContributeToTotalDuration: 1
-          InitialDelay: 0
-          CooldownDuration: 0
-          InterruptsOnStop: 1
-          NumberOfRepeats: 0
-          RepeatForever: 0
-          DelayBetweenRepeats: 1
-          PlayCount: 0
-          LimitPlayCount: 0
-          MaxPlayCount: 3
-          SetPlayCountToZeroOnReset: 0
-          MMFeedbacksDirectionCondition: 0
-          PlayDirection: 0
-          ConstantIntensity: 0
-          UseIntensityInterval: 0
-          IntensityIntervalMin: 0
-          IntensityIntervalMax: 0
-          Sequence: {fileID: 0}
-          TrackID: 0
-          Quantized: 0
-          TargetBPM: 120
-        AutomatedTargetAcquisition:
-          Mode: 0
-          ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
-        RandomizeDuration: 0
-        RandomDurationMultiplier: {x: 0.5, y: 2}
-        UseRange: 0
-        RangeDistance: 5
-        UseRangeFalloff: 0
-        RangeFalloff:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        RemapRangeFalloff: {x: 0, y: 1}
-        AutomaticShakerSetupButton:
-          ButtonText: 
-        Owner: {fileID: 2005939842}
-        DebugActive: 0
-        AnimateRotationTarget: {fileID: 6979018098942278678}
-        Mode: 1
-        RotationSpace: 1
-        MovementMode: 0
-        AnimateRotationDuration: 0.45
-        AnimatePositionSpeed: 1
-        RemapCurveZero: 0
-        RemapCurveOne: 5
-        AnimateX: 0
-        AnimateRotationTweenX:
-          MMTweenDefinitionType: 1
-          MMTweenCurve: 4
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.3
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: AnimateX
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        AnimateY: 0
-        AnimateRotationTweenY:
-          MMTweenDefinitionType: 1
-          MMTweenCurve: 4
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.3
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: AnimateY
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        AnimateZ: 1
-        AnimateRotationTweenZ:
-          MMTweenDefinitionType: 1
-          MMTweenCurve: 4
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 137
-              weightedMode: 0
-              inWeight: 0.33333334
-              outWeight: 0.33333334
-            - serializedVersion: 3
-              time: 0.08
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 137
-              weightedMode: 0
-              inWeight: 0.33333334
-              outWeight: 0.33333334
-            - serializedVersion: 3
-              time: 0.3
-              value: -0.6
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 137
-              weightedMode: 0
-              inWeight: 0.33333334
-              outWeight: 0.33333334
-            - serializedVersion: 3
-              time: 0.55
-              value: 0.25
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 137
-              weightedMode: 0
-              inWeight: 0.33333334
-              outWeight: 0.33333334
-            - serializedVersion: 3
-              time: 1
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 137
-              weightedMode: 0
-              inWeight: 0.33333334
-              outWeight: 0.33333334
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: 
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        AllowAdditivePlays: 0
-        DetermineRotationOnPlay: 0
-        ToDestinationSpace: 0
-        DestinationAngles: {x: 0, y: 180, z: 0}
-        ToDestinationTransform: {fileID: 0}
-        ToDestinationTween:
-          MMTweenDefinitionType: 0
-          MMTweenCurve: 10
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: 
-          EnumConditionPropertyName: Mode
-          EnumConditions: 0000010000000000000000000000000000000000000000000000000000000000
-        AnimateRotationX:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        AnimateRotationY:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        AnimateRotationZ:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        ToDestinationCurve:
           serializedVersion: 2
           m_Curve: []
           m_PreInfinity: 2
@@ -48588,13 +44796,13 @@ MonoBehaviour:
         StateOnSkip: 1
         SetStateOnPlayerComplete: 0
         StateOnPlayerComplete: 1
-    - rid: 7464086578774933793
-      type: {class: MMF_SetActive, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
+    - rid: 7464086578774933800
+      type: {class: MMF_AnimatorPlayState, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
         Active: 1
-        UniqueID: 1446744008
-        Label: 'Comic: sparkles on'
-        OriginalLabel: Set Active
+        UniqueID: -443828158
+        Label: 'Comic: enemy hit reaction'
+        OriginalLabel: 
         ChannelMode: 0
         Channel: 0
         MMChannelDefinition: {fileID: 0}
@@ -48662,437 +44870,18 @@ MonoBehaviour:
           ButtonText: 
         Owner: {fileID: 2005939842}
         DebugActive: 0
-        TargetGameObject: {fileID: 483511615}
-        ExtraTargetGameObjects: []
-        IgnorePlayDirection: 0
-        SetStateOnInit: 0
-        StateOnInit: 1
-        SetStateOnPlay: 1
-        StateOnPlay: 0
-        SetStateOnStop: 0
-        StateOnStop: 1
-        SetStateOnReset: 0
-        StateOnReset: 1
-        SetStateOnSkip: 0
-        StateOnSkip: 1
-        SetStateOnPlayerComplete: 0
-        StateOnPlayerComplete: 1
-    - rid: 7464086578774933794
-      type: {class: MMF_Scale, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
-      data:
-        Active: 1
-        UniqueID: -388116838
-        Label: 'Comic: sparkles burst'
-        OriginalLabel: Scale
-        ChannelMode: 0
-        Channel: 0
-        MMChannelDefinition: {fileID: 0}
-        Chance: 100
-        Timing:
-          TimescaleMode: 0
-          ExcludeFromHoldingPauses: 0
-          ContributeToTotalDuration: 1
-          InitialDelay: 0
-          CooldownDuration: 0
-          InterruptsOnStop: 1
-          NumberOfRepeats: 0
-          RepeatForever: 0
-          DelayBetweenRepeats: 1
-          PlayCount: 0
-          LimitPlayCount: 0
-          MaxPlayCount: 3
-          SetPlayCountToZeroOnReset: 0
-          MMFeedbacksDirectionCondition: 0
-          PlayDirection: 0
-          ConstantIntensity: 0
-          UseIntensityInterval: 0
-          IntensityIntervalMin: 0
-          IntensityIntervalMax: 0
-          Sequence: {fileID: 0}
-          TrackID: 0
-          Quantized: 0
-          TargetBPM: 120
-        AutomatedTargetAcquisition:
-          Mode: 0
-          ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
-        RandomizeDuration: 0
-        RandomDurationMultiplier: {x: 0.5, y: 2}
-        UseRange: 0
-        RangeDistance: 5
-        UseRangeFalloff: 0
-        RangeFalloff:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        RemapRangeFalloff: {x: 0, y: 1}
-        AutomaticShakerSetupButton:
-          ButtonText: 
-        Owner: {fileID: 2005939842}
-        DebugActive: 0
+        BoundAnimator: {fileID: 273899596184610137}
+        ExtraBoundAnimators: []
+        DeclaredDuration: 0.4
+        StateName: HIT_BAD
         Mode: 0
-        AnimateScaleTarget: {fileID: 483511616}
-        MovementMode: 0
-        AnimateScaleDuration: 0.6
-        AnimatePositionSpeed: 1
-        RemapCurveZero: 0
-        RemapCurveOne: 1
-        Offset: 0
-        AnimateX: 1
-        AnimateScaleTweenX:
-          MMTweenDefinitionType: 0
-          MMTweenCurve: 8
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: AnimateX
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        AnimateY: 1
-        AnimateScaleTweenY:
-          MMTweenDefinitionType: 0
-          MMTweenCurve: 8
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: AnimateY
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        AnimateZ: 1
-        AnimateScaleTweenZ:
-          MMTweenDefinitionType: 0
-          MMTweenCurve: 8
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: AnimateZ
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        UniformScaling: 1
-        AllowAdditivePlays: 0
-        DetermineScaleOnPlay: 0
-        DestinationScale: {x: 0.5, y: 0.5, z: 0.5}
-        AnimateScaleX:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        AnimateScaleY:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        AnimateScaleZ:
-          serializedVersion: 2
-          m_Curve: []
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-    - rid: 7464086578774933795
-      type: {class: MMF_CanvasGroup, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
-      data:
-        Active: 1
-        UniqueID: -1764013147
-        Label: 'Comic: sparkles erode'
-        OriginalLabel: CanvasGroup
-        ChannelMode: 0
-        Channel: 0
-        MMChannelDefinition: {fileID: 0}
-        Chance: 100
-        Timing:
-          TimescaleMode: 0
-          ExcludeFromHoldingPauses: 0
-          ContributeToTotalDuration: 1
-          InitialDelay: 0
-          CooldownDuration: 0
-          InterruptsOnStop: 1
-          NumberOfRepeats: 0
-          RepeatForever: 0
-          DelayBetweenRepeats: 1
-          PlayCount: 0
-          LimitPlayCount: 0
-          MaxPlayCount: 3
-          SetPlayCountToZeroOnReset: 0
-          MMFeedbacksDirectionCondition: 0
-          PlayDirection: 0
-          ConstantIntensity: 0
-          UseIntensityInterval: 0
-          IntensityIntervalMin: 0
-          IntensityIntervalMax: 0
-          Sequence: {fileID: 0}
-          TrackID: 0
-          Quantized: 0
-          TargetBPM: 120
-        AutomatedTargetAcquisition:
-          Mode: 0
-          ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
-        RandomizeDuration: 0
-        RandomDurationMultiplier: {x: 0.5, y: 2}
-        UseRange: 0
-        RangeDistance: 5
-        UseRangeFalloff: 0
-        RangeFalloff:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        RemapRangeFalloff: {x: 0, y: 1}
-        AutomaticShakerSetupButton:
-          ButtonText: 
-        Owner: {fileID: 2005939842}
-        DebugActive: 0
-        Mode: 0
-        Duration: 0.6
-        StartsOff: 0
-        EndsOff: 0
-        RelativeValues: 0
-        AllowAdditivePlays: 0
-        DisableOnStop: 0
-        OnlyPlayIfTargetIsActive: 0
-        TargetCanvasGroup: {fileID: 483511617}
-        AlphaCurve:
-          MMTweenDefinitionType: 1
-          MMTweenCurve: 4
-          Curve:
-            serializedVersion: 2
-            m_Curve:
-            - serializedVersion: 3
-              time: 0
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.45
-              value: 1
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 1
-              value: 0
-              inSlope: 0
-              outSlope: 0
-              tangentMode: 0
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            m_PreInfinity: 2
-            m_PostInfinity: 2
-            m_RotationOrder: 4
-          Initialized: 0
-          ConditionPropertyName: 
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
-        RemapZero: 0
-        RemapOne: 1
-        InstantAlpha: 0
-        DestinationAlpha: 0
-    - rid: 7464086578774933796
-      type: {class: MMF_SetActive, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
-      data:
-        Active: 1
-        UniqueID: 107646223
-        Label: 'Comic: sparkles off'
-        OriginalLabel: Set Active
-        ChannelMode: 0
-        Channel: 0
-        MMChannelDefinition: {fileID: 0}
-        Chance: 100
-        Timing:
-          TimescaleMode: 0
-          ExcludeFromHoldingPauses: 0
-          ContributeToTotalDuration: 1
-          InitialDelay: 0.6
-          CooldownDuration: 0
-          InterruptsOnStop: 1
-          NumberOfRepeats: 0
-          RepeatForever: 0
-          DelayBetweenRepeats: 1
-          PlayCount: 0
-          LimitPlayCount: 0
-          MaxPlayCount: 3
-          SetPlayCountToZeroOnReset: 0
-          MMFeedbacksDirectionCondition: 0
-          PlayDirection: 0
-          ConstantIntensity: 0
-          UseIntensityInterval: 0
-          IntensityIntervalMin: 0
-          IntensityIntervalMax: 0
-          Sequence: {fileID: 0}
-          TrackID: 0
-          Quantized: 0
-          TargetBPM: 120
-        AutomatedTargetAcquisition:
-          Mode: 0
-          ChildIndex: 0
-        RandomizeOutput: 0
-        RandomMultiplier: {x: 0.8, y: 1}
-        RandomizeDuration: 0
-        RandomDurationMultiplier: {x: 0.5, y: 2}
-        UseRange: 0
-        RangeDistance: 5
-        UseRangeFalloff: 0
-        RangeFalloff:
-          serializedVersion: 2
-          m_Curve:
-          - serializedVersion: 3
-            time: 0
-            value: 1
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          - serializedVersion: 3
-            time: 1
-            value: 0
-            inSlope: 0
-            outSlope: 0
-            tangentMode: 0
-            weightedMode: 0
-            inWeight: 0
-            outWeight: 0
-          m_PreInfinity: 2
-          m_PostInfinity: 2
-          m_RotationOrder: 4
-        RemapRangeFalloff: {x: 0, y: 1}
-        AutomaticShakerSetupButton:
-          ButtonText: 
-        Owner: {fileID: 2005939842}
-        DebugActive: 0
-        TargetGameObject: {fileID: 483511615}
-        ExtraTargetGameObjects: []
-        IgnorePlayDirection: 0
-        SetStateOnInit: 0
-        StateOnInit: 1
-        SetStateOnPlay: 1
-        StateOnPlay: 1
-        SetStateOnStop: 0
-        StateOnStop: 1
-        SetStateOnReset: 0
-        StateOnReset: 1
-        SetStateOnSkip: 0
-        StateOnSkip: 1
-        SetStateOnPlayerComplete: 0
-        StateOnPlayerComplete: 1
+        NormalizedTime: 0
+        FixedTime: 0
+        LayerIndex: 1
+        LayerName: Hit
+        SetLayerWeight: 0
+        TargetLayerIndex: 1
+        NewWeight: 0.5
 --- !u!1 &2021573695
 GameObject:
   m_ObjectHideFlags: 0
@@ -49328,78 +45117,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!1 &2046505875
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2046505876}
-  - component: {fileID: 2046505878}
-  - component: {fileID: 2046505877}
-  m_Layer: 0
-  m_Name: Sparkle 5
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &2046505876
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2046505875}
-  m_LocalRotation: {x: 0, y: 0, z: -0.02183363, w: 0.99976164}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.0618154, y: 1.0618154, z: 1.0618154}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1884148572}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 258.28806, y: -82.960945}
-  m_SizeDelta: {x: 280, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2046505877
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2046505875}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
-  m_Material: {fileID: 2100000, guid: 1f69d5bb80164befabc506a4dbb21748, type: 2}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Texture: {fileID: 2800000, guid: 513cd786e3704ff39f6480cf80beec31, type: 3}
-  m_UVRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
---- !u!222 &2046505878
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2046505875}
-  m_CullTransparentMesh: 1
 --- !u!1 &2047808726
 GameObject:
   m_ObjectHideFlags: 0
@@ -50295,7 +46012,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: 12.471674, y: 0.8784025, z: -9.523576}
+  m_LocalEulerAnglesHint: {x: 9.163342, y: 2.089451, z: -5.67058}
 --- !u!4 &24789568311312152
 Transform:
   m_ObjectHideFlags: 0
@@ -50311,7 +46028,7 @@ Transform:
   m_Children:
   - {fileID: 313085581714734828}
   m_Father: {fileID: 2490525486240471783}
-  m_LocalEulerAnglesHint: {x: -2.296604, y: -2.6535788, z: 2.017337}
+  m_LocalEulerAnglesHint: {x: -2.3387623, y: -2.7138689, z: 2.0955133}
 --- !u!1 &30403033831967662
 GameObject:
   m_ObjectHideFlags: 0
@@ -50389,7 +46106,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: 1.2717507, y: 169.03366, z: -146.2328}
+  m_LocalEulerAnglesHint: {x: 12.054624, y: 171.46172, z: -139.64195}
 --- !u!137 &154984287714283129
 SkinnedMeshRenderer:
   m_ObjectHideFlags: 0
@@ -50723,7 +46440,7 @@ Transform:
   m_Children:
   - {fileID: 6161889338939083035}
   m_Father: {fileID: 24789568311312152}
-  m_LocalEulerAnglesHint: {x: -18.337181, y: -40.97265, z: 20.854136}
+  m_LocalEulerAnglesHint: {x: -17.980728, y: -40.59262, z: 21.508648}
 --- !u!1 &379552842858686109
 GameObject:
   m_ObjectHideFlags: 0
@@ -50785,7 +46502,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7853600138229721953}
-  m_LocalEulerAnglesHint: {x: 2.9090722, y: -7.074592, z: -56.174133}
+  m_LocalEulerAnglesHint: {x: 2.90912, y: -7.0745463, z: -56.17414}
 --- !u!4 &457333306374045811
 Transform:
   m_ObjectHideFlags: 0
@@ -50816,7 +46533,7 @@ Transform:
   m_Children:
   - {fileID: 1526668200645785229}
   m_Father: {fileID: 4639120688968129073}
-  m_LocalEulerAnglesHint: {x: -3.14423, y: -59.053246, z: -33.4672}
+  m_LocalEulerAnglesHint: {x: -3.1442547, y: -59.053246, z: -33.4672}
 --- !u!1 &600184785201942601
 GameObject:
   m_ObjectHideFlags: 0
@@ -50847,7 +46564,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: -74.47137, y: 39.058693, z: -37.12517}
+  m_LocalEulerAnglesHint: {x: -79.361755, y: 34.462368, z: -31.91102}
 --- !u!1 &647859953871408292
 GameObject:
   m_ObjectHideFlags: 0
@@ -50878,7 +46595,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7072673058555809979}
-  m_LocalEulerAnglesHint: {x: -0.0000033739216, y: -0.4838239, z: -0.000091341186}
+  m_LocalEulerAnglesHint: {x: 0.000016269352, y: 9.672158, z: 0.000005890888}
 --- !u!1 &777288135901424708
 GameObject:
   m_ObjectHideFlags: 0
@@ -50924,7 +46641,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5749805764121172775}
-  m_LocalEulerAnglesHint: {x: 73.45416, y: -24.720417, z: -21.186972}
+  m_LocalEulerAnglesHint: {x: 77.31993, y: -31.00428, z: -27.361107}
 --- !u!137 &891805297512686659
 SkinnedMeshRenderer:
   m_ObjectHideFlags: 0
@@ -51203,7 +46920,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6053825466265573349}
-  m_LocalEulerAnglesHint: {x: 6.4929414, y: 9.951411, z: 54.546833}
+  m_LocalEulerAnglesHint: {x: 6.492938, y: 9.951415, z: 54.54685}
 --- !u!137 &941476200627819276
 SkinnedMeshRenderer:
   m_ObjectHideFlags: 0
@@ -51414,7 +47131,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7610950688695047666}
-  m_LocalEulerAnglesHint: {x: -0.000065308, y: -0.0008047888, z: 0.00080857746}
+  m_LocalEulerAnglesHint: {x: -0.00008152972, y: -0.0008044689, z: 0.00080692343}
 --- !u!4 &1077271024630817168
 Transform:
   m_ObjectHideFlags: 0
@@ -51631,7 +47348,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7783076693826790526}
-  m_LocalEulerAnglesHint: {x: 0.000044469463, y: -0.00015296467, z: 5.9324665}
+  m_LocalEulerAnglesHint: {x: 0.000035745947, y: -0.00015395177, z: 5.9324713}
 --- !u!1 &1287432018664087494
 GameObject:
   m_ObjectHideFlags: 0
@@ -51663,7 +47380,7 @@ Transform:
   m_Children:
   - {fileID: 3891573636787663022}
   m_Father: {fileID: 4181984815545733227}
-  m_LocalEulerAnglesHint: {x: -78.38522, y: -0.74770623, z: -179.23798}
+  m_LocalEulerAnglesHint: {x: -78.38524, y: -0.7477064, z: -179.23798}
 --- !u!4 &1399576132521834703
 Transform:
   m_ObjectHideFlags: 0
@@ -51679,7 +47396,7 @@ Transform:
   m_Children:
   - {fileID: 4181984815545733227}
   m_Father: {fileID: 7109913513383876836}
-  m_LocalEulerAnglesHint: {x: -33.3923, y: -3.6478438, z: 0.83931893}
+  m_LocalEulerAnglesHint: {x: -35.433643, y: -3.58042, z: 0.3202433}
 --- !u!1 &1407398634369956706
 GameObject:
   m_ObjectHideFlags: 0
@@ -51727,7 +47444,7 @@ Transform:
   m_Children:
   - {fileID: 3957599618095089276}
   m_Father: {fileID: 6424334777489178254}
-  m_LocalEulerAnglesHint: {x: 1.0526863, y: -5.2778363, z: -57.711094}
+  m_LocalEulerAnglesHint: {x: 1.0526543, y: -5.2778463, z: -57.711086}
 --- !u!4 &1503450288135044227
 Transform:
   m_ObjectHideFlags: 0
@@ -51743,7 +47460,7 @@ Transform:
   m_Children:
   - {fileID: 6053825466265573349}
   m_Father: {fileID: 6669833931587586733}
-  m_LocalEulerAnglesHint: {x: -1.0096426, y: 12.731051, z: 61.105465}
+  m_LocalEulerAnglesHint: {x: -1.0096148, y: 12.731043, z: 61.105377}
 --- !u!4 &1526668200645785229
 Transform:
   m_ObjectHideFlags: 0
@@ -51759,7 +47476,7 @@ Transform:
   m_Children:
   - {fileID: 5626334633044849270}
   m_Father: {fileID: 471515938206221984}
-  m_LocalEulerAnglesHint: {x: -12.556261, y: 149.9393, z: -54.35014}
+  m_LocalEulerAnglesHint: {x: -12.5562315, y: 149.93945, z: -54.350204}
 --- !u!4 &1533338380714091683
 Transform:
   m_ObjectHideFlags: 0
@@ -51774,7 +47491,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5749805764121172775}
-  m_LocalEulerAnglesHint: {x: 76.68249, y: -29.71278, z: -28.877666}
+  m_LocalEulerAnglesHint: {x: 80.21994, y: -40.915382, z: -39.949768}
 --- !u!1 &1541596659129768767
 GameObject:
   m_ObjectHideFlags: 0
@@ -51805,7 +47522,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3173504462186654088}
-  m_LocalEulerAnglesHint: {x: -0.000022282497, y: -0.48495302, z: -0.000120716846}
+  m_LocalEulerAnglesHint: {x: 0.0000069708863, y: 9.671033, z: -0.000026496618}
 --- !u!4 &1553640106614558935
 Transform:
   m_ObjectHideFlags: 0
@@ -51821,7 +47538,7 @@ Transform:
   m_Children:
   - {fileID: 7608567065233228559}
   m_Father: {fileID: 6669833931587586733}
-  m_LocalEulerAnglesHint: {x: -2.692074, y: 14.143206, z: 63.37354}
+  m_LocalEulerAnglesHint: {x: -2.6920578, y: 14.143199, z: 63.373524}
 --- !u!4 &1574431451534279989
 Transform:
   m_ObjectHideFlags: 0
@@ -51836,7 +47553,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3306637347490875220}
-  m_LocalEulerAnglesHint: {x: -47.656048, y: 5.8874106, z: 152.60014}
+  m_LocalEulerAnglesHint: {x: -41.391045, y: 3.9440942, z: 151.38258}
 --- !u!1 &1585527902197619474
 GameObject:
   m_ObjectHideFlags: 0
@@ -51903,7 +47620,7 @@ Transform:
   - {fileID: 6669833931587586733}
   - {fileID: 5256556062998486050}
   m_Father: {fileID: 4181984815545733227}
-  m_LocalEulerAnglesHint: {x: 7.2122993, y: -9.725908, z: 87.01161}
+  m_LocalEulerAnglesHint: {x: 7.883411, y: -4.626529, z: 94.172844}
 --- !u!1 &1659616707763432652
 GameObject:
   m_ObjectHideFlags: 0
@@ -51984,7 +47701,7 @@ Transform:
   m_Children:
   - {fileID: 7976357361289345434}
   m_Father: {fileID: 2436491404590811997}
-  m_LocalEulerAnglesHint: {x: -11.879144, y: -152.71849, z: 55.144268}
+  m_LocalEulerAnglesHint: {x: -11.879069, y: -152.71844, z: 55.14418}
 --- !u!137 &1928622631321804058
 SkinnedMeshRenderer:
   m_ObjectHideFlags: 0
@@ -52211,7 +47928,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: -47.976376, y: -132.95012, z: 141.24013}
+  m_LocalEulerAnglesHint: {x: -47.795708, y: -118.88706, z: 126.99166}
 --- !u!1 &1994403608400491715
 GameObject:
   m_ObjectHideFlags: 0
@@ -52242,7 +47959,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: 37.489315, y: -106.65646, z: -142.49751}
+  m_LocalEulerAnglesHint: {x: 40.51362, y: -110.54302, z: -154.1567}
 --- !u!1 &2050946302299191932
 GameObject:
   m_ObjectHideFlags: 0
@@ -52289,7 +48006,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3070183343687128292}
-  m_LocalEulerAnglesHint: {x: -33.3923, y: -3.6478562, z: 0.8393254}
+  m_LocalEulerAnglesHint: {x: -35.433624, y: -3.5804276, z: 0.32024273}
 --- !u!4 &2357944781013962308
 Transform:
   m_ObjectHideFlags: 0
@@ -52304,7 +48021,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: -74.47137, y: 39.058693, z: -37.12517}
+  m_LocalEulerAnglesHint: {x: -79.361755, y: 34.462368, z: -31.91102}
 --- !u!1 &2378378464973250090
 GameObject:
   m_ObjectHideFlags: 0
@@ -52336,7 +48053,7 @@ Transform:
   m_Children:
   - {fileID: 1906957570447419411}
   m_Father: {fileID: 6669833931587586733}
-  m_LocalEulerAnglesHint: {x: -7.6551366, y: 56.907837, z: 33.383877}
+  m_LocalEulerAnglesHint: {x: -7.65514, y: 56.907837, z: 33.383865}
 --- !u!4 &2490525486240471783
 Transform:
   m_ObjectHideFlags: 0
@@ -52352,7 +48069,7 @@ Transform:
   m_Children:
   - {fileID: 24789568311312152}
   m_Father: {fileID: 6213500947443129009}
-  m_LocalEulerAnglesHint: {x: 23.005922, y: -2.8378994, z: 1.2798517}
+  m_LocalEulerAnglesHint: {x: 22.963083, y: -2.9027333, z: 1.3301848}
 --- !u!1 &2523984988864827380
 GameObject:
   m_ObjectHideFlags: 0
@@ -52644,7 +48361,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9086170709868717915}
-  m_LocalEulerAnglesHint: {x: 14.673283, y: 4.7066884, z: -162.76295}
+  m_LocalEulerAnglesHint: {x: 22.919096, y: 1.3013064, z: -167.36005}
 --- !u!1 &2692422225649884605
 GameObject:
   m_ObjectHideFlags: 0
@@ -52708,7 +48425,7 @@ Transform:
   m_Children:
   - {fileID: 4091013032265630635}
   m_Father: {fileID: 8553691465048445477}
-  m_LocalEulerAnglesHint: {x: 41.73037, y: -92.21856, z: -109.29047}
+  m_LocalEulerAnglesHint: {x: 46.421776, y: -70.27862, z: -86.66881}
 --- !u!4 &2802567791469757064
 Transform:
   m_ObjectHideFlags: 0
@@ -52754,7 +48471,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9086170709868717915}
-  m_LocalEulerAnglesHint: {x: 3.909317, y: -17.20194, z: 165.93102}
+  m_LocalEulerAnglesHint: {x: 12.520243, y: -17.129448, z: 164.27332}
 --- !u!4 &2843107255149447602
 Transform:
   m_ObjectHideFlags: 0
@@ -52769,7 +48486,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4887715464197006639}
-  m_LocalEulerAnglesHint: {x: -6.7555094, y: -16.258005, z: -176.28035}
+  m_LocalEulerAnglesHint: {x: 4.5834055, y: 1.5635756, z: 177.01662}
 --- !u!4 &2844166317101660841
 Transform:
   m_ObjectHideFlags: 0
@@ -52785,7 +48502,7 @@ Transform:
   m_Children:
   - {fileID: 8822075770292158096}
   m_Father: {fileID: 6669833931587586733}
-  m_LocalEulerAnglesHint: {x: 6.4365106, y: 4.7282796, z: 62.84646}
+  m_LocalEulerAnglesHint: {x: 6.4365344, y: 4.72827, z: 62.84643}
 --- !u!1 &2854789120395315466
 GameObject:
   m_ObjectHideFlags: 0
@@ -52849,7 +48566,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: 46.125607, y: -95.709175, z: -169.79935}
+  m_LocalEulerAnglesHint: {x: 37.887554, y: -85.376625, z: -156.90196}
 --- !u!4 &3017999518098524853
 Transform:
   m_ObjectHideFlags: 0
@@ -52879,7 +48596,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: -10.878741, y: 174.56363, z: -142.67091}
+  m_LocalEulerAnglesHint: {x: -0.6755688, y: 175.46786, z: -135.21408}
 --- !u!4 &3070183343687128292
 Transform:
   m_ObjectHideFlags: 0
@@ -52895,7 +48612,7 @@ Transform:
   m_Children:
   - {fileID: 2226290509436314893}
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: 44.38687, y: 54.90632, z: 2.4791546}
+  m_LocalEulerAnglesHint: {x: 43.789482, y: 55.010384, z: 2.3460894}
 --- !u!1 &3089178563417954540
 GameObject:
   m_ObjectHideFlags: 0
@@ -52926,7 +48643,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4278191194852142861}
-  m_LocalEulerAnglesHint: {x: 0.000050896764, y: -14.941781, z: -0.000010317825}
+  m_LocalEulerAnglesHint: {x: 0.000043727545, y: -17.050987, z: -0.000028290335}
 --- !u!4 &3173504462186654088
 Transform:
   m_ObjectHideFlags: 0
@@ -52942,7 +48659,7 @@ Transform:
   m_Children:
   - {fileID: 1553478738250094547}
   m_Father: {fileID: 4887715464197006639}
-  m_LocalEulerAnglesHint: {x: 14.673237, y: 4.705322, z: -162.76266}
+  m_LocalEulerAnglesHint: {x: 22.919065, y: 1.299985, z: -167.35973}
 --- !u!1 &3251689997729871096
 GameObject:
   m_ObjectHideFlags: 0
@@ -52990,7 +48707,7 @@ Transform:
   m_Children:
   - {fileID: 6398410570038192953}
   m_Father: {fileID: 4887715464197006639}
-  m_LocalEulerAnglesHint: {x: -47.656044, y: 5.889137, z: 152.59972}
+  m_LocalEulerAnglesHint: {x: -41.39103, y: 3.9457483, z: 151.38222}
 --- !u!1 &3297548775752599630
 GameObject:
   m_ObjectHideFlags: 0
@@ -53021,7 +48738,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6100864633493808268}
-  m_LocalEulerAnglesHint: {x: 78.17493, y: 32.54447, z: 26.24489}
+  m_LocalEulerAnglesHint: {x: 80.280014, y: 40.092884, z: 34.75878}
 --- !u!4 &3306637347490875220
 Transform:
   m_ObjectHideFlags: 0
@@ -53038,7 +48755,7 @@ Transform:
   - {fileID: 1574431451534279989}
   - {fileID: 6322467293085655811}
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: 16.920254, y: 55.022682, z: 1.0198525}
+  m_LocalEulerAnglesHint: {x: 10.084885, y: 55.250046, z: 2.814679}
 --- !u!4 &3333681298131314329
 Transform:
   m_ObjectHideFlags: 0
@@ -53053,7 +48770,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8594924597114725691}
-  m_LocalEulerAnglesHint: {x: 0.000010854795, y: 3.1499028, z: 0.00005385983}
+  m_LocalEulerAnglesHint: {x: 0.000030087074, y: 2.2462685, z: -0.00038290193}
 --- !u!1 &3335153066397528222
 GameObject:
   m_ObjectHideFlags: 0
@@ -53117,7 +48834,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8553691465048445477}
-  m_LocalEulerAnglesHint: {x: 13.554876, y: -130.944, z: -105.8573}
+  m_LocalEulerAnglesHint: {x: 31.021202, y: -124.94125, z: -102.80494}
 --- !u!1 &3599138942300451232
 GameObject:
   m_ObjectHideFlags: 0
@@ -53148,7 +48865,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7861849877865523022}
-  m_LocalEulerAnglesHint: {x: -4.2357125, y: -5.846526, z: -55.777046}
+  m_LocalEulerAnglesHint: {x: -4.2357435, y: -5.8465347, z: -55.77712}
 --- !u!4 &3640735610980380796
 Transform:
   m_ObjectHideFlags: 0
@@ -53163,7 +48880,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: -29.183054, y: -172.59381, z: -147.3977}
+  m_LocalEulerAnglesHint: {x: -20.585054, y: -175.24219, z: -137.21246}
 --- !u!1 &3658792367573304018
 GameObject:
   m_ObjectHideFlags: 0
@@ -53259,7 +48976,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1392109545784958902}
-  m_LocalEulerAnglesHint: {x: -0.00032997268, y: -0.0011058535, z: 0.0011210615}
+  m_LocalEulerAnglesHint: {x: -0.00033765673, y: -0.0011053199, z: 0.0011117231}
 --- !u!4 &3957599618095089276
 Transform:
   m_ObjectHideFlags: 0
@@ -53274,7 +48991,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1485553427301783558}
-  m_LocalEulerAnglesHint: {x: 1.251462, y: -5.2700377, z: -57.408203}
+  m_LocalEulerAnglesHint: {x: 1.2514718, y: -5.2700543, z: -57.40823}
 --- !u!1 &3993703752853562420
 GameObject:
   m_ObjectHideFlags: 0
@@ -53370,7 +49087,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2802382597451521502}
-  m_LocalEulerAnglesHint: {x: 0.000018454983, y: -23.505886, z: -0.000007625236}
+  m_LocalEulerAnglesHint: {x: 0.0000042751035, y: -18.381641, z: -0.0000020059008}
 --- !u!1 &4105196215744310156
 GameObject:
   m_ObjectHideFlags: 0
@@ -53454,7 +49171,7 @@ Transform:
   - {fileID: 8553691465048445477}
   - {fileID: 1392109545784958902}
   m_Father: {fileID: 1399576132521834703}
-  m_LocalEulerAnglesHint: {x: 11.546564, y: -3.0846825, z: -2.7702987}
+  m_LocalEulerAnglesHint: {x: 9.520526, y: -2.9210787, z: -3.131562}
 --- !u!1 &4182270397479187040
 GameObject:
   m_ObjectHideFlags: 0
@@ -53485,7 +49202,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7608567065233228559}
-  m_LocalEulerAnglesHint: {x: 17.39117, y: 5.4637423, z: 55.361412}
+  m_LocalEulerAnglesHint: {x: 17.391136, y: 5.463731, z: 55.361366}
 --- !u!4 &4278191194852142861
 Transform:
   m_ObjectHideFlags: 0
@@ -53501,7 +49218,7 @@ Transform:
   m_Children:
   - {fileID: 3162413244957221132}
   m_Father: {fileID: 1648467788428611498}
-  m_LocalEulerAnglesHint: {x: 43.70861, y: -172.58313, z: 102.12342}
+  m_LocalEulerAnglesHint: {x: 46.162632, y: -156.02328, z: 129.44028}
 --- !u!1 &4308115692806509622
 GameObject:
   m_ObjectHideFlags: 0
@@ -53564,7 +49281,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8822075770292158096}
-  m_LocalEulerAnglesHint: {x: 9.734165, y: 11.228452, z: 56.799767}
+  m_LocalEulerAnglesHint: {x: 9.734138, y: 11.228453, z: 56.799767}
 --- !u!4 &4463981293947648995
 Transform:
   m_ObjectHideFlags: 0
@@ -53580,7 +49297,7 @@ Transform:
   m_Children:
   - {fileID: 8336438125321180309}
   m_Father: {fileID: 8989311969324468556}
-  m_LocalEulerAnglesHint: {x: -2.2966084, y: -2.6535728, z: 2.0173583}
+  m_LocalEulerAnglesHint: {x: -2.3387697, y: -2.7138636, z: 2.0955305}
 --- !u!1 &4482704413170850020
 GameObject:
   m_ObjectHideFlags: 0
@@ -53627,7 +49344,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: -66.23876, y: -140.51714, z: 149.33336}
+  m_LocalEulerAnglesHint: {x: -66.3784, y: -115.117584, z: 125.4399}
 --- !u!1 &4540142606580117415
 GameObject:
   m_ObjectHideFlags: 0
@@ -53664,7 +49381,7 @@ Transform:
   - {fileID: 6713371171734591121}
   - {fileID: 5673109622953107178}
   m_Father: {fileID: 8553691465048445477}
-  m_LocalEulerAnglesHint: {x: -10.873115, y: -177.59401, z: -124.99893}
+  m_LocalEulerAnglesHint: {x: 2.5571668, y: -171.31148, z: -137.99385}
 --- !u!1 &4657883436915304178
 GameObject:
   m_ObjectHideFlags: 0
@@ -53743,7 +49460,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6100864633493808268}
-  m_LocalEulerAnglesHint: {x: 75.95329, y: 31.648355, z: 31.237516}
+  m_LocalEulerAnglesHint: {x: 77.93527, y: 38.632717, z: 39.139668}
 --- !u!1 &4765252253433009623
 GameObject:
   m_ObjectHideFlags: 0
@@ -53791,7 +49508,7 @@ Transform:
   m_Children:
   - {fileID: 6668730752139838861}
   m_Father: {fileID: 8553691465048445477}
-  m_LocalEulerAnglesHint: {x: -1.9683921, y: -166.24031, z: -120.35652}
+  m_LocalEulerAnglesHint: {x: 13.207081, y: -161.65991, z: -130.65405}
 --- !u!1 &4817438179248155670
 GameObject:
   m_ObjectHideFlags: 0
@@ -53861,7 +49578,7 @@ Transform:
   - {fileID: 7143109473370275964}
   - {fileID: 8594924597114725691}
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: 16.92025, y: 55.02269, z: 1.0198551}
+  m_LocalEulerAnglesHint: {x: 10.08488, y: 55.25005, z: 2.8146825}
 --- !u!4 &4896577804304189845
 Transform:
   m_ObjectHideFlags: 0
@@ -54543,7 +50260,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1648467788428611498}
-  m_LocalEulerAnglesHint: {x: 26.252995, y: 129.82834, z: 40.6339}
+  m_LocalEulerAnglesHint: {x: 43.52541, y: 133.7909, z: 45.2706}
 --- !u!4 &5256556062998486050
 Transform:
   m_ObjectHideFlags: 0
@@ -54559,7 +50276,7 @@ Transform:
   m_Children:
   - {fileID: 7273808706530582567}
   m_Father: {fileID: 1648467788428611498}
-  m_LocalEulerAnglesHint: {x: 16.198872, y: 57.508003, z: 52.6371}
+  m_LocalEulerAnglesHint: {x: 19.756004, y: 52.44639, z: 36.880817}
 --- !u!1 &5341202025566002428
 GameObject:
   m_ObjectHideFlags: 0
@@ -54590,7 +50307,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4887715464197006639}
-  m_LocalEulerAnglesHint: {x: -22.184372, y: -10.302652, z: 164.52917}
+  m_LocalEulerAnglesHint: {x: -14.593277, y: -9.883075, z: 165.49754}
 --- !u!137 &5478941991888539114
 SkinnedMeshRenderer:
   m_ObjectHideFlags: 0
@@ -54785,7 +50502,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5749805764121172775}
-  m_LocalEulerAnglesHint: {x: 78.592995, y: -32.40529, z: -30.44291}
+  m_LocalEulerAnglesHint: {x: 82.00957, y: -46.886513, z: -44.81529}
 --- !u!4 &5569441066496546442
 Transform:
   m_ObjectHideFlags: 0
@@ -54800,7 +50517,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: 9.298974, y: 92.953384, z: 12.491889}
+  m_LocalEulerAnglesHint: {x: 5.7374845, y: 92.95315, z: 8.991991}
 --- !u!1 &5570484064172478348
 GameObject:
   m_ObjectHideFlags: 0
@@ -54831,7 +50548,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1526668200645785229}
-  m_LocalEulerAnglesHint: {x: 23.193504, y: -5.8262234, z: -53.641186}
+  m_LocalEulerAnglesHint: {x: 23.193527, y: -5.826242, z: -53.641163}
 --- !u!4 &5657025966438690278
 Transform:
   m_ObjectHideFlags: 0
@@ -54878,7 +50595,7 @@ Transform:
   m_Children:
   - {fileID: 7853600138229721953}
   m_Father: {fileID: 4639120688968129073}
-  m_LocalEulerAnglesHint: {x: -10.78111, y: -19.759218, z: -56.118195}
+  m_LocalEulerAnglesHint: {x: -10.781134, y: -19.759222, z: -56.118183}
 --- !u!1 &5675968090825818006
 GameObject:
   m_ObjectHideFlags: 0
@@ -55176,7 +50893,7 @@ Transform:
   - {fileID: 5536205704855962345}
   - {fileID: 884132797511684318}
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: 9.768923, y: 38.5123, z: 179.93007}
+  m_LocalEulerAnglesHint: {x: 14.581018, y: 57.09103, z: -179.83766}
 --- !u!1 &5896771692743433215
 GameObject:
   m_ObjectHideFlags: 0
@@ -55207,7 +50924,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: -37.000237, y: -10.243298, z: 138.35506}
+  m_LocalEulerAnglesHint: {x: -28.497057, y: -9.576143, z: 143.51744}
 --- !u!1 &5926567067074475235
 GameObject:
   m_ObjectHideFlags: 0
@@ -55239,7 +50956,7 @@ Transform:
   m_Children:
   - {fileID: 939887800868073007}
   m_Father: {fileID: 1503450288135044227}
-  m_LocalEulerAnglesHint: {x: 5.91236, y: 8.690213, z: 57.961555}
+  m_LocalEulerAnglesHint: {x: 5.9123573, y: 8.690232, z: 57.961575}
 --- !u!1 &6080977746257793389
 GameObject:
   m_ObjectHideFlags: 0
@@ -55273,7 +50990,7 @@ Transform:
   - {fileID: 8639219774128242876}
   - {fileID: 3305290847701573897}
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: 10.598122, y: 59.251312, z: -178.84038}
+  m_LocalEulerAnglesHint: {x: 13.531324, y: 39.88787, z: 179.90845}
 --- !u!1 &6151336335278143569
 GameObject:
   m_ObjectHideFlags: 0
@@ -55319,7 +51036,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 313085581714734828}
-  m_LocalEulerAnglesHint: {x: -0.09045906, y: -90.19848, z: 162.36412}
+  m_LocalEulerAnglesHint: {x: -0.0020464952, y: -90.0003, z: 162.34113}
 --- !u!4 &6166265592350908401
 Transform:
   m_ObjectHideFlags: 0
@@ -55334,7 +51051,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: -51.880924, y: -118.38254, z: 130.9691}
+  m_LocalEulerAnglesHint: {x: -49.240593, y: -103.71461, z: 116.502846}
 --- !u!1 &6182561401887422189
 GameObject:
   m_ObjectHideFlags: 0
@@ -55367,7 +51084,7 @@ Transform:
   m_Children:
   - {fileID: 2490525486240471783}
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: 22.57489, y: 47.14974, z: -3.3651657}
+  m_LocalEulerAnglesHint: {x: 17.883623, y: 47.577522, z: -4.072426}
 --- !u!4 &6322467293085655811
 Transform:
   m_ObjectHideFlags: 0
@@ -55382,7 +51099,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3306637347490875220}
-  m_LocalEulerAnglesHint: {x: -36.057976, y: -8.126694, z: -159.7921}
+  m_LocalEulerAnglesHint: {x: -28.865955, y: -5.0329533, z: -163.62958}
 --- !u!4 &6398410570038192953
 Transform:
   m_ObjectHideFlags: 0
@@ -55397,7 +51114,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 3290120886059057017}
-  m_LocalEulerAnglesHint: {x: 0.000017737202, y: 3.7245142, z: -0.00072953047}
+  m_LocalEulerAnglesHint: {x: -0.000009391512, y: 4.148499, z: -0.00000034014457}
 --- !u!4 &6413679140665444397
 Transform:
   m_ObjectHideFlags: 0
@@ -55412,7 +51129,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7187916650580193787}
-  m_LocalEulerAnglesHint: {x: 0.0000071492964, y: -0.6668066, z: 0.00003645844}
+  m_LocalEulerAnglesHint: {x: 0.000018731162, y: -11.110882, z: 0.00003308305}
 --- !u!4 &6424334777489178254
 Transform:
   m_ObjectHideFlags: 0
@@ -55428,7 +51145,7 @@ Transform:
   m_Children:
   - {fileID: 1485553427301783558}
   m_Father: {fileID: 4639120688968129073}
-  m_LocalEulerAnglesHint: {x: -3.6131365, y: -8.2956505, z: -60.764427}
+  m_LocalEulerAnglesHint: {x: -3.6131256, y: -8.295651, z: -60.764385}
 --- !u!1 &6432056887448402648
 GameObject:
   m_ObjectHideFlags: 0
@@ -55459,7 +51176,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8336438125321180309}
-  m_LocalEulerAnglesHint: {x: -0.09054102, y: -90.19851, z: 162.36404}
+  m_LocalEulerAnglesHint: {x: -0.0020704009, y: -90.00036, z: 162.34105}
 --- !u!4 &6565373370734542065
 Transform:
   m_ObjectHideFlags: 0
@@ -55582,7 +51299,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4801499978984114352}
-  m_LocalEulerAnglesHint: {x: -0.000017186832, y: 2.4900808, z: -0.00000015998535}
+  m_LocalEulerAnglesHint: {x: -0.000013713901, y: 3.1921072, z: 0.0000015403632}
 --- !u!4 &6669833931587586733
 Transform:
   m_ObjectHideFlags: 0
@@ -55602,7 +51319,7 @@ Transform:
   - {fileID: 1503450288135044227}
   - {fileID: 1553640106614558935}
   m_Father: {fileID: 1648467788428611498}
-  m_LocalEulerAnglesHint: {x: 54.08015, y: -141.05334, z: 131.49405}
+  m_LocalEulerAnglesHint: {x: 46.39548, y: -120.151436, z: 161.35524}
 --- !u!4 &6713371171734591121
 Transform:
   m_ObjectHideFlags: 0
@@ -55618,7 +51335,7 @@ Transform:
   m_Children:
   - {fileID: 7861849877865523022}
   m_Father: {fileID: 4639120688968129073}
-  m_LocalEulerAnglesHint: {x: -15.155313, y: -20.065266, z: -57.465553}
+  m_LocalEulerAnglesHint: {x: -15.155362, y: -20.065264, z: -57.465588}
 --- !u!4 &6783924955639591336
 Transform:
   m_ObjectHideFlags: 0
@@ -55633,7 +51350,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: 9.42852, y: 92.777084, z: 12.440319}
+  m_LocalEulerAnglesHint: {x: 5.600073, y: 92.995384, z: 9.059069}
 --- !u!1 &6784585900067379376
 GameObject:
   m_ObjectHideFlags: 0
@@ -56040,7 +51757,7 @@ Transform:
   m_Children:
   - {fileID: 737511329573021692}
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: 31.43628, y: 60.663803, z: -160.01872}
+  m_LocalEulerAnglesHint: {x: 32.900494, y: 57.981377, z: -163.78809}
 --- !u!4 &7109913513383876836
 Transform:
   m_ObjectHideFlags: 0
@@ -56056,7 +51773,7 @@ Transform:
   m_Children:
   - {fileID: 1399576132521834703}
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: 44.386875, y: 54.906284, z: 2.4791358}
+  m_LocalEulerAnglesHint: {x: 43.789463, y: 55.01036, z: 2.3460817}
 --- !u!1 &7128014609283836807
 GameObject:
   m_ObjectHideFlags: 0
@@ -56087,7 +51804,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4887715464197006639}
-  m_LocalEulerAnglesHint: {x: -9.468271, y: -2.6993372, z: -162.87704}
+  m_LocalEulerAnglesHint: {x: -1.68774, y: -3.7882497, z: -169.46953}
 --- !u!4 &7187916650580193787
 Transform:
   m_ObjectHideFlags: 0
@@ -56103,7 +51820,7 @@ Transform:
   m_Children:
   - {fileID: 6413679140665444397}
   m_Father: {fileID: 4887715464197006639}
-  m_LocalEulerAnglesHint: {x: 3.9093132, y: -17.202105, z: 165.93102}
+  m_LocalEulerAnglesHint: {x: 12.52025, y: -17.129608, z: 164.27333}
 --- !u!1 &7207581857628909766
 GameObject:
   m_ObjectHideFlags: 0
@@ -56134,7 +51851,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4887715464197006639}
-  m_LocalEulerAnglesHint: {x: -6.2019014, y: 4.2925806, z: 178.8994}
+  m_LocalEulerAnglesHint: {x: 3.0650866, y: -15.122342, z: 179.85005}
 --- !u!1 &7231662922142919023
 GameObject:
   m_ObjectHideFlags: 0
@@ -56166,7 +51883,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5256556062998486050}
-  m_LocalEulerAnglesHint: {x: -0.00003783178, y: 45.78184, z: 0.0000026369742}
+  m_LocalEulerAnglesHint: {x: -0.000026444342, y: 42.601463, z: 0.000004442868}
 --- !u!4 &7294080144761785891
 Transform:
   m_ObjectHideFlags: 0
@@ -56182,7 +51899,7 @@ Transform:
   m_Children:
   - {fileID: 8031713451563739938}
   m_Father: {fileID: 8481756828935123597}
-  m_LocalEulerAnglesHint: {x: 2.114128, y: 6.9530134, z: 58.777252}
+  m_LocalEulerAnglesHint: {x: 2.1141253, y: 6.953002, z: 58.777115}
 --- !u!1 &7307797611873138815
 GameObject:
   m_ObjectHideFlags: 0
@@ -56214,7 +51931,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8036902118681929531}
-  m_LocalEulerAnglesHint: {x: -5.47618, y: -3.1369824, z: -56.72721}
+  m_LocalEulerAnglesHint: {x: -5.4761677, y: -3.1369777, z: -56.727158}
 --- !u!1 &7340139184266667944
 GameObject:
   m_ObjectHideFlags: 0
@@ -56245,7 +51962,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8911621652738537524}
-  m_LocalEulerAnglesHint: {x: -0.000007855782, y: 3.1504486, z: 0.00000021117727}
+  m_LocalEulerAnglesHint: {x: 0.0000103643115, y: 2.2468135, z: -0.00043869842}
 --- !u!1 &7484357959163715334
 GameObject:
   m_ObjectHideFlags: 0
@@ -56309,7 +52026,7 @@ Transform:
   m_Children:
   - {fileID: 4190167629144249695}
   m_Father: {fileID: 1553640106614558935}
-  m_LocalEulerAnglesHint: {x: 12.087708, y: 10.697566, z: 56.339737}
+  m_LocalEulerAnglesHint: {x: 12.087701, y: 10.697595, z: 56.33973}
 --- !u!4 &7610950688695047666
 Transform:
   m_ObjectHideFlags: 0
@@ -56325,7 +52042,7 @@ Transform:
   m_Children:
   - {fileID: 1009205741322477212}
   m_Father: {fileID: 4181984815545733227}
-  m_LocalEulerAnglesHint: {x: -78.38502, y: -0.74642646, z: -179.23897}
+  m_LocalEulerAnglesHint: {x: -78.38502, y: -0.7464278, z: -179.23897}
 --- !u!1 &7632486733304713407
 GameObject:
   m_ObjectHideFlags: 0
@@ -56373,7 +52090,7 @@ Transform:
   m_Children:
   - {fileID: 7783076693826790526}
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: -9.428541, y: -87.222946, z: 162.21071}
+  m_LocalEulerAnglesHint: {x: -5.6000686, y: -87.004654, z: 165.59196}
 --- !u!1 &7765795548126327991
 GameObject:
   m_ObjectHideFlags: 0
@@ -56421,7 +52138,7 @@ Transform:
   m_Children:
   - {fileID: 1207520943408629305}
   m_Father: {fileID: 7741220432508144110}
-  m_LocalEulerAnglesHint: {x: -0.000017327402, y: 0.000036342586, z: -11.053751}
+  m_LocalEulerAnglesHint: {x: -0.000009832134, y: 0.00003559713, z: -11.053769}
 --- !u!1 &7793885967034530216
 GameObject:
   m_ObjectHideFlags: 0
@@ -56452,7 +52169,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8622446030093860059}
-  m_LocalEulerAnglesHint: {x: -33.392338, y: -3.6478348, z: 0.8393096}
+  m_LocalEulerAnglesHint: {x: -35.43366, y: -3.5804112, z: 0.32023084}
 --- !u!4 &7853600138229721953
 Transform:
   m_ObjectHideFlags: 0
@@ -56468,7 +52185,7 @@ Transform:
   m_Children:
   - {fileID: 448823732632839910}
   m_Father: {fileID: 5673109622953107178}
-  m_LocalEulerAnglesHint: {x: 2.4977582, y: -8.116035, z: -58.54155}
+  m_LocalEulerAnglesHint: {x: 2.497725, y: -8.11602, z: -58.541595}
 --- !u!4 &7861849877865523022
 Transform:
   m_ObjectHideFlags: 0
@@ -56484,7 +52201,7 @@ Transform:
   m_Children:
   - {fileID: 3601079217580383923}
   m_Father: {fileID: 6713371171734591121}
-  m_LocalEulerAnglesHint: {x: -7.2634087, y: -0.5102111, z: -58.0169}
+  m_LocalEulerAnglesHint: {x: -7.2633924, y: -0.51021945, z: -58.016922}
 --- !u!1 &7921506835643396414
 GameObject:
   m_ObjectHideFlags: 0
@@ -56531,7 +52248,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1906957570447419411}
-  m_LocalEulerAnglesHint: {x: 26.640427, y: 7.034473, z: 55.695126}
+  m_LocalEulerAnglesHint: {x: 26.640406, y: 7.0344534, z: 55.69508}
 --- !u!4 &7992140397167597282
 Transform:
   m_ObjectHideFlags: 0
@@ -56546,7 +52263,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: 70.86621, y: 86.799126, z: 86.526855}
+  m_LocalEulerAnglesHint: {x: 75.17614, y: 48.358967, z: 44.781822}
 --- !u!1 &8023048393772223095
 GameObject:
   m_ObjectHideFlags: 0
@@ -56577,7 +52294,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8677255221015340953}
-  m_LocalEulerAnglesHint: {x: 0.000026337182, y: 3.7244806, z: -0.00073117384}
+  m_LocalEulerAnglesHint: {x: -0.0000008073905, y: 4.1484704, z: -0.0000013115823}
 --- !u!4 &8031713451563739938
 Transform:
   m_ObjectHideFlags: 0
@@ -56592,7 +52309,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 7294080144761785891}
-  m_LocalEulerAnglesHint: {x: 2.6153395, y: 6.3478637, z: 57.48013}
+  m_LocalEulerAnglesHint: {x: 2.6153588, y: 6.34786, z: 57.480156}
 --- !u!4 &8036902118681929531
 Transform:
   m_ObjectHideFlags: 0
@@ -56608,7 +52325,7 @@ Transform:
   m_Children:
   - {fileID: 7317747922199177454}
   m_Father: {fileID: 8962696418814318525}
-  m_LocalEulerAnglesHint: {x: -5.9507103, y: -3.6578496, z: -57.497833}
+  m_LocalEulerAnglesHint: {x: -5.9507427, y: -3.6578653, z: -57.49785}
 --- !u!4 &8082285205509947946
 Transform:
   m_ObjectHideFlags: 0
@@ -56623,7 +52340,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: -39.219936, y: -125.85762, z: 142.326}
+  m_LocalEulerAnglesHint: {x: -38.10544, y: -114.78202, z: 130.17834}
 --- !u!4 &8135939370955439319
 Transform:
   m_ObjectHideFlags: 0
@@ -56638,7 +52355,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9014742186055536719}
-  m_LocalEulerAnglesHint: {x: 0.000014503635, y: -0.66649157, z: 0.000016458058}
+  m_LocalEulerAnglesHint: {x: 0.000020778589, y: -11.110562, z: 0.0000098294495}
 --- !u!1 &8158126828708083107
 GameObject:
   m_ObjectHideFlags: 0
@@ -56700,7 +52417,7 @@ Transform:
   m_Children:
   - {fileID: 6456446277315813081}
   m_Father: {fileID: 4463981293947648995}
-  m_LocalEulerAnglesHint: {x: -18.33722, y: -40.97266, z: 20.854166}
+  m_LocalEulerAnglesHint: {x: -17.980764, y: -40.592636, z: 21.50867}
 --- !u!4 &8372912237021783917
 Transform:
   m_ObjectHideFlags: 0
@@ -56779,7 +52496,7 @@ Transform:
   m_Children:
   - {fileID: 7294080144761785891}
   m_Father: {fileID: 6669833931587586733}
-  m_LocalEulerAnglesHint: {x: 3.3983715, y: 3.939223, z: 57.572277}
+  m_LocalEulerAnglesHint: {x: 3.3984098, y: 3.93923, z: 57.572296}
 --- !u!4 &8494874470907725570
 Transform:
   m_ObjectHideFlags: 0
@@ -57010,7 +52727,7 @@ Transform:
   - {fileID: 4639120688968129073}
   - {fileID: 2802382597451521502}
   m_Father: {fileID: 4181984815545733227}
-  m_LocalEulerAnglesHint: {x: 4.542983, y: 9.683514, z: -78.53349}
+  m_LocalEulerAnglesHint: {x: 5.224923, y: 4.2123613, z: -84.68713}
 --- !u!4 &8594924597114725691
 Transform:
   m_ObjectHideFlags: 0
@@ -57026,7 +52743,7 @@ Transform:
   m_Children:
   - {fileID: 3333681298131314329}
   m_Father: {fileID: 4887715464197006639}
-  m_LocalEulerAnglesHint: {x: -36.05798, y: -8.125316, z: -159.79247}
+  m_LocalEulerAnglesHint: {x: -28.865952, y: -5.0316267, z: -163.62991}
 --- !u!4 &8622446030093860059
 Transform:
   m_ObjectHideFlags: 0
@@ -57042,7 +52759,7 @@ Transform:
   m_Children:
   - {fileID: 7821361776314652827}
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: 44.386936, y: 54.906315, z: 2.479152}
+  m_LocalEulerAnglesHint: {x: 43.789486, y: 55.010376, z: 2.3460898}
 --- !u!4 &8639219774128242876
 Transform:
   m_ObjectHideFlags: 0
@@ -57057,7 +52774,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6100864633493808268}
-  m_LocalEulerAnglesHint: {x: 77.85067, y: 34.54354, z: 33.015358}
+  m_LocalEulerAnglesHint: {x: 79.76114, y: 43.12501, z: 42.532192}
 --- !u!1 &8675542254530668118
 GameObject:
   m_ObjectHideFlags: 0
@@ -57089,7 +52806,7 @@ Transform:
   m_Children:
   - {fileID: 8027768489507813150}
   m_Father: {fileID: 9086170709868717915}
-  m_LocalEulerAnglesHint: {x: -47.65599, y: 5.889308, z: 152.59969}
+  m_LocalEulerAnglesHint: {x: -41.391, y: 3.9459238, z: 151.38217}
 --- !u!1 &8730087623406025095
 GameObject:
   m_ObjectHideFlags: 0
@@ -57169,7 +52886,7 @@ Transform:
   m_Children:
   - {fileID: 4459035562370308103}
   m_Father: {fileID: 2844166317101660841}
-  m_LocalEulerAnglesHint: {x: 9.5280285, y: 11.247739, z: 57.09703}
+  m_LocalEulerAnglesHint: {x: 9.528043, y: 11.247783, z: 57.097088}
 --- !u!4 &8911621652738537524
 Transform:
   m_ObjectHideFlags: 0
@@ -57185,7 +52902,7 @@ Transform:
   m_Children:
   - {fileID: 7460259210502940425}
   m_Father: {fileID: 9086170709868717915}
-  m_LocalEulerAnglesHint: {x: -36.05799, y: -8.124724, z: -159.79253}
+  m_LocalEulerAnglesHint: {x: -28.865952, y: -5.0310535, z: -163.62996}
 --- !u!1 &8916207092235988238
 GameObject:
   m_ObjectHideFlags: 0
@@ -57216,7 +52933,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: -14.917914, y: 173.39291, z: -145.42783}
+  m_LocalEulerAnglesHint: {x: -4.5352955, y: 173.81686, z: -138.15749}
 --- !u!4 &8962696418814318525
 Transform:
   m_ObjectHideFlags: 0
@@ -57232,7 +52949,7 @@ Transform:
   m_Children:
   - {fileID: 8036902118681929531}
   m_Father: {fileID: 4639120688968129073}
-  m_LocalEulerAnglesHint: {x: -3.3357291, y: -9.692491, z: -55.702957}
+  m_LocalEulerAnglesHint: {x: -3.3357317, y: -9.692499, z: -55.70299}
 --- !u!4 &8972329667325791435
 Transform:
   m_ObjectHideFlags: 0
@@ -57247,7 +52964,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 9086170709868717915}
-  m_LocalEulerAnglesHint: {x: -22.184393, y: -10.302592, z: 164.52916}
+  m_LocalEulerAnglesHint: {x: -14.5933, y: -9.883001, z: 165.49753}
 --- !u!4 &8989311969324468556
 Transform:
   m_ObjectHideFlags: 0
@@ -57263,7 +52980,7 @@ Transform:
   m_Children:
   - {fileID: 4463981293947648995}
   m_Father: {fileID: 4181984815545733227}
-  m_LocalEulerAnglesHint: {x: 23.005945, y: -2.8379054, z: 1.2798377}
+  m_LocalEulerAnglesHint: {x: 22.963102, y: -2.9027407, z: 1.3301747}
 --- !u!1 &8995061778629798360
 GameObject:
   m_ObjectHideFlags: 0
@@ -57296,7 +53013,7 @@ Transform:
   m_Children:
   - {fileID: 8135939370955439319}
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: 20.3415, y: 36.76229, z: 161.66144}
+  m_LocalEulerAnglesHint: {x: 22.981815, y: 37.769604, z: 163.93896}
 --- !u!4 &9086170709868717915
 Transform:
   m_ObjectHideFlags: 0
@@ -57316,7 +53033,7 @@ Transform:
   - {fileID: 2654486441952384372}
   - {fileID: 8911621652738537524}
   m_Father: {fileID: 6565373370734542065}
-  m_LocalEulerAnglesHint: {x: 16.92025, y: 55.022682, z: 1.0198537}
+  m_LocalEulerAnglesHint: {x: 10.084877, y: 55.250042, z: 2.8146813}
 --- !u!137 &9125801605459626098
 SkinnedMeshRenderer:
   m_ObjectHideFlags: 0

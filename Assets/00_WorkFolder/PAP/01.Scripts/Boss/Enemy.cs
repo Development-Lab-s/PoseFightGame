@@ -1,10 +1,7 @@
-﻿using System;
-using DG.Tweening;
-using MoreMountains.Feedbacks;
+﻿using MoreMountains.Feedbacks;
 using PoseFightGame.Feedbacks;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Random = UnityEngine.Random;
 
 namespace _00_WorkFolder.PAP._01.Scripts.Boss
 {
