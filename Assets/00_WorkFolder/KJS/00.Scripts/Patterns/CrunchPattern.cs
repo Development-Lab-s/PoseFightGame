@@ -1,4 +1,5 @@
 using System;
+using DG.Tweening;
 using UnityEngine;
 
 namespace _00_WorkFolder.KJS._00.Scripts.Patterns
@@ -7,7 +8,7 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
     
     public class CrunchPattern : AbstractPattern
     {
-        public override bool Apply(DG.Tweening.Sequence sequence, PatternViews views)
+        public override bool Apply(Sequence sequence, PatternViews views)
         {
             return views.ShowCrunch(sequence, DurationSecond);
         }

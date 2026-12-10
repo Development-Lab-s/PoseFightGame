@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0b7b41e9429ecf499a4e616c93c5515, type: 3}
+  m_Name: ShowDirector
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.SUH.ArenaShow.Scripts.Data.ShowDirectorSO
+  <allowSkip>k__BackingField: 1
+  <skipWithMouse>k__BackingField: 0
+  <skipHoldTime>k__BackingField: 1.2
+  <skipDrainSpeed>k__BackingField: 2.5
+  <skipInputGrace>k__BackingField: 0.6
+  <followSpotHeight>k__BackingField: 15
+  <followSpotBack>k__BackingField: 5
+  <followSpotTargetIntensity>k__BackingField: 0.4
+  <eyeHeight>k__BackingField: 1.75
+  <ambientFlashRate>k__BackingField: 1.5
+  <letterboxOutTime>k__BackingField: 0.9
+  <dipBlackHold>k__BackingField: 0.35

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c536b27d064d494eb5a6bc1e3733cf5, type: 3}
+  m_Name: WalkoutReaction
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.SUH.ArenaShow.Scripts.Data.WalkoutReactionSO
+  <playerReaction>k__BackingField: 3
+  <bossReaction>k__BackingField: 3
+  <bossBooChance>k__BackingField: 0
+  <radius>k__BackingField: 9
+  <sitRadiusScale>k__BackingField: 1.35
+  <standDelayMax>k__BackingField: 0.6
+  <minStandTime>k__BackingField: 2.5
+  <sitDelayMax>k__BackingField: 1.2
+  <fadeTime>k__BackingField: 0.45
+  <standForwardOffset>k__BackingField: 0.68
+  <snapToFloor>k__BackingField: 1
+  <stepTimeScale>k__BackingField: 1.3
+  <faceSubject>k__BackingField: 1
+  <maxTurnAngle>k__BackingField: 150
+  <turnSpeed>k__BackingField: 220

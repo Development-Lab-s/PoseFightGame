@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0c0827163aee81498907b9abd58ca58, type: 3}
+  m_Name: SweepLights
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.SUH.ArenaFX.Scripts.Data.SweepLightsSO
+  <color>k__BackingField: {r: 0.12, g: 0.38, b: 1, a: 1}
+  <accentEvery>k__BackingField: 0
+  <accentColor>k__BackingField: {r: 0.55, g: 0.85, b: 1, a: 1}
+  <lightIntensity>k__BackingField: 12000
+  <lightRange>k__BackingField: 140
+  <spotAngle>k__BackingField: 6
+  <beamMaterial>k__BackingField: {fileID: 2100000, guid: 1a7340823ae3591459ee8093ac693c9e, type: 2}
+  <beamIntensity>k__BackingField: 3.2
+  <beamLength>k__BackingField: 110
+  <starFlareMaterial>k__BackingField: {fileID: 2100000, guid: adcc23f2ddc4359448792530f43f9b1a, type: 2}
+  <streakFlareMaterial>k__BackingField: {fileID: 2100000, guid: f7e91d8ad7a945d4a8a3d6a64fcf799d, type: 2}
+  <starSize>k__BackingField: 4.5
+  <streakSize>k__BackingField: {x: 18, y: 4}
+  <sequence>k__BackingField: 000000000100000002000000
+  <patternDuration>k__BackingField: 7
+  <sweepSpeed>k__BackingField: 0.55
+  <sweepArc>k__BackingField: 55
+  <aimSharpness>k__BackingField: 3.5
+  <shimmer>k__BackingField: 0.08
+  <changeDip>k__BackingField: 0.7
+  <ringTargetHeight>k__BackingField: 3
+  <focusSeconds>k__BackingField: 6
+  <focusIntensity>k__BackingField: 0.22
+  <focusBeam>k__BackingField: 0.55
