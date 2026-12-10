@@ -1,3 +1,4 @@
+using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -6,9 +7,15 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene.Stage
 {
     public class MapStage : MonoBehaviour
     {
-        [SerializeField] private GameObject selectedObject;
-        [SerializeField] private GameObject unselectedObject;
+        [SerializeField] private Transform model;   
         [SerializeField] private StageDataSO stageData;
+
+        private const float ClosedScale = 0.75f;   
+        private const float OpenLift = 0.4f;        
+        private const float OpenTime = 0.45f;
+        private const float CloseTime = 0.3f;
+
+        private float _baseHeight;
 
         [Header("Selection pin")]
         [SerializeField] private Image pinFrame;
@@ -17,10 +24,25 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene.Stage
         [SerializeField] private Sprite selectedPin;
         [SerializeField] private Sprite unselectedPin;
 
+        private void Awake()
+        {
+            _baseHeight = model.localPosition.y;
+            model.localScale = Vector3.one * ClosedScale;
+        }
+
         public void IsSelectObject(bool isSelected)
         {
-            selectedObject.SetActive(isSelected);
-            unselectedObject.SetActive(!isSelected);
+            model.DOKill();
+            if (isSelected)
+            {
+                model.DOScale(1f, OpenTime).SetEase(Ease.OutBack);
+                model.DOLocalMoveY(_baseHeight + OpenLift, OpenTime).SetEase(Ease.OutBack);
+            }
+            else
+            {
+                model.DOScale(ClosedScale, CloseTime).SetEase(Ease.InOutQuad);
+                model.DOLocalMoveY(_baseHeight, CloseTime).SetEase(Ease.InOutQuad);
+            }
 
             if (pinFrame == null)
                 return;

@@ -95,7 +95,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene
         {
             if (_confirmed || currentStage == null) return;
             _confirmed = true;
-            BattleRecords.CurrentStage = StageName(currentStage);   // 배틀 결과를 이 스테이지 기록으로 저장
+            BattleRecords.CurrentStage = StageName(currentStage);
             punchFeedback?.PlayFeedbacks();
             DOVirtual.DelayedCall(LoadDelay, () => SceneManager.LoadScene(NextScene)).SetLink(gameObject);
         }
