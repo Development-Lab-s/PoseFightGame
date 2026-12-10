@@ -3075,7 +3075,6 @@ GameObject:
   m_Component:
   - component: {fileID: 478920802}
   - component: {fileID: 478920801}
-  - component: {fileID: 478920803}
   m_Layer: 0
   m_Name: Pose Detection
   m_TagString: Untagged
@@ -3096,7 +3095,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mori.PoseDetection.PoseDetectionRunner
   _bootstrapPrefab: {fileID: 968918444066301895, guid: 1146a9de09159a948b683e94fb3d3c95, type: 3}
-  _model: 1
+  _model: 0
   _numPoses: 1
   _minDetectionConfidence: 0.5
   _minPresenceConfidence: 0.5
@@ -3117,19 +3116,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &478920803
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 478920800}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aa0dab8d38b1ca64da9c1eb79f870e3a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._01.Scripts.SelectScene.SelectPoseInput
-  runner: {fileID: 478920801}
 --- !u!1 &491202060
 GameObject:
   m_ObjectHideFlags: 0
@@ -6991,7 +6977,7 @@ MonoBehaviour:
   - {fileID: 245822542}
   - {fileID: 491202064}
   moveDrag: {fileID: 1963307847}
-  poseInput: {fileID: 478920803}
+  runner: {fileID: 478920801}
   swipeLeftFeedback: {fileID: 1711790478}
   swipeRightFeedback: {fileID: 1464172512}
   punchFeedback: {fileID: 1593924390}
