@@ -46,10 +46,11 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
             if (director.state != PlayState.Playing) return;
             var timeline = director.playableAsset as TimelineAsset;
             if (timeline != _timeline) Load(timeline);
-            if (director.time < _lastTime) _next = 0;   // 다시 재생
-            _lastTime = director.time;
+            double time = music.PlaybackTime;
+            if (time < _lastTime) _next = 0;
+            _lastTime = time;
 
-            while (_next < _attacks.Length && director.time >= _attacks[_next].time - ImpactLead)
+            while (_next < _attacks.Length && time >= _attacks[_next].time - ImpactLead)
             {
                 enemy.PlayPatternAttack(AttackFor(_attacks[_next].Pattern.RequiredPoses));
                 _next++;
@@ -60,9 +61,10 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         {
             _timeline = timeline;
             _next = 0;
-            _attacks = timeline == null || timeline.markerTrack == null
+            var track = timeline == null ? null : timeline.markerTrack;
+            _attacks = track == null || track.muted
                 ? new PatternMarker[0]
-                : timeline.markerTrack.GetMarkers().OfType<PatternMarker>()
+                : track.GetMarkers().OfType<PatternMarker>()
                     .Where(marker => marker.Pattern != null && IsDodge(marker.Pattern))
                     .OrderBy(marker => marker.time)
                     .ToArray();
