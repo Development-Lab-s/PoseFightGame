@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Mediapipe.Tasks.Components.Containers;
 using UnityEngine;
 
 namespace Mori.PoseDetection
@@ -23,15 +22,9 @@ namespace Mori.PoseDetection
     private const long MenuRepeatCooldownMs = 500;      // 다음 동작 받기까지
     private const long MenuReturnCooldownMs = 1000;     // 반대 방향 스와이프 받기까지 (팔 되돌리는 동작 무시)
     private const float MenuLengthDecay = 0.998f;       // 기억한 최대 팔 길이가 결과마다 줄어드는 비율
-    private const float MenuSwipeVisibility = 0.4f;     // 빠르게 휘두르면 흐려져서 조금 낮게
-    private const float MenuPunchVisibility = 0.3f;     // 카메라 쪽으로 뻗은 팔은 잘 안 보여서 낮게
-    private const float MenuMinShoulderWidth = 0.03f;
 
     public event Action<int, long> MenuSwiped;
     public event Action<long> MenuPunched;
-
-    // 웹캠 화면 세로/가로 비율 (PoseDetectionRunner가 넣어 준다)
-    internal float ScreenAspect { get; set; } = 9f / 16f;
 
     private struct MenuArm { public bool Seen; public float X, Y, Length; }   // 손목 위치 (+X = 플레이어 왼쪽, +Y = 아래), 보이는 팔 길이 (0 = 안 보임)
     private struct MenuSample { public long Timestamp; public float Width; public MenuArm Left, Right; }
@@ -45,8 +38,8 @@ namespace Mori.PoseDetection
     private long _menuPunchAt;
     private MenuArm _menuPunchLeft, _menuPunchRight;   // 주먹 시작 때 두 손목
 
-    private List<NormalizedLandmark> _menuJoints;
-    private float _menuWidth, _menuCenterX, _menuCenterY, _menuToLeft;
+    private PoseFrame _menuFrame;
+    private float _menuToLeft;
 
     private void ResetMenuGestures()
     {
@@ -55,27 +48,21 @@ namespace Mori.PoseDetection
       _menuPunching[0] = _menuPunching[1] = false;
     }
 
-    private void EvaluateMenuGestures(List<NormalizedLandmark> joints, long timestamp, bool mirrored)
+    // 어깨가 보일 때만 불린다 (어깨 중앙·어깨너비는 PoseCatalog.cs의 UpdateBody가 계산해 둠)
+    private void EvaluateMenuGestures(PoseFrame frame, long timestamp)
     {
-      if (joints == null || joints.Count < 17) return;
-      _menuJoints = joints;
+      _menuFrame = frame;
+      _menuToLeft = Mathf.Sign(frame.Points[BodyJoint.LeftShoulder].x - frame.Points[BodyJoint.RightShoulder].x);   // 화면에서 플레이어 왼쪽 방향
 
-      int left = mirrored ? 1 : 0;
-      int leftShoulder = 11 + left, rightShoulder = 12 - left;
-      _menuWidth = MenuDistance(leftShoulder, rightShoulder);
-      if (_menuWidth < MenuMinShoulderWidth) return;
-      _menuCenterX = (joints[leftShoulder].x + joints[rightShoulder].x) * 0.5f;
-      _menuCenterY = (joints[leftShoulder].y + joints[rightShoulder].y) * 0.5f;
-      _menuToLeft = Mathf.Sign(joints[leftShoulder].x - joints[rightShoulder].x);   // 화면에서 플레이어 왼쪽 방향
-
-      MenuArm leftArm = ReadMenuArm(left, 0), rightArm = ReadMenuArm(1 - left, 1);
+      MenuArm leftArm = ReadMenuArm(BodyJoint.LeftShoulder, BodyJoint.LeftElbow, BodyJoint.LeftWrist, 0);
+      MenuArm rightArm = ReadMenuArm(BodyJoint.RightShoulder, BodyJoint.RightElbow, BodyJoint.RightWrist, 1);
       while (_menuHistory.Count > 0 && timestamp - _menuHistory.Peek().Timestamp > MenuWindowMs) _menuHistory.Dequeue();
 
       bool leftPunch = MenuPunch(leftArm, 0, h => h.Left, h => h.Right, rightArm);
       bool rightPunch = MenuPunch(rightArm, 1, h => h.Right, h => h.Left, leftArm);
       int swipe = MenuSwipe(leftArm, h => h.Left);
       if (swipe == 0) swipe = MenuSwipe(rightArm, h => h.Right);
-      _menuHistory.Enqueue(new MenuSample { Timestamp = timestamp, Width = _menuWidth, Left = leftArm, Right = rightArm });
+      _menuHistory.Enqueue(new MenuSample { Timestamp = timestamp, Width = _shoulderWidth, Left = leftArm, Right = rightArm });
 
       // 주먹은 바로 확정하지 않고 지켜본다: 휘두르는 도중 팔이 잠깐 카메라를 향해도 짧아 보이기 때문
       if (_menuPunchArm < 0 && (leftPunch || rightPunch))
@@ -111,19 +98,18 @@ namespace Mori.PoseDetection
       _menuHistory.Clear();
     }
 
-    private MenuArm ReadMenuArm(int o, int index)
+    private MenuArm ReadMenuArm(int shoulder, int elbow, int wrist, int index)
     {
-      int shoulder = 11 + o, elbow = 13 + o, wrist = 15 + o;
+      Vector2 point = _menuFrame.Points[wrist];
       var arm = new MenuArm
       {
-        Seen = MenuVisible(wrist, MenuSwipeVisibility),
-        X = (_menuJoints[wrist].x - _menuCenterX) * _menuToLeft / _menuWidth,
-        Y = (_menuJoints[wrist].y - _menuCenterY) * ScreenAspect / _menuWidth,
+        Seen = _menuFrame.IsVisible(wrist),
+        X = (point.x - _bodyCenter.x) * _menuToLeft / _shoulderWidth,
+        Y = (point.y - _bodyCenter.y) / _shoulderWidth,
       };
-      if (MenuVisible(shoulder, MenuPunchVisibility) && MenuVisible(elbow, MenuPunchVisibility) &&
-          MenuVisible(wrist, MenuPunchVisibility))
+      if (_menuFrame.IsVisible(shoulder) && _menuFrame.IsVisible(elbow) && arm.Seen)
       {
-        arm.Length = (MenuDistance(shoulder, elbow) + MenuDistance(elbow, wrist)) / _menuWidth;
+        arm.Length = (_menuFrame.Distance(shoulder, elbow) + _menuFrame.Distance(elbow, wrist)) / _shoulderWidth;
         _menuLongest[index] = Mathf.Max(_menuLongest[index] * MenuLengthDecay, arm.Length);
       }
       return arm;
@@ -143,7 +129,7 @@ namespace Mori.PoseDetection
           MenuArm before = pick(sample);
           if (before.Length >= longest * MenuPunchStartRatio && MenuDistance2D(now, before) < MenuPunchMaxMove)
             punching = true;
-          if (Mathf.Abs(other.X - otherPick(sample).X) > MenuPunchMaxMove || Mathf.Abs(_menuWidth / sample.Width - 1f) > MenuTwistLimit)
+          if (Mathf.Abs(other.X - otherPick(sample).X) > MenuPunchMaxMove || Mathf.Abs(_shoulderWidth / sample.Width - 1f) > MenuTwistLimit)
             calm = false;
         }
         punching &= calm;
@@ -169,15 +155,5 @@ namespace Mori.PoseDetection
     }
 
     private static float MenuDistance2D(MenuArm a, MenuArm b) => new Vector2(a.X - b.X, a.Y - b.Y).magnitude;
-
-    // 웹캠 화면에서 두 관절 사이 길이 (세로는 화면 비율로 보정)
-    private float MenuDistance(int a, int b)
-    {
-      float dx = _menuJoints[a].x - _menuJoints[b].x;
-      float dy = (_menuJoints[a].y - _menuJoints[b].y) * ScreenAspect;
-      return Mathf.Sqrt(dx * dx + dy * dy);
-    }
-
-    private bool MenuVisible(int index, float min) => (_menuJoints[index].visibility ?? 0f) >= min;
   }
 }
