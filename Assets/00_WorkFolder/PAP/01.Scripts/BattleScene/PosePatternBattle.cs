@@ -15,15 +15,13 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         [SerializeField] private MusicPlayer music;
         [SerializeField] private PlayableDirector director;
         [SerializeField] private Boss.Enemy enemy;
-        [SerializeField] private HealthSystem health;
         [SerializeField] private PoseDetectionRunner runner;
         [SerializeField] private GameObject calibrationPrompt;
         [SerializeField] private ComicFX.ComicImpactFX comic;
 
         private const float ImpactLead = 0.4f;  
-        private const int PerfectGain = 7;
-        private const int GoodGain = 3;
-        private const int MissDamage = 3;
+        private const int PerfectStrike = 7;   // 타격 이펙트 세기 (ComicImpactFX.PlayStrike: 7 이상 PERFECT, 그 아래 GOOD)
+        private const int GoodStrike = 3;
         private const PoseAction Dodges = PoseAction.Duck | PoseAction.LeftSlip | PoseAction.RightSlip;
 
         private PatternMarker[] _attacks = System.Array.Empty<PatternMarker>();
@@ -84,14 +82,14 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
                 if (grade == MusicPlayer.TimingGrade.Miss)
                 {
                     enemy.PlayPatternAttack("JAB");
-                    health.TakeEnemyDamage(MissDamage);
+                    comic.PlayHit();
                 }
                 else comic.PlayDodge(action);
                 return;
             }
-            if (grade == MusicPlayer.TimingGrade.Perfect) health.TakeDamage(PerfectGain);
-            else if (grade == MusicPlayer.TimingGrade.Good) health.TakeDamage(GoodGain);
-        }
+            if (grade == MusicPlayer.TimingGrade.Miss) return;
+            comic.PlayStrike(grade == MusicPlayer.TimingGrade.Perfect ? PerfectStrike : GoodStrike);
+        }   // 점수는 BattleScore가 같은 판정 이벤트를 받아서 계산
 
         private static bool IsDodge(Pattern pattern) => (pattern.RequiredPoses & Dodges) != 0;
 
