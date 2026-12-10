@@ -276,7 +276,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da7821603c179ca4ba03b6237c8e9949, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicPlayer
-  _musicData: {fileID: 0}
+  _musicData: {fileID: 11400000, guid: 2d7a79e6dc2940ee8cc27574e9914fc1, type: 2}
   _playOnStart: 1
 --- !u!320 &1535378621
 PlayableDirector:
@@ -287,7 +287,7 @@ PlayableDirector:
   m_GameObject: {fileID: 1535378619}
   m_Enabled: 1
   serializedVersion: 3
-  m_PlayableAsset: {fileID: 11400000, guid: 4cc5b8af83d70bb49b70bc80a1e16a41, type: 2}
+  m_PlayableAsset: {fileID: 11400000, guid: eadc607cff7141a41bdd20ffac662a83, type: 2}
   m_InitialState: 0
   m_WrapMode: 2
   m_DirectorUpdateMode: 1
