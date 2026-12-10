@@ -3,6 +3,7 @@ using _00_WorkFolder.JUN.Script.Music;
 using Mori.PoseDetection;
 using UnityEngine;
 using UnityEngine.Playables;
+using UnityEngine.Timeline;
 
 namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
 {
@@ -25,8 +26,10 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         private const int MissDamage = 3;
         private const PoseAction Dodges = PoseAction.Duck | PoseAction.LeftSlip | PoseAction.RightSlip;
 
-        private PatternMarker[] _attacks = new PatternMarker[0];   
+        private PatternMarker[] _attacks = System.Array.Empty<PatternMarker>();
+        private TimelineAsset _timeline;
         private int _next;
+        private double _lastTime;
         private bool _started;
 
         private void OnEnable() => music.PatternJudged += OnJudged;
@@ -37,13 +40,8 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         {
             _started = true;
             _next = 0;
-            var markers = music.Data != null && music.Data.Timeline != null ? music.Data.Timeline.markerTrack : null;
-            if (markers != null)
-                _attacks = markers.GetMarkers().OfType<PatternMarker>()
-                    .Where(marker => marker.Pattern != null && IsDodge(marker.Pattern))
-                    .OrderBy(marker => marker.time)
-                    .ToArray();
-            music.Play();   
+            _lastTime = 0.0;
+            music.Play();
         }
 
         private void Update()
@@ -52,11 +50,31 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
             if (calibrationPrompt.activeSelf != waiting) calibrationPrompt.SetActive(waiting);
 
             if (director.state != PlayState.Playing) return;
-            while (_next < _attacks.Length && director.time >= _attacks[_next].time - ImpactLead)
+            var timeline = director.playableAsset as TimelineAsset;
+            if (timeline != _timeline) LoadAttacks(timeline);
+
+            double time = music.PlaybackTime;
+            if (time < _lastTime) _next = 0;
+            _lastTime = time;
+
+            while (_next < _attacks.Length && time >= _attacks[_next].time - ImpactLead)
             {
                 enemy.PlayPatternAttack(AttackFor(_attacks[_next].Pattern.RequiredPoses));
                 _next++;
             }
+        }
+
+        private void LoadAttacks(TimelineAsset timeline)
+        {
+            _timeline = timeline;
+            _next = 0;
+            var track = timeline == null ? null : timeline.markerTrack;
+            _attacks = track == null || track.muted
+                ? System.Array.Empty<PatternMarker>()
+                : track.GetMarkers().OfType<PatternMarker>()
+                    .Where(marker => marker.Pattern != null && IsDodge(marker.Pattern))
+                    .OrderBy(marker => marker.time)
+                    .ToArray();
         }
 
         private void OnJudged(Pattern pattern, PoseAction action, MusicPlayer.TimingGrade grade, double? delta)
