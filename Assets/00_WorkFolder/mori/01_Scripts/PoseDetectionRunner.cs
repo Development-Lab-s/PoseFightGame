@@ -1,4 +1,3 @@
-using System;
 using Unity.InferenceEngine;
 using UnityEngine;
 
@@ -28,9 +27,6 @@ namespace Mori.PoseDetection
     private bool _waiting;     // 모델이 GPU에서 도는 중
     private Rect _box;         // 모델에 넣은 상자 (웹캠 원본 픽셀)
     private long _boxTimestamp;
-
-    // 웹캠 프레임을 받은 뒤 지난 시간 (MusicPlayer가 판정 시각을 보정할 때 씀)
-    internal double SecondsSinceFrame(long timestamp) => Math.Max(0L, NowMs() - timestamp) / 1000.0;
 
     private static long NowMs() => (long)(Time.realtimeSinceStartupAsDouble * 1000.0);
 

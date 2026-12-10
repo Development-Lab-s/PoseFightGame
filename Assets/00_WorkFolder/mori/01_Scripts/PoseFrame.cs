@@ -34,6 +34,19 @@ namespace Mori.PoseDetection
 
     public float Distance(int a, int b) => Vector2.Distance(Points[a], Points[b]);
 
+    public bool ShouldersVisible => IsVisible(BodyJoint.LeftShoulder) && IsVisible(BodyJoint.RightShoulder);
+    public Vector2 ShoulderCenter => (Points[BodyJoint.LeftShoulder] + Points[BodyJoint.RightShoulder]) * 0.5f;
+    public float ShoulderWidth => Distance(BodyJoint.LeftShoulder, BodyJoint.RightShoulder);
+
+    // 몸 기준 좌표: 어깨 가운데 = (0, 0), 어깨너비 = 1, 오른쪽 +x, 위 +y.
+    // 카메라에서 멀든 가깝든 같은 동작이면 같은 숫자가 나와서 판정에 쓰기 좋다.
+    public Vector2 Body(int joint)
+    {
+      Vector2 center = ShoulderCenter;
+      Vector2 p = Points[joint];
+      return new Vector2(p.x - center.x, center.y - p.y) / Mathf.Max(ShoulderWidth, 1f);
+    }
+
     // 화면 비율 좌표 (0~1, y는 위에서부터)
     public Vector2 Normalized(int joint) => new Vector2(Points[joint].x / Width, Points[joint].y / Height);
   }

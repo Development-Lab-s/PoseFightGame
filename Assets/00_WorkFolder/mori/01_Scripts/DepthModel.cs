@@ -41,10 +41,29 @@ namespace Mori.PoseDetection
       for (int joint = 0; joint < BodyJoint.Count; joint++)
       {
         Vector2 p = frame.Points[joint];
-        int x = Mathf.Clamp(Mathf.RoundToInt((p.x - box.x) / box.width * (width - 1)), 0, width - 1);
-        int y = Mathf.Clamp(Mathf.RoundToInt((p.y - box.y) / box.height * (height - 1)), 0, height - 1);
-        frame.Depth[joint] = depth[y * width + x];
+        int x = Mathf.RoundToInt((p.x - box.x) / box.width * (width - 1));
+        int y = Mathf.RoundToInt((p.y - box.y) / box.height * (height - 1));
+        frame.Depth[joint] = Average(depth, width, height, x, y);
       }
+    }
+
+    // 한 칸만 보면 값이 튀어서 주변 (SampleRadius*2+1)² 칸의 평균을 쓴다
+    private const int SampleRadius = 2;
+
+    private static float Average(float[] depth, int width, int height, int centerX, int centerY)
+    {
+      float sum = 0f;
+      int count = 0;
+      for (int y = centerY - SampleRadius; y <= centerY + SampleRadius; y++)
+      {
+        for (int x = centerX - SampleRadius; x <= centerX + SampleRadius; x++)
+        {
+          if (x < 0 || y < 0 || x >= width || y >= height) continue;
+          sum += depth[y * width + x];
+          count++;
+        }
+      }
+      return count > 0 ? sum / count : 0f;
     }
 
     public void Dispose()

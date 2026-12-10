@@ -15,18 +15,14 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene
         public List<MapStage> mapStages;
 
         [SerializeField] private DragAndDropMove moveDrag;
-        [SerializeField] private PoseDetectionRunner runner;   // 스와이프·주먹 인식은 PoseCatalog (MenuSwiped / MenuPunched)
+        [SerializeField] private PoseDetectionRunner runner;   // 스와이프·잽 인식은 PoseCatalog (MenuSwiped / PoseRecognized)
         [SerializeField] private MMF_Player swipeLeftFeedback;
         [SerializeField] private MMF_Player swipeRightFeedback;
         [SerializeField] private MMF_Player punchFeedback;
-        [SerializeField] private Transform stageBurst;               // 배틀씬 3D 타격 이펙트 복사본
-        [SerializeField] private MMF_Player stageBurstFeedback;      // 넘길 때 (Good 타격)
-        [SerializeField] private MMF_Player selectBurstFeedback;     // 고를 때 (Perfect 타격, 링 포함)
+        [SerializeField] private SelectRecordView recordView;        // 고른 스테이지의 베스트 기록 표시
 
         private const string NextScene = "characterScene_toon";   // 입장 컷씬 → 배틀
         private const float LoadDelay = 0.6f;                     // 주먹 이펙트를 보여주고 넘어가기까지
-        private const float BurstHeight = 1.5f;                   // 스테이지 위 터지는 높이
-        private const float BurstScale = 3f;                      // 3D 타격 이펙트 크기
 
         private MapStage currentStage;
         private int currentIndex;
@@ -37,20 +33,22 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene
         private void OnEnable()
         {
             if (runner == null) return;
-            runner.Catalog.MenuSwiped += OnSwiped;
-            runner.Catalog.MenuPunched += OnPunched;
+            runner.Catalog.MenuSwiped += Step;
+            runner.Catalog.PoseRecognized += OnPose;
         }
 
         private void OnDisable()
         {
             if (runner == null) return;
-            runner.Catalog.MenuSwiped -= OnSwiped;
-            runner.Catalog.MenuPunched -= OnPunched;
+            runner.Catalog.MenuSwiped -= Step;
+            runner.Catalog.PoseRecognized -= OnPose;
         }
 
-        private void OnSwiped(int direction, long timestamp) => Step(direction);
-
-        private void OnPunched(long timestamp) => Confirm();
+        // 잽(왼손이든 오른손이든)이면 고르기
+        private void OnPose(PoseAction action)
+        {
+            if (action == PoseAction.LeftPunch || action == PoseAction.RightPunch) Confirm();
+        }
 
         private void Start()
         {
@@ -67,9 +65,13 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene
             currentStage?.IsSelectObject(false);
             currentStage = targetStage;
             currentStage?.IsSelectObject(true);
+            if (recordView != null) recordView.Show(StageName(targetStage));
 
             moveDrag.MoveCameraInstance(targetStage.transform.position);
         }
+
+        private static string StageName(MapStage stage)
+            => stage.GetStageData() != null ? stage.GetStageData().stageName : stage.name;
 
         private void Update()
         {
@@ -86,25 +88,15 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene
             if (_confirmed || mapStages.Count == 0) return;
             MoveStage(mapStages[(currentIndex + direction + mapStages.Count) % mapStages.Count]);
             (direction < 0 ? swipeLeftFeedback : swipeRightFeedback)?.PlayFeedbacks();
-            PlayBurst(stageBurstFeedback);
         }
 
-        // 지금 스테이지 위에서 3D 타격 이펙트 터뜨리기
-        private void PlayBurst(MMF_Player burst)
-        {
-            if (stageBurst == null || burst == null) return;
-            stageBurst.position = currentStage.transform.position + Vector3.up * BurstHeight;
-            stageBurst.localScale = Vector3.one * BurstScale;
-            burst.PlayFeedbacks();
-        }
-
-        // 주먹 지르기: 지금 스테이지로 결정
+        // 잽: 지금 스테이지로 결정
         private void Confirm()
         {
             if (_confirmed || currentStage == null) return;
             _confirmed = true;
+            BattleRecords.CurrentStage = StageName(currentStage);   // 배틀 결과를 이 스테이지 기록으로 저장
             punchFeedback?.PlayFeedbacks();
-            PlayBurst(selectBurstFeedback);
             DOVirtual.DelayedCall(LoadDelay, () => SceneManager.LoadScene(NextScene)).SetLink(gameObject);
         }
     }

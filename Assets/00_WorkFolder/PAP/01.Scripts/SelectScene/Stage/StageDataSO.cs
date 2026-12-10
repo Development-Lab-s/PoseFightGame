@@ -6,6 +6,5 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene.Stage
     public class StageDataSO : ScriptableObject
     {
         public string stageName;
-        public string stageDescription;
     }
 }

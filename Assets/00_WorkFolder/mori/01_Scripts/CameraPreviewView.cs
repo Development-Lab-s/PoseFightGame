@@ -13,7 +13,7 @@ namespace Mori.PoseDetection
     [SerializeField] private RectTransform _rightSlipGuide;
     [SerializeField] private RectTransform _duckGuide;
 
-    internal static readonly Color SlipGuideColor = new Color(0f, 0.85f, 1f, 0.9f);   // TimelinePoseCue도 같은 색을 씀
+    internal static readonly Color SlipGuideColor = new Color(0f, 0.85f, 1f, 0.9f);   // PoseCueViews(어퍼컷 화살표)도 같은 색을 씀
 
     private void LateUpdate()
     {
