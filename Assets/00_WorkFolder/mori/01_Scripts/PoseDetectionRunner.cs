@@ -1,231 +1,125 @@
-// Copyright (c) 2023 homuler. Derived from the MIT-licensed MediaPipe sample.
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using Mediapipe.Tasks.Components.Containers;
-using Mediapipe.Tasks.Core;
-using Mediapipe.Tasks.Vision.PoseLandmarker;
-using Mediapipe.Unity;
-using Mediapipe.Unity.Sample;
+using Unity.InferenceEngine;
 using UnityEngine;
-using UnityEngine.Rendering;
-using TextureFramePool = Mediapipe.Unity.Experimental.TextureFramePool;
 
 namespace Mori.PoseDetection
 {
-  /// <summary>CPUAsync live-stream detection, independent of screen and drawing components.</summary>
-  public class PoseDetectionRunner : BaseRunner
+  // 포즈 인식 전체를 매 프레임 이어 주는 컴포넌트.
+  //   1. WebCamFeed   : 웹캠 화면 받기
+  //   2. RtmPoseModel : 사람 상자를 잘라서 관절 17개 찾기 (GPU)
+  //   3. PoseCatalog  : 관절 움직임으로 잽/훅/어퍼/피하기 판정 → PoseRecognized 이벤트
+  // GPU를 기다리지 않도록, 이번 프레임에 맡긴 결과는 다음 프레임에 가져온다.
+  public class PoseDetectionRunner : MonoBehaviour
   {
-    private const long ArmLogIntervalMs = 500;
+    [SerializeField] private ModelAsset _model;        // 02_Models/rtmpose-m_body7_256x192.onnx
+    [SerializeField] private ModelAsset _depthModel;   // 02_Models/depth-anything-v2-small.onnx (비워 두면 깊이 없이 동작)
 
-    public enum Model { Lite, Full, Heavy }
-    [SerializeField] private Model _model = Model.Full;
-    [SerializeField, Min(1)] private int _numPoses = 1;
-    [SerializeField, Range(0, 1)] private float _minDetectionConfidence = 0.5f;
-    [SerializeField, Range(0, 1)] private float _minPresenceConfidence = 0.5f;
-    [SerializeField, Range(0, 1)] private float _minTrackingConfidence = 0.5f;
-    [SerializeField] private bool _debugPose;
+    private const float BoxPadding = 1.25f;       // 지난 결과의 관절 상자를 이만큼 넓혀서 자른다 (RTMPose 기본값)
+    private const float FirstBoxHeight = 1f;      // 사람을 놓쳤을 땐 화면 가운데를 (세로 높이 × 이 값) 크기로 자른다
+    private const float MinShoulderScore = 0.3f;  // 두 어깨 점수 평균이 이보다 낮으면 사람을 놓친 것
 
-    public event Action<ImageSource> SourceReady;
-    public event Action SourceStopped;
-    /// <summary>Main-thread event. CloneTo your own buffer to retain results beyond this callback.</summary>
-    public event Action<PoseLandmarkerResult, long> ResultReceived;
-    public ImageSource Source { get; private set; }
-    public PoseLandmarkerResult LatestResult => _publishedResult;
-    public long LatestTimestamp { get; private set; } = -1;
+    public PoseFrame Latest { get; } = new PoseFrame();
+    public long LatestTimestamp => Latest.Timestamp;
+    public WebCamFeed Camera { get; } = new WebCamFeed();
     public PoseCatalog Catalog { get; } = new PoseCatalog();
 
-    internal double SecondsSinceFrame(long timestamp)
-      => Math.Max(0L, GetCurrentTimestampMillisec() - timestamp) / 1000.0;
+    private RtmPoseModel _detector;
+    private DepthModel _depth;
+    private bool _waiting;     // 모델이 GPU에서 도는 중
+    private Rect _box;         // 모델에 넣은 상자 (웹캠 원본 픽셀)
+    private long _boxTimestamp;
 
-    private readonly object _resultLock = new object();
-    private PoseLandmarkerResult _pendingResult;
-    private PoseLandmarkerResult _publishedResult;
-    private long _pendingTimestamp;
-    private bool _hasPendingResult;
-    private bool _acceptResults;
-    private PoseLandmarker _task;
-    private TextureFramePool _frames;
-    private Coroutine _routine;
-    private long _lastSubmittedTimestamp = -1;
-    private long _lastDebugTimestamp = -1;
+    // 웹캠 프레임을 받은 뒤 지난 시간 (MusicPlayer가 판정 시각을 보정할 때 씀)
+    internal double SecondsSinceFrame(long timestamp) => Math.Max(0L, NowMs() - timestamp) / 1000.0;
 
-    public override void Play()
+    private static long NowMs() => (long)(Time.realtimeSinceStartupAsDouble * 1000.0);
+
+    private void OnEnable()
     {
-      Stop();
-      base.Play();
-      _lastSubmittedTimestamp = -1;
-      lock (_resultLock) { _acceptResults = true; }
-      _routine = StartCoroutine(Run());
+      _detector = new RtmPoseModel(_model);
+      if (_depthModel != null) _depth = new DepthModel(_depthModel);
+      Camera.Start();
     }
 
-    public override void Pause()
+    private void OnDisable()
     {
-      base.Pause();
-      Source?.Pause();
-    }
-
-    public override void Resume()
-    {
-      base.Resume();
-      if (Source != null) StartCoroutine(Source.Resume());
-    }
-
-    public override void Stop()
-    {
-      base.Stop();
-      lock (_resultLock)
-      {
-        _acceptResults = false;
-        _hasPendingResult = false;
-      }
-      if (_routine != null) StopCoroutine(_routine);
-      _routine = null;
-      _task?.Close();
-      _task = null;
-      _frames?.Dispose();
-      _frames = null;
-      var source = Source;
-      Source = null;
-      source?.Stop();
-      _pendingResult = default;
-      _publishedResult = default;
-      LatestTimestamp = -1;
-      _lastDebugTimestamp = -1;
+      Camera.Stop();
+      _detector?.Dispose();
+      _depth?.Dispose();
+      _detector = null;
+      _depth = null;
+      _waiting = false;
+      Latest.HasPerson = false;
+      Latest.Timestamp = -1;
       Catalog.Reset();
-      if (source != null) SourceStopped?.Invoke();
-    }
-
-    private void OnDisable() => Stop();
-
-    private IEnumerator Run()
-    {
-      var modelPath = _model switch
-      {
-        Model.Lite => "pose_landmarker_lite.bytes",
-        Model.Heavy => "pose_landmarker_heavy.bytes",
-        _ => "pose_landmarker_full.bytes"
-      };
-      yield return AssetLoader.PrepareAssetAsync(modelPath);
-      var options = new PoseLandmarkerOptions(
-        new BaseOptions(BaseOptions.Delegate.CPU, modelAssetPath: modelPath),
-        runningMode: Mediapipe.Tasks.Vision.Core.RunningMode.LIVE_STREAM,
-        numPoses: Mathf.Max(1, _numPoses),
-        minPoseDetectionConfidence: _minDetectionConfidence,
-        minPosePresenceConfidence: _minPresenceConfidence,
-        minTrackingConfidence: _minTrackingConfidence,
-        outputSegmentationMasks: false,
-        resultCallback: OnDetectionOutput);
-      _task = PoseLandmarker.CreateFromOptions(options);
-      Source = ImageSourceProvider.ImageSource;
-      if (Source == null)
-      {
-        Debug.LogError("Pose detection needs an image source.", this);
-        Stop();
-        yield break;
-      }
-      yield return Source.Play();
-      if (!Source.isPrepared)
-      {
-        Debug.LogError("Failed to start the pose image source.", this);
-        Stop();
-        yield break;
-      }
-      _frames = new TextureFramePool(Source.textureWidth, Source.textureHeight, TextureFormat.RGBA32, 10);
-      SourceReady?.Invoke(Source);
-      var transformOptions = Source.GetTransformationOptions();
-      var processingOptions = new Mediapipe.Tasks.Vision.Core.ImageProcessingOptions(rotationDegrees: 0);
-      AsyncGPUReadbackRequest request = default;
-      var waitForReadback = new WaitUntil(() => request.done);
-      var waitForFrame = new WaitForEndOfFrame();
-      var waitWhilePaused = new WaitWhile(() => isPaused);
-
-      while (true)
-      {
-        if (isPaused) yield return waitWhilePaused;
-        if (!_frames.TryGetTextureFrame(out var frame))
-        {
-          yield return waitForFrame;
-          continue;
-        }
-        var timestamp = Math.Max(GetCurrentTimestampMillisec(), _lastSubmittedTimestamp + 1);
-        request = frame.ReadTextureAsync(Source.GetCurrentTexture(), transformOptions.flipHorizontally, transformOptions.flipVertically);
-        yield return waitForReadback;
-        if (request.hasError)
-        {
-          frame.Release();
-          Debug.LogWarning("Failed to read a camera frame.", this);
-          continue;
-        }
-        using var image = frame.BuildCPUImage();
-        frame.Release();
-        _task.DetectAsync(image, timestamp, processingOptions);
-        _lastSubmittedTimestamp = timestamp;
-      }
-    }
-
-    // MediaPipe calls from a worker thread. Copy before its result buffer is reused.
-    private void OnDetectionOutput(PoseLandmarkerResult result, Mediapipe.Image image, long timestamp)
-    {
-      lock (_resultLock)
-      {
-        if (!_acceptResults) return;
-        result.CloneTo(ref _pendingResult);
-        _pendingTimestamp = timestamp;
-        _hasPendingResult = true;
-      }
     }
 
     private void Update()
     {
-      lock (_resultLock)
+      if (_detector == null) return;
+
+      // 1) 지난 프레임에 맡긴 결과 받기
+      if (_waiting)
       {
-        if (!_hasPendingResult) return;
-        // Worker and listeners use separate buffers; reuse both without a per-frame allocation.
-        (_pendingResult, _publishedResult) = (_publishedResult, _pendingResult);
-        LatestTimestamp = _pendingTimestamp;
-        _hasPendingResult = false;
+        _waiting = false;
+        _detector.Read(Latest, _box);
+        _depth?.Read(Latest, _box);   // 거울로 뒤집기 전 (원본 좌표)에 읽어야 함
+        Latest.Width = Camera.Width;
+        Latest.Height = Camera.Height;
+        Latest.Timestamp = _boxTimestamp;
+        MirrorX(Latest);
+        float shoulderScore = (Latest.Scores[BodyJoint.LeftShoulder] + Latest.Scores[BodyJoint.RightShoulder]) * 0.5f;
+        Latest.HasPerson = shoulderScore >= MinShoulderScore;
+
+        Catalog.Evaluate(Latest);
       }
 
-      bool mirrored = Source?.isFrontFacing == true;
-      if (Source != null && Source.textureWidth > 0) Catalog.ScreenAspect = Source.textureHeight / (float)Source.textureWidth;
-      Catalog.Evaluate(_publishedResult, LatestTimestamp, mirrored);
-      LogArmPose(_publishedResult, LatestTimestamp, mirrored);
-      ResultReceived?.Invoke(_publishedResult, LatestTimestamp);
+      // 2) 웹캠 새 화면이 왔으면 모델에 맡기기
+      if (!Camera.HasNewFrame) return;
+      _box = NextBox();
+      _boxTimestamp = NowMs();
+      _detector.Run(Camera.Texture, _box);
+      _depth?.Run(_detector.Crop);
+      _waiting = true;
     }
 
-    [System.Diagnostics.Conditional("UNITY_EDITOR"), System.Diagnostics.Conditional("DEVELOPMENT_BUILD")]
-    private void LogArmPose(PoseLandmarkerResult result, long timestamp, bool mirrored)
+    // 웹캠 원본은 카메라가 보는 그대로라, 좌우를 뒤집어서 거울처럼 만든다
+    private static void MirrorX(PoseFrame frame)
     {
-      if (!_debugPose || (_lastDebugTimestamp >= 0 && timestamp - _lastDebugTimestamp < ArmLogIntervalMs))
-        return;
-
-      var poses = result.poseWorldLandmarks;
-      if (poses == null || poses.Count == 0) return;
-
-      var joints = poses[0].landmarks;
-      int leftOffset = mirrored ? 1 : 0;
-      var left = DescribeArm(joints, leftOffset);
-      var right = DescribeArm(joints, 1 - leftOffset);
-      if (left == null && right == null) return;
-
-      _lastDebugTimestamp = timestamp;
-      Debug.Log($"[Pose / Arm Joints] 왼팔 {left ?? "감지 안 됨"} | 오른팔 {right ?? "감지 안 됨"}", this);
+      for (int i = 0; i < BodyJoint.Count; i++)
+        frame.Points[i].x = frame.Width - frame.Points[i].x;
     }
 
-    private static string DescribeArm(List<Landmark> joints, int offset)
+    // 다음에 잘라낼 상자: 지난 결과의 관절을 감싸는 상자를 조금 넓힌 것. 사람을 놓쳤으면 화면 가운데.
+    private Rect NextBox()
     {
-      if (!PoseCatalog.TryGetPoint(joints, 11 + offset, out var shoulder) ||
-          !PoseCatalog.TryGetPoint(joints, 13 + offset, out var elbow) ||
-          !PoseCatalog.TryGetPoint(joints, 15 + offset, out var wrist))
-        return null;
+      float width = Camera.Width, height = Camera.Height;
+      float aspect = RtmPoseModel.InputWidth / (float)RtmPoseModel.InputHeight;
 
-      var upperArm = shoulder - elbow;
-      var forearm = wrist - elbow;
-      if (upperArm.sqrMagnitude < 0.000001f || forearm.sqrMagnitude < 0.000001f) return null;
+      if (!Latest.HasPerson)
+      {
+        float h = height * FirstBoxHeight;
+        return Centered(new Vector2(width * 0.5f, height * 0.5f), h * aspect, h);
+      }
 
-      float angle = Vector3.Angle(upperArm, forearm);
-      return $"어깨={shoulder.ToString("F3")}, 팔꿈치={elbow.ToString("F3")}, 손목={wrist.ToString("F3")}, 각도={angle:F1}°";
+      Vector2 min = new Vector2(float.MaxValue, float.MaxValue);
+      Vector2 max = new Vector2(float.MinValue, float.MinValue);
+      for (int i = 0; i < BodyJoint.Count; i++)
+      {
+        if (!Latest.IsVisible(i)) continue;
+        var p = new Vector2(width - Latest.Points[i].x, Latest.Points[i].y);   // 거울 좌표 → 웹캠 원본 좌표
+        min = Vector2.Min(min, p);
+        max = Vector2.Max(max, p);
+      }
+
+      float boxWidth = (max.x - min.x) * BoxPadding;
+      float boxHeight = (max.y - min.y) * BoxPadding;
+      if (boxWidth > boxHeight * aspect) boxHeight = boxWidth / aspect;   // 모델 입력 비율(3:4)에 맞추기
+      else boxWidth = boxHeight * aspect;
+      return Centered((min + max) * 0.5f, boxWidth, boxHeight);
     }
+
+    private static Rect Centered(Vector2 center, float width, float height)
+      => new Rect(center.x - width * 0.5f, center.y - height * 0.5f, width, height);
   }
 }

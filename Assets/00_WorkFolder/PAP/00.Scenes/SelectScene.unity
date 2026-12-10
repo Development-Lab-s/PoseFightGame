@@ -3094,13 +3094,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 551db025e3ec45d40b829d7a43e655e9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Mori.PoseDetection.PoseDetectionRunner
-  _bootstrapPrefab: {fileID: 968918444066301895, guid: 1146a9de09159a948b683e94fb3d3c95, type: 3}
-  _model: 0
-  _numPoses: 1
-  _minDetectionConfidence: 0.5
-  _minPresenceConfidence: 0.5
-  _minTrackingConfidence: 0.5
-  _debugPose: 0
+  _model: {fileID: 5022602860645237092, guid: 5e5083af823cc6546b2ae08517082a5d, type: 3}
+  _depthModel: {fileID: 5022602860645237092, guid: 7af410acbe1277c4c849f5c05bb21bce, type: 3}
 --- !u!4 &478920802
 Transform:
   m_ObjectHideFlags: 0

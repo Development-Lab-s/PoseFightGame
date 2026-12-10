@@ -1,107 +1,61 @@
-using Mediapipe.Unity;
 using UnityEngine;
-using Screen = Mediapipe.Unity.Screen;
+using UnityEngine.UI;
 
 namespace Mori.PoseDetection
 {
-  /// <summary>Displays the camera texture independently of pose detection.</summary>
+  // 웹캠 화면을 RawImage에 거울처럼 보여 주고, 피하기 기준선(왼쪽·오른쪽 슬립, 덕)을 표시한다.
   public class CameraPreviewView : MonoBehaviour
   {
     [SerializeField] private PoseDetectionRunner _runner;
-    [SerializeField] private Screen _screen;
-    [SerializeField] private UnityEngine.UI.RawImage _image;
+    [SerializeField] private RawImage _image;
+    [SerializeField] private AspectRatioFitter _fitter;   // 웹캠 비율에 맞춰 크기 조절
+    [SerializeField] private RectTransform _leftSlipGuide;
+    [SerializeField] private RectTransform _rightSlipGuide;
+    [SerializeField] private RectTransform _duckGuide;
 
-    internal static readonly Color SlipGuideColor = new Color(0f, 0.85f, 1f, 0.9f);
-    private static readonly Color DuckGuideColor = new Color(1f, 0.65f, 0.1f, 0.9f);
-    private RectTransform _leftSlipGuide;
-    private RectTransform _rightSlipGuide;
-    private RectTransform _duckGuide;
-    private bool _flipGuideX;
-    private bool _invertGuideY;
-
-    private void OnEnable()
-    {
-      if (_image != null) _image.enabled = true;
-      if (_runner == null) return;
-      _runner.SourceReady += Initialize;
-      _runner.SourceStopped += Clear;
-      if (_runner.Source != null && _runner.Source.isPrepared) Initialize(_runner.Source);
-    }
-
-    private void OnDisable()
-    {
-      if (_runner != null)
-      {
-        _runner.SourceReady -= Initialize;
-        _runner.SourceStopped -= Clear;
-      }
-      if (_image != null) _image.enabled = false;
-      HideGuides();
-    }
-
-    private void Initialize(ImageSource source)
-    {
-      if (_screen != null) _screen.Initialize(source);
-      if (_image == null) return;
-
-      var transformOptions = source.GetTransformationOptions();
-      _flipGuideX = transformOptions.flipHorizontally != (_image.uvRect.width < 0f);
-      _invertGuideY = transformOptions.flipVertically != (_image.uvRect.height < 0f);
-      if (_leftSlipGuide == null) _leftSlipGuide = CreateGuide("LeftSlipGuide", SlipGuideColor, vertical: true);
-      if (_rightSlipGuide == null) _rightSlipGuide = CreateGuide("RightSlipGuide", SlipGuideColor, vertical: true);
-      if (_duckGuide == null) _duckGuide = CreateGuide("DuckGuide", DuckGuideColor, vertical: false);
-    }
-
-    private void Clear()
-    {
-      if (_image != null) _image.texture = null;
-      HideGuides();
-    }
+    internal static readonly Color SlipGuideColor = new Color(0f, 0.85f, 1f, 0.9f);   // TimelinePoseCue도 같은 색을 씀
 
     private void LateUpdate()
     {
-      if (_image == null || !_image.isActiveAndEnabled || _runner?.Source?.isPrepared != true ||
-          !_runner.Catalog.IsCalibrated)
+      WebCamFeed camera = _runner.Camera;
+      _image.enabled = camera.IsReady;
+      if (!camera.IsReady)
       {
-        HideGuides();
+        ShowGuides(false);
         return;
       }
 
-      var lines = _runner.Catalog.GuideLines;
-      SetGuide(_leftSlipGuide, _flipGuideX ? 1f - lines.y : lines.x, vertical: true);
-      SetGuide(_rightSlipGuide, _flipGuideX ? 1f - lines.x : lines.y, vertical: true);
-      SetGuide(_duckGuide, _invertGuideY ? 1f - lines.z : lines.z, vertical: false);
+      _image.texture = camera.Texture;
+      _image.uvRect = new Rect(1f, 0f, -1f, 1f);   // 좌우 뒤집기 = 거울
+      _fitter.aspectRatio = camera.Width / (float)camera.Height;
+
+      bool calibrated = _runner.Catalog.IsCalibrated;
+      ShowGuides(calibrated);
+      if (!calibrated) return;
+
+      Vector3 lines = _runner.Catalog.GuideLines;   // 0~1, 덕 선은 위에서부터
+      PlaceVertical(_leftSlipGuide, lines.x);
+      PlaceVertical(_rightSlipGuide, lines.y);
+      PlaceHorizontal(_duckGuide, 1f - lines.z);    // UI는 아래가 0
     }
 
-    private RectTransform CreateGuide(string name, Color color, bool vertical)
+    private void ShowGuides(bool show)
     {
-      var guide = new GameObject(name, typeof(RectTransform), typeof(UnityEngine.UI.Image));
-      guide.layer = _image.gameObject.layer;
-      guide.transform.SetParent(_image.rectTransform, false);
-      var line = guide.GetComponent<UnityEngine.UI.Image>();
-      line.color = color;
-      line.raycastTarget = false;
-      line.rectTransform.sizeDelta = vertical ? new Vector2(5f, 0f) : new Vector2(0f, 5f);
-      guide.SetActive(false);
-      return line.rectTransform;
+      _leftSlipGuide.gameObject.SetActive(show);
+      _rightSlipGuide.gameObject.SetActive(show);
+      _duckGuide.gameObject.SetActive(show);
     }
 
-    private static void SetGuide(RectTransform guide, float position, bool vertical)
+    private static void PlaceVertical(RectTransform guide, float x)
     {
-      if (guide == null) return;
-      bool visible = position > 0f && position < 1f;
-      if (guide.gameObject.activeSelf != visible) guide.gameObject.SetActive(visible);
-      if (!visible) return;
-      guide.anchorMin = vertical ? new Vector2(position, 0f) : new Vector2(0f, position);
-      guide.anchorMax = vertical ? new Vector2(position, 1f) : new Vector2(1f, position);
-      guide.anchoredPosition = Vector2.zero;
+      guide.anchorMin = new Vector2(x, 0f);
+      guide.anchorMax = new Vector2(x, 1f);
     }
 
-    private void HideGuides()
+    private static void PlaceHorizontal(RectTransform guide, float y)
     {
-      if (_leftSlipGuide != null) _leftSlipGuide.gameObject.SetActive(false);
-      if (_rightSlipGuide != null) _rightSlipGuide.gameObject.SetActive(false);
-      if (_duckGuide != null) _duckGuide.gameObject.SetActive(false);
+      guide.anchorMin = new Vector2(0f, y);
+      guide.anchorMax = new Vector2(1f, y);
     }
   }
 }

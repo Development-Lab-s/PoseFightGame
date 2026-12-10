@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using Mediapipe.Tasks.Components.Containers;
 using Mori.PoseDetection;
 using UnityEngine;
 
@@ -16,6 +14,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         private const float DepthScale = 2.2f;
         private const float UpperArmLength = 0.3f;
         private const float ForearmLength = 0.3f;
+        private const float FistAhead = 0.2f;       // 주먹 중심 = 손목에서 아래팔 길이의 이 비율만큼 앞
         private const float MinVisibility = 0.2f;
         private const float DepthDeadZone = 1f;
         private const float LengthDecay = 0.999f;
@@ -30,7 +29,6 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         private sealed class Hand
         {
             public Transform Glove;
-            public bool IsRight;
             public bool Has;
             public Quaternion Rotation = Quaternion.identity;   // 이번 결과에서 읽은 방향
             public Quaternion Shown = Quaternion.identity;      // 필터를 거친 방향
@@ -45,18 +43,13 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         private long _lastTimestamp = -1;
         private float _lastResultTime;
 
-        private List<Landmark> _world;
-        private List<NormalizedLandmark> _screen;
-        private Vector3 _center;
-        private float _side;
+        private PoseFrame _frame;        // 거울 화면 기준 픽셀 (x 플레이어 오른쪽, y 아래)
         private Vector2 _screenCenter;   // 웹캠 화면에서 어깨 중앙
-        private float _screenRight;      // 웹캠 화면에서 플레이어 오른쪽 방향 (+1 / -1)
-        private float _aspect;
         private float _shoulderSeen;
 
         private void Awake()
         {
-            _hands = new[] { new Hand { Glove = leftGlove }, new Hand { Glove = rightGlove, IsRight = true } };
+            _hands = new[] { new Hand { Glove = leftGlove }, new Hand { Glove = rightGlove } };
         }
 
         private void LateUpdate()
@@ -108,77 +101,52 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
 
         private void ReadResult(float dt)
         {
-            var result = runner.LatestResult;
-            if (result.poseWorldLandmarks == null || result.poseWorldLandmarks.Count == 0) return;
-            if (result.poseLandmarks == null || result.poseLandmarks.Count == 0) return;
-            _world = result.poseWorldLandmarks[0].landmarks;
-            _screen = result.poseLandmarks[0].landmarks;
-            if (_world == null || _screen == null || _world.Count < 23 || _screen.Count < 23) return;
-            if (!Visible(11) || !Visible(12)) return;
+            _frame = runner.Latest;
+            if (!Visible(BodyJoint.LeftShoulder) || !Visible(BodyJoint.RightShoulder)) return;
+            _shoulderSeen = _frame.Distance(BodyJoint.LeftShoulder, BodyJoint.RightShoulder);
+            if (_shoulderSeen < 1f) return;
+            _screenCenter = (_frame.Points[BodyJoint.LeftShoulder] + _frame.Points[BodyJoint.RightShoulder]) * 0.5f;
 
-            int left = runner.Source != null && runner.Source.isFrontFacing ? 1 : 0;   // PoseCatalog와 같은 좌우 규칙
-            _center = (World(11) + World(12)) * 0.5f;
-            _side = Mathf.Sign(World(12 - left).x - World(11 + left).x);
-            _aspect = runner.Source != null && runner.Source.textureWidth > 0
-                ? runner.Source.textureHeight / (float)runner.Source.textureWidth : 9f / 16f;
-            _shoulderSeen = ScreenLength(11, 12);
-            if (_shoulderSeen < 0.01f) return;
-            _screenCenter = new Vector2(_screen[11].x + _screen[12].x, _screen[11].y + _screen[12].y) * 0.5f;
-            _screenRight = Mathf.Sign(_screen[12 - left].x - _screen[11 + left].x);
-
-            Read(_hands[0], left, dt);
-            Read(_hands[1], 1 - left, dt);
+            Read(_hands[0], BodyJoint.LeftShoulder, BodyJoint.LeftElbow, BodyJoint.LeftWrist, dt);
+            Read(_hands[1], BodyJoint.RightShoulder, BodyJoint.RightElbow, BodyJoint.RightWrist, dt);
         }
 
-        private void Read(Hand hand, int o, float dt)
+        private void Read(Hand hand, int shoulder, int elbow, int wrist, float dt)
         {
-            if (!Visible(15 + o)) return;   // 손을 놓치면 그 자리에 멈춤
-            Vector3 wrist = FirstPerson(15 + o);
+            if (!Visible(wrist)) return;   // 손을 놓치면 그 자리에 멈춤
+            bool hasElbow = Visible(elbow);
 
-            // 깊이: MediaPipe의 앞뒤 값은 부정확하다.
-            // → 웹캠 화면에서 팔이 가장 길게 보였던 길이 대비 지금 짧아 보이는 만큼 카메라 쪽으로 뻗었다고 계산
+            // 깊이: 웹캠은 앞뒤를 못 잰다.
+            // → 팔이 가장 길게 보였던 길이 대비 지금 짧아 보이는 만큼 카메라 쪽으로 뻗었다고 계산
             float tilt = -1f;   // 아래팔이 카메라 쪽으로 기운 정도 (0 = 화면과 나란히, 1 = 정면으로 찌름, -1 = 모름)
-            if (Visible(13 + o))
+            if (hasElbow)
             {
-                float upper = ScreenLength(11 + o, 13 + o) / _shoulderSeen;
-                float fore = ScreenLength(13 + o, 15 + o) / _shoulderSeen;
+                float upper = _frame.Distance(shoulder, elbow) / _shoulderSeen;
+                float fore = _frame.Distance(elbow, wrist) / _shoulderSeen;
                 hand.UpperSeen = Mathf.Max(hand.UpperSeen * LengthDecay, upper);
                 hand.ForeSeen = Mathf.Max(hand.ForeSeen * LengthDecay, fore);
                 tilt = Hidden(fore, hand.ForeSeen);
-                float depth = Hidden(upper, hand.UpperSeen) * UpperArmLength + tilt * ForearmLength;
-                hand.Depth = depth;   // 다듬기는 아래 One Euro 필터가 위치 전체에 한 번만
+                hand.Depth = Hidden(upper, hand.UpperSeen) * UpperArmLength + tilt * ForearmLength;   // 다듬기는 아래 One Euro 필터가 한 번만
+
+                // 방향: 화면에서 팔꿈치 → 손목 방향, 카메라 쪽으로 찌른 만큼 정면 쪽으로 눕힘
+                Vector2 onScreen = (OnCamera(wrist) - OnCamera(elbow)).normalized;
+                Vector3 forward = Vector3.Lerp(new Vector3(onScreen.x, onScreen.y, 0f), Vector3.forward, tilt);
+                Vector3 up = Mathf.Abs(forward.normalized.y) > 0.9f ? Vector3.back : Vector3.up;   // 위로 찌를 땐 기준 위쪽을 바꿈
+                if (forward.sqrMagnitude > 1e-6f) hand.Rotation = Quaternion.LookRotation(forward, up);
             }
 
-            // 방향: 앞 = 손목 → 주먹 (화면 방향은 손에서, 카메라 쪽 기울기는 아래팔에서)
-            //       손등/손바닥 = 화면에서 새끼 → 검지가 놓인 방향
-            if (Visible(17 + o) && Visible(19 + o))
-            {
-                Vector3 index = FirstPerson(19 + o);
-                Vector3 pinky = FirstPerson(17 + o);
-                Vector3 forward = (index + pinky) * 0.5f - wrist;
-                Vector3 onScreen = new Vector3(forward.x, forward.y, 0f).normalized;   // 화면에서 손이 가리키는 방향
-                if (tilt >= 0f) forward = Vector3.Lerp(onScreen, Vector3.forward, tilt); // 찌른 만큼 정면 쪽으로 눕힘
-                Vector3 across = new Vector3(index.x - pinky.x, index.y - pinky.y, 0f);
-                Vector3 palm = Vector3.Cross(forward, across) * (hand.IsRight ? 1f : -1f);
-                if (forward.sqrMagnitude > 1e-6f && palm.sqrMagnitude > 1e-6f)
-                    hand.Rotation = Quaternion.LookRotation(forward, -palm);
-            }
-
-            // 위치: 위아래·좌우는 웹캠 화면에 실제로 찍힌 손 위치 (월드 좌표보다 정확하고 덜 떨림), 앞뒤는 위에서 계산한 깊이
-            Vector2 onCamera = ScreenHand(o);
-            Vector3 position = ShoulderOffset + new Vector3(onCamera.x * PositionScale, onCamera.y * PositionScale, hand.Depth * DepthScale);
+            // 위치: 위아래·좌우는 웹캠 화면에 찍힌 주먹 위치, 앞뒤는 위에서 계산한 깊이
+            Vector2 fist = OnCamera(wrist);
+            if (hasElbow) fist += (fist - OnCamera(elbow)) * FistAhead;
+            Vector3 position = ShoulderOffset + new Vector3(fist.x * PositionScale, fist.y * PositionScale, hand.Depth * DepthScale);
             Filter(hand, position, dt);
         }
 
-        // 웹캠 화면에서 손 위치 (손목·검지·새끼 평균, 안 보이면 손목만) → 어깨 중앙 기준, 어깨너비 단위 (x 플레이어 오른쪽, y 위)
-        private Vector2 ScreenHand(int o)
+        // 웹캠 화면의 관절 위치 → 어깨 중앙 기준, 어깨너비 단위 (x 플레이어 오른쪽, y 위)
+        private Vector2 OnCamera(int joint)
         {
-            int wrist = 15 + o, pinky = 17 + o, index = 19 + o;
-            Vector2 point = new Vector2(_screen[wrist].x, _screen[wrist].y);
-            if (Visible(pinky) && Visible(index))
-                point = (point + new Vector2(_screen[pinky].x, _screen[pinky].y) + new Vector2(_screen[index].x, _screen[index].y)) / 3f;
-            Vector2 offset = point - _screenCenter;
-            return new Vector2(offset.x * _screenRight, -offset.y * _aspect) / _shoulderSeen;
+            Vector2 offset = _frame.Points[joint] - _screenCenter;
+            return new Vector2(offset.x, -offset.y) / _shoulderSeen;
         }
 
         // 가장 길게 보였던 길이 대비 지금 보이는 길이 → 카메라 쪽으로 기운 비율 (거의 다 보이면 0이라 가만히 있을 때 안 떨림)
@@ -189,23 +157,6 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
             return Mathf.Sqrt(1f - ratio * ratio);
         }
 
-        // 웹캠 화면에서 두 점 사이 길이 (세로는 화면 비율로 보정)
-        private float ScreenLength(int a, int b)
-        {
-            float dx = _screen[a].x - _screen[b].x;
-            float dy = (_screen[a].y - _screen[b].y) * _aspect;
-            return Mathf.Sqrt(dx * dx + dy * dy);
-        }
-
-        // MediaPipe 월드 좌표(x 화면 오른쪽, y 아래, z 멀어짐) → 1인칭(x 플레이어 오른쪽, y 위, z 앞), 어깨 중앙 기준
-        private Vector3 FirstPerson(int index)
-        {
-            Vector3 v = World(index) - _center;
-            return new Vector3(v.x * _side, -v.y, -v.z);
-        }
-
-        private Vector3 World(int index) => new Vector3(_world[index].x, _world[index].y, _world[index].z);
-
-        private bool Visible(int index) => (_world[index].visibility ?? 0f) >= MinVisibility;
+        private bool Visible(int joint) => _frame.IsVisible(joint, MinVisibility);
     }
 }
