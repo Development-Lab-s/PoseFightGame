@@ -1,4 +1,3 @@
-#if MEDIAPIPE_PRESENT
 using Mediapipe.Unity;
 using UnityEngine;
 using Screen = Mediapipe.Unity.Screen;
@@ -12,7 +11,7 @@ namespace Mori.PoseDetection
     [SerializeField] private Screen _screen;
     [SerializeField] private UnityEngine.UI.RawImage _image;
 
-    private static readonly Color SlipGuideColor = new Color(0f, 0.85f, 1f, 0.9f);
+    internal static readonly Color SlipGuideColor = new Color(0f, 0.85f, 1f, 0.9f);
     private static readonly Color DuckGuideColor = new Color(1f, 0.65f, 0.1f, 0.9f);
     private RectTransform _leftSlipGuide;
     private RectTransform _rightSlipGuide;
@@ -106,5 +105,3 @@ namespace Mori.PoseDetection
     }
   }
 }
-
-#endif

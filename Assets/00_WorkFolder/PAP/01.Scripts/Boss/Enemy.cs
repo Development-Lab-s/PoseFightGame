@@ -18,6 +18,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
 
         private Animator _animator;
         private EnemyAnimationTrigger _enemyAnimation;
+        private bool _patternAttack;   // 포즈 패턴 공격은 판정(MusicPlayer)이 데미지를 정한다
 
         private void OnDisable()
         {
@@ -36,19 +37,28 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
             if (attackWarning != null)
             {
                 attackWarning.PlayWarning();
-                ExecuteAttack();
+                _patternAttack = false;
+                ExecuteAttack(rhythmData.AnimationHash);
             }
         }
 
-        private void ExecuteAttack()
+        // 포즈 패턴 공격: 모션만 재생. 피했는지는 판정이 정하고, 맞으면 체력 이벤트로 피격 이펙트가 나온다
+        public void PlayPatternAttack(string stateName)
+        {
+            _patternAttack = true;
+            ExecuteAttack(Animator.StringToHash(stateName));
+        }
+
+        private void ExecuteAttack(int stateHash)
         {
             if (!isActiveAndEnabled) return;
             footwork.WindUp();
             rgbSplit.Tension();
-            _animator.CrossFade(rhythmData.AnimationHash,0.2f,0,0f);
+            _animator.CrossFade(stateHash,0.2f,0,0f);
+            _enemyAnimation.AnimationEventTrigger -= HandleOnTriggerEvent;
+            _enemyAnimation.AnimationEndTrigger -= HandleOnTriggerEnd;
             _enemyAnimation.AnimationEventTrigger += HandleOnTriggerEvent;
             _enemyAnimation.AnimationEndTrigger += HandleOnTriggerEnd;
-
         }
 
         private void HandleOnTriggerEnd()
@@ -63,6 +73,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
         private void HandleOnTriggerEvent()
         {
             footwork.Lunge();
+            if (_patternAttack) return;
             if (feedbackPlayer != null) feedbackPlayer.PlayFeedbacks();
             if (BattleSystem.Instance != null && rhythmData != null && healthCompo != null)
                 BattleSystem.Instance.Submit(rhythmData, healthCompo);

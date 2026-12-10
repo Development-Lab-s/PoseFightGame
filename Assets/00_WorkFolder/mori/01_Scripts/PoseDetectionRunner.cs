@@ -1,7 +1,8 @@
-#if MEDIAPIPE_PRESENT
 // Copyright (c) 2023 homuler. Derived from the MIT-licensed MediaPipe sample.
 using System;
 using System.Collections;
+using System.Collections.Generic;
+using Mediapipe.Tasks.Components.Containers;
 using Mediapipe.Tasks.Core;
 using Mediapipe.Tasks.Vision.PoseLandmarker;
 using Mediapipe.Unity;
@@ -15,12 +16,15 @@ namespace Mori.PoseDetection
   /// <summary>CPUAsync live-stream detection, independent of screen and drawing components.</summary>
   public class PoseDetectionRunner : BaseRunner
   {
+    private const long ArmLogIntervalMs = 500;
+
     public enum Model { Lite, Full, Heavy }
     [SerializeField] private Model _model = Model.Full;
     [SerializeField, Min(1)] private int _numPoses = 1;
     [SerializeField, Range(0, 1)] private float _minDetectionConfidence = 0.5f;
     [SerializeField, Range(0, 1)] private float _minPresenceConfidence = 0.5f;
     [SerializeField, Range(0, 1)] private float _minTrackingConfidence = 0.5f;
+    [SerializeField] private bool _debugPose;
 
     public event Action<ImageSource> SourceReady;
     public event Action SourceStopped;
@@ -44,6 +48,7 @@ namespace Mori.PoseDetection
     private TextureFramePool _frames;
     private Coroutine _routine;
     private long _lastSubmittedTimestamp = -1;
+    private long _lastDebugTimestamp = -1;
 
     public override void Play()
     {
@@ -86,6 +91,7 @@ namespace Mori.PoseDetection
       _pendingResult = default;
       _publishedResult = default;
       LatestTimestamp = -1;
+      _lastDebugTimestamp = -1;
       Catalog.Reset();
       if (source != null) SourceStopped?.Invoke();
     }
@@ -183,18 +189,42 @@ namespace Mori.PoseDetection
 
       bool mirrored = Source?.isFrontFacing == true;
       Catalog.Evaluate(_publishedResult, LatestTimestamp, mirrored);
+      LogArmPose(_publishedResult, LatestTimestamp, mirrored);
       ResultReceived?.Invoke(_publishedResult, LatestTimestamp);
+    }
+
+    [System.Diagnostics.Conditional("UNITY_EDITOR"), System.Diagnostics.Conditional("DEVELOPMENT_BUILD")]
+    private void LogArmPose(PoseLandmarkerResult result, long timestamp, bool mirrored)
+    {
+      if (!_debugPose || (_lastDebugTimestamp >= 0 && timestamp - _lastDebugTimestamp < ArmLogIntervalMs))
+        return;
+
+      var poses = result.poseWorldLandmarks;
+      if (poses == null || poses.Count == 0) return;
+
+      var joints = poses[0].landmarks;
+      int leftOffset = mirrored ? 1 : 0;
+      var left = DescribeArm(joints, leftOffset);
+      var right = DescribeArm(joints, 1 - leftOffset);
+      if (left == null && right == null) return;
+
+      _lastDebugTimestamp = timestamp;
+      Debug.Log($"[Pose / Arm Joints] 왼팔 {left ?? "감지 안 됨"} | 오른팔 {right ?? "감지 안 됨"}", this);
+    }
+
+    private static string DescribeArm(List<Landmark> joints, int offset)
+    {
+      if (!PoseCatalog.TryGetPoint(joints, 11 + offset, out var shoulder) ||
+          !PoseCatalog.TryGetPoint(joints, 13 + offset, out var elbow) ||
+          !PoseCatalog.TryGetPoint(joints, 15 + offset, out var wrist))
+        return null;
+
+      var upperArm = shoulder - elbow;
+      var forearm = wrist - elbow;
+      if (upperArm.sqrMagnitude < 0.000001f || forearm.sqrMagnitude < 0.000001f) return null;
+
+      float angle = Vector3.Angle(upperArm, forearm);
+      return $"어깨={shoulder.ToString("F3")}, 팔꿈치={elbow.ToString("F3")}, 손목={wrist.ToString("F3")}, 각도={angle:F1}°";
     }
   }
 }
-
-#else
-namespace Mori.PoseDetection
-{
-  public class PoseDetectionRunner : UnityEngine.MonoBehaviour
-  {
-    public PoseCatalog Catalog { get; } = new PoseCatalog();
-    internal double SecondsSinceFrame(long timestamp) => 0d;
-  }
-}
-#endif
