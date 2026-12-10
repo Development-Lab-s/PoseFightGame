@@ -5,6 +5,8 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
     public sealed class ShotCamera
     {
         private const float BobReference = .04f;
+        private const float BobBlend = .1f;
+        private const float PaceProbe = .02f;
 
         private readonly ShotPath _path = new();
         private readonly Camera _camera;
@@ -12,6 +14,9 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
         private Pose _from;
         private float _fromFov;
         private float _seed;
+        private float _lastTime;
+        private float _stepPhase;
+        private float _bob;
 
         public ShotCamera(Camera camera)
         {
@@ -29,17 +34,21 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
             _path.Build(shot.path);
             _from = new Pose(_view.position, _view.rotation);
             _fromFov = _camera.fieldOfView;
+            _lastTime = 0f;
         }
 
         public void Apply(ShowShot shot, float time)
         {
+            float dt = Mathf.Max(0f, time - _lastTime);
+            _lastTime = time;
             float progress = Mathf.Clamp01(shot.ease.Evaluate(Mathf.Clamp01(time / shot.duration)));
             _path.Evaluate(progress, out Vector3 position, out Quaternion rotation);
             if (shot.lookAt != null) rotation = LookAt(shot.lookAt.position, position, rotation);
 
             Anchor = position;
             float fov = Mathf.Lerp(shot.fov.x, shot.fov.y, progress);
-            if (shot.walkBob > 0f) WalkBob(shot, time, ref position, ref rotation);
+            if (shot.walkBob > 0f) WalkBob(shot, Pace(shot, time), dt, ref position, ref rotation);
+            else _bob = 0f;
             if (shot.handheld > 0f) rotation *= Handheld(shot.handheld);
             if (shot.transition == ShotTransition.Blend && time < shot.transitionTime)
             {
@@ -62,13 +71,22 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
             return Quaternion.Euler(pitch * amount, yaw * amount, roll * amount * .5f);
         }
 
-        private static void WalkBob(ShowShot shot, float time, ref Vector3 position, ref Quaternion rotation)
+        private void WalkBob(ShowShot shot, float pace, float dt, ref Vector3 position, ref Quaternion rotation)
         {
-            float phase = time * shot.stepsPerSecond * Mathf.PI;
-            float tilt = shot.walkBob / BobReference;
-            position += Vector3.up * (shot.walkBob * .5f * Mathf.Cos(2f * phase))
-                        + rotation * Vector3.right * (shot.walkBob * .6f * Mathf.Sin(phase));
-            rotation *= Quaternion.Euler(.35f * tilt * Mathf.Cos(2f * phase), 0f, .5f * tilt * Mathf.Sin(phase));
+            _bob = Mathf.MoveTowards(_bob, shot.walkBob * pace, dt * BobBlend);
+            _stepPhase += dt * shot.stepsPerSecond * Mathf.PI * Mathf.Lerp(.4f, 1f, pace);
+            float tilt = _bob / BobReference;
+            position += Vector3.up * (_bob * .5f * Mathf.Cos(2f * _stepPhase))
+                        + rotation * Vector3.right * (_bob * .6f * Mathf.Sin(_stepPhase));
+            rotation *= Quaternion.Euler(.35f * tilt * Mathf.Cos(2f * _stepPhase), 0f, .5f * tilt * Mathf.Sin(_stepPhase));
+        }
+
+        private static float Pace(ShowShot shot, float time)
+        {
+            float rate = Mathf.Clamp01(time / shot.duration);
+            float from = Mathf.Max(0f, rate - PaceProbe);
+            float to = Mathf.Min(1f, rate + PaceProbe);
+            return Mathf.Clamp01((shot.ease.Evaluate(to) - shot.ease.Evaluate(from)) / (to - from));
         }
 
         private static Quaternion LookAt(Vector3 target, Vector3 position, Quaternion fallback)

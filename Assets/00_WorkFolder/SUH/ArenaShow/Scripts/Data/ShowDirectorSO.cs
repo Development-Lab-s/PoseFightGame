@@ -13,7 +13,6 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts.Data
         [field: SerializeField] public float followSpotHeight { get; private set; } = 15f;
         [field: SerializeField] public float followSpotBack { get; private set; } = 5f;
         [field: SerializeField] public float followSpotTargetIntensity { get; private set; } = .4f;
-        [field: SerializeField] public float eyeHeight { get; private set; } = 1.75f;
         [field: SerializeField] public float ambientFlashRate { get; private set; } = 1.5f;
         [field: SerializeField] public float letterboxOutTime { get; private set; } = .9f;
         [field: SerializeField] public float dipBlackHold { get; private set; } = .35f;

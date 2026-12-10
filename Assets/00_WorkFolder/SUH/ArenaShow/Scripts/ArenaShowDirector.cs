@@ -17,6 +17,7 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
         private const int GizmoSteps = 40;
 
         [SerializeField] private ShowDirectorSO data;
+        [SerializeField] private BoxerHeightSO heights;
         [SerializeField] private Camera targetCamera;
         [SerializeField] private ShowOverlay overlay;
         [SerializeField] private CrowdCameraFlashes crowdFlashes;
@@ -210,7 +211,7 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
             forward = forward.sqrMagnitude < 1e-4f ? Vector3.forward : forward.normalized;
             Vector3 feet = shot.followSpotTarget != null
                 ? shot.followSpotTarget.position
-                : _camera.Anchor - Vector3.up * data.eyeHeight + forward * SpotLead;
+                : _camera.Anchor - Vector3.up * heights.PlayerEye + forward * SpotLead;
             Vector3 lamp = feet - forward * data.followSpotBack + Vector3.up * data.followSpotHeight;
             followSpot.transform.SetPositionAndRotation(lamp, Quaternion.LookRotation(feet - lamp));
         }
@@ -266,8 +267,12 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
 
         private void SetShowObjects(bool showing)
         {
-            foreach (GameObject hidden in hideDuringShow) hidden.SetActive(!showing);
-            foreach (Behaviour paused in disableDuringShow) paused.enabled = !showing;
+            if (hideDuringShow != null)
+                foreach (GameObject hidden in hideDuringShow)
+                    if (hidden != null) hidden.SetActive(!showing);
+            if (disableDuringShow != null)
+                foreach (Behaviour paused in disableDuringShow)
+                    if (paused != null) paused.enabled = !showing;
         }
 
         private void CollectActors(UnityEventBase action)
