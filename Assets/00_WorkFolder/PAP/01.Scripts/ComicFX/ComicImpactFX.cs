@@ -1,4 +1,5 @@
 using MoreMountains.Feedbacks;
+using Mori.PoseDetection;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -14,6 +15,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.ComicFX
         [SerializeField] private RgbSplitDirector rgbSplit;
         [SerializeField] private MMF_Player[] strikeFeedbacks; // bad, good, perfect
         [SerializeField] private MMF_Player hitFeedback;
+        [SerializeField] private MMF_Player[] dodgeFeedbacks; // duck, slip left, slip right
 
         private const int WeakAmount = 1;
         private const int PerfectAmount = 7;
@@ -49,6 +51,8 @@ namespace _00_WorkFolder.PAP._01.Scripts.ComicFX
                 rgbSplit.Hit();
                 PlayHit(3);
             }
+            if (keyboard.jKey.wasPressedThisFrame)
+                PlayDodge(new[] { PoseAction.Duck, PoseAction.LeftSlip, PoseAction.RightSlip }[_testStep++ % 3]);
         }
 
         private void OnHealthChanged(int current, int max)
@@ -65,5 +69,11 @@ namespace _00_WorkFolder.PAP._01.Scripts.ComicFX
         }
 
         public void PlayHit(int damageTaken) => hitFeedback.PlayFeedbacks();
+
+        public void PlayDodge(PoseAction dodge)
+        {
+            int index = dodge == PoseAction.LeftSlip ? 1 : dodge == PoseAction.RightSlip ? 2 : 0;
+            dodgeFeedbacks[index].PlayFeedbacks();
+        }
     }
 }

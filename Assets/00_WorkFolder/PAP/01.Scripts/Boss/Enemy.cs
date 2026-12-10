@@ -42,7 +42,6 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
             }
         }
 
-        // 포즈 패턴 공격: 모션만 재생. 피했는지는 판정이 정하고, 맞으면 체력 이벤트로 피격 이펙트가 나온다
         public void PlayPatternAttack(string stateName)
         {
             _patternAttack = true;
