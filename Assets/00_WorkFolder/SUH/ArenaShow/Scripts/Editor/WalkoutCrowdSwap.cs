@@ -32,6 +32,9 @@ namespace PoseFight.ArenaShow.EditorTools
         /// <summary>통로 중심선에서 좌우 몇 m 안의 좌석을 3D 로 바꿀지.</summary>
         const float HalfWidth = 7.5f;
 
+        /// <summary>통로 중심선에서 이 거리(m) 안은 걷는 길. 좌석이 있어도 3D 관중을 세우지 않는다 (카메라 코앞을 막음).</summary>
+        const float AisleClear = 2f;
+
         // 통로 중심선 (xz): 입장 게이트 → 링 중심. 씬에 WalkoutGate 가 있으면 그 위치를 쓴다.
         static readonly Vector3 DefaultGatePos = new Vector3(0f, 14.9f, -84f);
         // 게이트 정면 구조물 (ArenaShowBuilder.BuildGate: 반폭 4.4, 앞면 로컬 z +1.3) + 여유
@@ -114,6 +117,11 @@ namespace PoseFight.ArenaShow.EditorTools
                     var mpXZ = new Vector2(mp.x, mp.z);
                     if (DistanceToAisles(mpXZ, aisles) > HalfWidth) continue;
                     if (InsideGateFacade(mp, aisles)) continue;
+                    if (DistanceToAisles(mpXZ, aisles) < AisleClear)
+                    {
+                        removed.Add(c);
+                        continue;
+                    }
 
                     removed.Add(c);
                     spawn.Add(seat);
