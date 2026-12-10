@@ -63,7 +63,11 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         {
             if (IsDodge(pattern))
             {
-                if (grade == MusicPlayer.TimingGrade.Miss) health.TakeEnemyDamage(MissDamage);
+                if (grade == MusicPlayer.TimingGrade.Miss)
+                {
+                    enemy.PlayPatternAttack("JAB");
+                    health.TakeEnemyDamage(MissDamage);
+                }
                 else comic.PlayDodge(action);
                 return;
             }
