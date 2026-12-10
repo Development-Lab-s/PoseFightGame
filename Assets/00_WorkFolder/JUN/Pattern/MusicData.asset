@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9fe886424ef8416fa06aa3526ba295a1, type: 3}
   m_Name: MusicData
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.MusicData
-  _timeline: {fileID: 0}
+  _timeline: {fileID: 11400000, guid: 4cc5b8af83d70bb49b70bc80a1e16a41, type: 2}
   _bpm: 100
   _firstBeatOffset: 0

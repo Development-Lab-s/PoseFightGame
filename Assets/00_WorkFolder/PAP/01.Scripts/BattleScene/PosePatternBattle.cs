@@ -7,22 +7,24 @@ using UnityEngine.Timeline;
 
 namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
 {
+    // 포즈 패턴을 배틀에 연결한다.
+    // - 피하기(덕/슬립) 마커: 타격 시점보다 조금 먼저 적 공격 모션 재생, 못 피하면(Miss) 플레이어가 맞음
+    // - 펀치 마커: PERFECT/GOOD이면 적에게 데미지
     public sealed class PosePatternBattle : MonoBehaviour
     {
         [SerializeField] private MusicPlayer music;
         [SerializeField] private PlayableDirector director;
-        [SerializeField] private Boss.Enemy enemy; 
-        [SerializeField] private HealthSystem health;
+        [SerializeField] private Boss.Enemy enemy;
         [SerializeField] private PoseDetectionRunner runner;
-        [SerializeField] private GameObject calibrationPrompt;  
+        [SerializeField] private GameObject calibrationPrompt;
+        [SerializeField] private ComicFX.ComicImpactFX comic;
 
-        private const float ImpactLead = 0.4f; 
-        private const int PerfectGain = 7;
-        private const int GoodGain = 3;
-        private const int MissDamage = 3;
+        private const float ImpactLead = 0.4f;  
+        private const int PerfectStrike = 7;   // 타격 이펙트 세기 (ComicImpactFX.PlayStrike: 7 이상 PERFECT, 그 아래 GOOD)
+        private const int GoodStrike = 3;
         private const PoseAction Dodges = PoseAction.Duck | PoseAction.LeftSlip | PoseAction.RightSlip;
 
-        private PatternMarker[] _attacks = new PatternMarker[0];
+        private PatternMarker[] _attacks = System.Array.Empty<PatternMarker>();
         private TimelineAsset _timeline;
         private int _next;
         private double _lastTime;
@@ -35,6 +37,8 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         public void StartBattle()
         {
             _started = true;
+            _next = 0;
+            _lastTime = 0.0;
             music.Play();
         }
 
@@ -45,24 +49,27 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
 
             if (director.state != PlayState.Playing) return;
             var timeline = director.playableAsset as TimelineAsset;
-            if (timeline != _timeline) Load(timeline);
-            if (director.time < _lastTime) _next = 0;   // 다시 재생
-            _lastTime = director.time;
+            if (timeline != _timeline) LoadAttacks(timeline);
 
-            while (_next < _attacks.Length && director.time >= _attacks[_next].time - ImpactLead)
+            double time = music.PlaybackTime;
+            if (time < _lastTime) _next = 0;
+            _lastTime = time;
+
+            while (_next < _attacks.Length && time >= _attacks[_next].time - ImpactLead)
             {
                 enemy.PlayPatternAttack(AttackFor(_attacks[_next].Pattern.RequiredPoses));
                 _next++;
             }
         }
 
-        private void Load(TimelineAsset timeline)
+        private void LoadAttacks(TimelineAsset timeline)
         {
             _timeline = timeline;
             _next = 0;
-            _attacks = timeline == null || timeline.markerTrack == null
-                ? new PatternMarker[0]
-                : timeline.markerTrack.GetMarkers().OfType<PatternMarker>()
+            var track = timeline == null ? null : timeline.markerTrack;
+            _attacks = track == null || track.muted
+                ? System.Array.Empty<PatternMarker>()
+                : track.GetMarkers().OfType<PatternMarker>()
                     .Where(marker => marker.Pattern != null && IsDodge(marker.Pattern))
                     .OrderBy(marker => marker.time)
                     .ToArray();
@@ -72,20 +79,25 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         {
             if (IsDodge(pattern))
             {
-                if (grade == MusicPlayer.TimingGrade.Miss) health.TakeEnemyDamage(MissDamage);
+                if (grade == MusicPlayer.TimingGrade.Miss)
+                {
+                    enemy.PlayPatternAttack("JAB");
+                    comic.PlayHit();
+                }
+                else comic.PlayDodge(action);
                 return;
             }
-            if (grade == MusicPlayer.TimingGrade.Perfect) health.TakeDamage(PerfectGain);
-            else if (grade == MusicPlayer.TimingGrade.Good) health.TakeDamage(GoodGain);
-        }
+            if (grade == MusicPlayer.TimingGrade.Miss) return;
+            comic.PlayStrike(grade == MusicPlayer.TimingGrade.Perfect ? PerfectStrike : GoodStrike);
+        }   // 점수는 BattleScore가 같은 판정 이벤트를 받아서 계산
 
         private static bool IsDodge(Pattern pattern) => (pattern.RequiredPoses & Dodges) != 0;
 
         private static string AttackFor(PoseAction pose) => pose switch
         {
-            PoseAction.Duck => "HOOK_R",      
-            PoseAction.LeftSlip => "CROSS",   
-            _ => "JAB",                        
+            PoseAction.Duck => "HOOK_R",
+            PoseAction.LeftSlip => "CROSS",
+            _ => "JAB",
         };
     }
 }
