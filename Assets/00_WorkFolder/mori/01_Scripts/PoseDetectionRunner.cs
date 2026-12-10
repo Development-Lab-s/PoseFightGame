@@ -188,7 +188,8 @@ namespace Mori.PoseDetection
       }
 
       bool mirrored = Source?.isFrontFacing == true;
-      Catalog.Evaluate(_publishedResult, LatestTimestamp, mirrored);
+      float imageAspectRatio = Source != null ? (float)Source.textureWidth / Mathf.Max(1, Source.textureHeight) : 1f;
+      Catalog.Evaluate(_publishedResult, LatestTimestamp, mirrored, imageAspectRatio);
       LogArmPose(_publishedResult, LatestTimestamp, mirrored);
       ResultReceived?.Invoke(_publishedResult, LatestTimestamp);
     }

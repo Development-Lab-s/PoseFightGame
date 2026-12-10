@@ -988,6 +988,7 @@ MonoBehaviour:
   _runner: {fileID: 1064799468}
   _screen: {fileID: 2020366215250113080}
   _annotations: {fileID: 7085584469488795758}
+  _settingsPanel: {fileID: 589593297}
 --- !u!1 &1508194376
 GameObject:
   m_ObjectHideFlags: 0

@@ -24,6 +24,7 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
     private readonly List<PatternMarker> _pending = new();
     private PlayableDirector _director;
     private bool _waitingForCalibration;
+    private bool _pausedForSettings;
     private double _lastPlaybackTime;
     private Vector3 _punchApproachStartScale;
     private PunchTimingRing _punchApproachRing;
@@ -84,6 +85,7 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
     {
         _pending.Clear();
         _waitingForCalibration = false;
+        _pausedForSettings = false;
         _director.Stop(); // Reset one-shot markers before replaying.
 
         var timeline = _musicData != null ? _musicData.Timeline : null;
@@ -132,6 +134,22 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
 
     private void Update()
     {
+        if (_poseRunner != null && _poseRunner.Catalog.IsSettingsOpen)
+        {
+            if (_director.state == PlayState.Playing)
+            {
+                _director.Pause();
+                _pausedForSettings = true;
+            }
+            return;
+        }
+
+        if (_pausedForSettings)
+        {
+            _pausedForSettings = false;
+            _director.Resume();
+        }
+
         if (_waitingForCalibration && _poseRunner != null && _poseRunner.Catalog.IsCalibrated)
             Play();
 
