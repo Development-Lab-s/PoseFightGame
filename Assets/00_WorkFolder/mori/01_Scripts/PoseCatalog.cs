@@ -32,14 +32,15 @@ namespace Mori.PoseDetection
       PoseAction.Duck, PoseAction.LeftSlip, PoseAction.RightSlip,
     };
 
-    // 판정 완화: 원래 값 대비 약 30% 작은 움직임도 인정 (괄호 안이 원래 값)
-    internal const float MinVisibility = 0.4f;               // (0.5)
-    internal const float PunchMinWristVisibility = 0.20f;    // (0.30)
-    internal const float PunchMinForwardReach = 0.18f;       // (0.25)
-    internal const float PunchMinForwardChange = 0.07f;      // (0.10)
-    internal const float PunchMinReachChange = 0.15f;        // (0.22)
-    internal const float PunchMinArmExtension = 0.75f;       // (0.85)
-    private const float PunchFallbackReach = 1.0f;           // (1.15)
+    // 판정 완화: 원래보다 작은 움직임도 인정 (괄호 안이 원래 값)
+    // 펀치는 가만히 있어도 잡히는 일이 있어서 원래 값 쪽으로 절반쯤 되돌림 (흐릿한 손목 떨림이 펀치로 잡히던 것 방지)
+    internal const float MinVisibility = 0.5f;               // (0.5) 원래대로
+    internal const float PunchMinWristVisibility = 0.30f;    // (0.30) 원래대로
+    internal const float PunchMinForwardReach = 0.22f;       // (0.25)
+    internal const float PunchMinForwardChange = 0.09f;      // (0.10)
+    internal const float PunchMinReachChange = 0.19f;        // (0.22)
+    internal const float PunchMinArmExtension = 0.80f;       // (0.85)
+    private const float PunchFallbackReach = 1.08f;          // (1.15)
     private const float PunchReturnRatio = 0.5f;             // 연타: 다음 펀치 전에 팔을 절반만 당겨도 됨 (원래: 시작 위치 + 0.08까지)
     internal const long PunchWindowMs = 450;                 // (350)
     private const long PunchCooldownMs = 120;                // (180)
@@ -47,15 +48,15 @@ namespace Mori.PoseDetection
     private const long ArmGestureMinDurationMs = 60;
     private const float UppercutStartHeight = -0.18f;        // (-0.24)
     private const float UppercutEndHeight = -0.12f;          // (-0.05)
-    private const float UppercutMinRise = 0.25f;             // (0.35)
-    private const float UppercutMinForearmRise = 0.08f;      // (0.12)
-    private const float UppercutMinForwardReach = 0.08f;     // (0.12)
-    private const float HookStartLateral = 0.12f;            // (0.08)
-    private const float HookEndLateral = 0.22f;              // (0.30)
-    private const float HookMinSweep = 0.22f;                // (0.32)
-    private const float HookMaxHeightChange = 0.30f;         // (0.22)
-    private const float HookMinForwardReach = 0.08f;         // (0.12)
-    private const float HookMaxElbowAngle = 155f;            // (140)
+    private const float UppercutMinRise = 0.30f;             // (0.35)
+    private const float UppercutMinForearmRise = 0.10f;      // (0.12)
+    private const float UppercutMinForwardReach = 0.10f;     // (0.12)
+    private const float HookStartLateral = 0.10f;            // (0.08)
+    private const float HookEndLateral = 0.26f;              // (0.30)
+    private const float HookMinSweep = 0.27f;                // (0.32)
+    private const float HookMaxHeightChange = 0.26f;         // (0.22)
+    private const float HookMinForwardReach = 0.10f;         // (0.12)
+    private const float HookMaxElbowAngle = 145f;            // (140)
     private const long CalibrationHoldMs = 1000;
     private const int CalibrationMinSamples = 8;
     private const float SlipEnter = 0.14f;                   // (0.20)
