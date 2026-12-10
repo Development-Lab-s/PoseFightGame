@@ -18,9 +18,14 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene
         [SerializeField] private MMF_Player swipeLeftFeedback;
         [SerializeField] private MMF_Player swipeRightFeedback;
         [SerializeField] private MMF_Player punchFeedback;
+        [SerializeField] private Transform stageBurst;               // 배틀씬 3D 타격 이펙트 복사본
+        [SerializeField] private MMF_Player stageBurstFeedback;      // 넘길 때 (Good 타격)
+        [SerializeField] private MMF_Player selectBurstFeedback;     // 고를 때 (Perfect 타격, 링 포함)
 
         private const string NextScene = "characterScene_toon";   // 입장 컷씬 → 배틀
-        private const float LoadDelay = 0.45f;                    // 주먹 이펙트를 보여주고 넘어가기까지
+        private const float LoadDelay = 0.6f;                     // 주먹 이펙트를 보여주고 넘어가기까지
+        private const float BurstHeight = 1.5f;                   // 스테이지 위 터지는 높이
+        private const float BurstScale = 3f;                      // 3D 타격 이펙트 크기
 
         private MapStage currentStage;
         private int currentIndex;
@@ -76,6 +81,16 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene
             if (_confirmed || mapStages.Count == 0) return;
             MoveStage(mapStages[(currentIndex + direction + mapStages.Count) % mapStages.Count]);
             (direction < 0 ? swipeLeftFeedback : swipeRightFeedback)?.PlayFeedbacks();
+            PlayBurst(stageBurstFeedback);
+        }
+
+        // 지금 스테이지 위에서 3D 타격 이펙트 터뜨리기
+        private void PlayBurst(MMF_Player burst)
+        {
+            if (stageBurst == null || burst == null) return;
+            stageBurst.position = currentStage.transform.position + Vector3.up * BurstHeight;
+            stageBurst.localScale = Vector3.one * BurstScale;
+            burst.PlayFeedbacks();
         }
 
         // 주먹 지르기: 지금 스테이지로 결정
@@ -84,6 +99,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene
             if (_confirmed || currentStage == null) return;
             _confirmed = true;
             punchFeedback?.PlayFeedbacks();
+            PlayBurst(selectBurstFeedback);
             DOVirtual.DelayedCall(LoadDelay, () => SceneManager.LoadScene(NextScene)).SetLink(gameObject);
         }
     }
