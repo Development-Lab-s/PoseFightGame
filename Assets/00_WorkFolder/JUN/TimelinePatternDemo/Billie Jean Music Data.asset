@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Billie Jean Music Data
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.MusicData
   _timeline: {fileID: 11400000, guid: eadc607cff7141a41bdd20ffac662a83, type: 2}
-  _bpm: 117
-  _firstBeatOffset: 0
+  _bpm: 116.75
+  _firstBeatOffset: 0.31
   _loop: 0
