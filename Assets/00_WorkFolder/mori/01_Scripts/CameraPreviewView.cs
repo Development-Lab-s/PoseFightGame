@@ -3,58 +3,36 @@ using UnityEngine.UI;
 
 namespace Mori.PoseDetection
 {
-  // 웹캠 화면을 RawImage에 거울처럼 보여 주고, 피하기 기준선(왼쪽·오른쪽 슬립, 덕)을 표시한다.
+  // 웹캠 화면 거울로 보여주고 피하기 기준선 표시
   public class CameraPreviewView : MonoBehaviour
   {
     [SerializeField] private PoseDetectionRunner _runner;
     [SerializeField] private RawImage _image;
-    [SerializeField] private AspectRatioFitter _fitter;   // 웹캠 비율에 맞춰 크기 조절
+    [SerializeField] private AspectRatioFitter _fitter;
     [SerializeField] private RectTransform _leftSlipGuide;
     [SerializeField] private RectTransform _rightSlipGuide;
     [SerializeField] private RectTransform _duckGuide;
 
-
-    private void LateUpdate()
+    void LateUpdate()
     {
-      WebCamFeed camera = _runner.Camera;
-      _image.enabled = camera.IsReady;
-      if (!camera.IsReady)
-      {
-        ShowGuides(false);
-        return;
-      }
-
-      _image.texture = camera.Texture;
-      _image.uvRect = new Rect(1f, 0f, -1f, 1f);   // 좌우 뒤집기 = 거울
-      _fitter.aspectRatio = camera.Width / (float)camera.Height;
+      WebCamTexture cam = _runner.Cam;
+      _image.texture = cam;
+      _image.uvRect = new Rect(1f, 0f, -1f, 1f);   // 좌우 뒤집기
+      _fitter.aspectRatio = (float)cam.width / cam.height;
 
       bool calibrated = _runner.Catalog.IsCalibrated;
-      ShowGuides(calibrated);
+      _leftSlipGuide.gameObject.SetActive(calibrated);
+      _rightSlipGuide.gameObject.SetActive(calibrated);
+      _duckGuide.gameObject.SetActive(calibrated);
       if (!calibrated) return;
 
-      Vector3 lines = _runner.Catalog.GuideLines;   // 0~1, 덕 선은 위에서부터
-      PlaceVertical(_leftSlipGuide, lines.x);
-      PlaceVertical(_rightSlipGuide, lines.y);
-      PlaceHorizontal(_duckGuide, 1f - lines.z);    // UI는 아래가 0
-    }
-
-    private void ShowGuides(bool show)
-    {
-      _leftSlipGuide.gameObject.SetActive(show);
-      _rightSlipGuide.gameObject.SetActive(show);
-      _duckGuide.gameObject.SetActive(show);
-    }
-
-    private static void PlaceVertical(RectTransform guide, float x)
-    {
-      guide.anchorMin = new Vector2(x, 0f);
-      guide.anchorMax = new Vector2(x, 1f);
-    }
-
-    private static void PlaceHorizontal(RectTransform guide, float y)
-    {
-      guide.anchorMin = new Vector2(0f, y);
-      guide.anchorMax = new Vector2(1f, y);
+      Vector3 lines = _runner.Catalog.GuideLines;
+      _leftSlipGuide.anchorMin = new Vector2(lines.x, 0f);
+      _leftSlipGuide.anchorMax = new Vector2(lines.x, 1f);
+      _rightSlipGuide.anchorMin = new Vector2(lines.y, 0f);
+      _rightSlipGuide.anchorMax = new Vector2(lines.y, 1f);
+      _duckGuide.anchorMin = new Vector2(0f, 1f - lines.z);   // UI는 아래가 0
+      _duckGuide.anchorMax = new Vector2(1f, 1f - lines.z);
     }
   }
 }

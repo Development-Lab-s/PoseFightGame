@@ -55,11 +55,11 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         private void LateUpdate()
         {
             if (runner == null) return;
-            if (runner.LatestTimestamp != _lastTimestamp)
+            if (runner.Latest.Timestamp != _lastTimestamp)
             {
                 // 결과 사이 시간은 웹캠 프레임 타임스탬프로 (피하기 슬로우 모션과 상관없는 실제 시간)
-                float dt = _lastTimestamp < 0 ? 1f / 30f : (runner.LatestTimestamp - _lastTimestamp) / 1000f;
-                _lastTimestamp = runner.LatestTimestamp;
+                float dt = _lastTimestamp < 0 ? 1f / 30f : (runner.Latest.Timestamp - _lastTimestamp) / 1000f;
+                _lastTimestamp = runner.Latest.Timestamp;
                 _lastResultTime = Time.unscaledTime;
                 ReadResult(dt);
             }

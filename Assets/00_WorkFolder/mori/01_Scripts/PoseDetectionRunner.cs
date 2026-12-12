@@ -3,99 +3,72 @@ using UnityEngine;
 
 namespace Mori.PoseDetection
 {
-  // 포즈 인식 전체를 매 프레임 이어 주는 컴포넌트.
-  //   1. WebCamFeed   : 웹캠 화면 받기
-  //   2. RtmPoseModel : 사람 상자를 잘라서 관절 17개 찾기 (GPU)
-  //   3. PoseCatalog  : 관절 움직임으로 잽/훅/어퍼/피하기 판정 → PoseRecognized 이벤트
-  // GPU를 기다리지 않도록, 이번 프레임에 맡긴 결과는 다음 프레임에 가져온다.
+  // 웹캠 -> RTMPose -> PoseCatalog 판정까지 매 프레임 돌림
+  // GPU 기다리면 느려서 이번 프레임에 넣은 건 다음 프레임에 꺼냄
   public class PoseDetectionRunner : MonoBehaviour
   {
-    [SerializeField] private ModelAsset _model;        // 02_Models/rtmpose-m_body7_256x192.onnx
-    [SerializeField] private ModelAsset _depthModel;   // 02_Models/depth-anything-v2-small.onnx (비워 두면 깊이 없이 동작)
+    [SerializeField] private ModelAsset _model;   // 02_Models/rtmpose-m_body7_256x192.onnx
 
-    private const float BoxPadding = 1.25f;       // 지난 결과의 관절 상자를 이만큼 넓혀서 자른다 (RTMPose 기본값)
-    private const float FirstBoxHeight = 1f;      // 사람을 놓쳤을 땐 화면 가운데를 (세로 높이 × 이 값) 크기로 자른다
-    private const float MinShoulderScore = 0.3f;  // 두 어깨 점수 평균이 이보다 낮으면 사람을 놓친 것
+    const float BoxPadding = 1.25f;   // 지난번 관절 상자보다 이만큼 넓게 자름
 
     public PoseFrame Latest { get; } = new PoseFrame();
-    public long LatestTimestamp => Latest.Timestamp;
-    public WebCamFeed Camera { get; } = new WebCamFeed();
     public PoseCatalog Catalog { get; } = new PoseCatalog();
+    public WebCamTexture Cam { get; private set; }
 
-    private RtmPoseModel _detector;
-    private DepthModel _depth;
-    private bool _waiting;     // 모델이 GPU에서 도는 중
-    private Rect _box;         // 모델에 넣은 상자 (웹캠 원본 픽셀)
-    private long _boxTimestamp;
+    RtmPoseModel _pose;
+    bool _waiting;
+    Rect _box;
+    long _boxTime;
 
-    private static long NowMs() => (long)(Time.realtimeSinceStartupAsDouble * 1000.0);
-
-    private void OnEnable()
+    void Start()
     {
-      _detector = new RtmPoseModel(_model);
-      if (_depthModel != null) _depth = new DepthModel(_depthModel);
-      Camera.Start();
+      _pose = new RtmPoseModel(_model);
+      Cam = new WebCamTexture(1280, 720, 60);   // 60fps 되는 캠이면 빠른 펀치가 덜 번짐
+      Cam.Play();
     }
 
-    private void OnDisable()
+    void OnDestroy()
     {
-      Camera.Stop();
-      _detector?.Dispose();
-      _depth?.Dispose();
-      _detector = null;
-      _depth = null;
-      _waiting = false;
-      Latest.HasPerson = false;
-      Latest.Timestamp = -1;
-      Catalog.Reset();
+      Cam.Stop();
+      _pose.Dispose();
     }
 
-    private void Update()
+    void Update()
     {
-      if (_detector == null) return;
-
-      // 1) 지난 프레임에 맡긴 결과 받기
       if (_waiting)
       {
         _waiting = false;
-        _detector.Read(Latest, _box);
-        _depth?.Read(Latest, _box);   // 거울로 뒤집기 전 (원본 좌표)에 읽어야 함
-        Latest.Width = Camera.Width;
-        Latest.Height = Camera.Height;
-        Latest.Timestamp = _boxTimestamp;
-        MirrorX(Latest);
-        float shoulderScore = (Latest.Scores[BodyJoint.LeftShoulder] + Latest.Scores[BodyJoint.RightShoulder]) * 0.5f;
-        Latest.HasPerson = shoulderScore >= MinShoulderScore;
+        _pose.Read(Latest, _box);
+        Latest.Width = Cam.width;
+        Latest.Height = Cam.height;
+        Latest.Timestamp = _boxTime;
+
+        // 웹캠은 카메라가 본 그대로라 좌우 뒤집어서 거울로
+        for (int i = 0; i < BodyJoint.Count; i++)
+          Latest.Points[i].x = Cam.width - Latest.Points[i].x;
+
+        float shoulderScore = (Latest.Scores[BodyJoint.LeftShoulder] + Latest.Scores[BodyJoint.RightShoulder]) / 2f;
+        Latest.HasPerson = shoulderScore >= 0.3f;
 
         Catalog.Evaluate(Latest);
       }
 
-      // 2) 웹캠 새 화면이 왔으면 모델에 맡기기
-      if (!Camera.HasNewFrame) return;
+      // 처음 몇 프레임은 16x16으로 나옴
+      if (!Cam.didUpdateThisFrame || Cam.width <= 16) return;
       _box = NextBox();
-      _boxTimestamp = NowMs();
-      _detector.Run(Camera.Texture, _box);
-      _depth?.Run(_detector.Crop);
+      _boxTime = (long)(Time.realtimeSinceStartupAsDouble * 1000);
+      _pose.Run(Cam, _box);
       _waiting = true;
     }
 
-    // 웹캠 원본은 카메라가 보는 그대로라, 좌우를 뒤집어서 거울처럼 만든다
-    private static void MirrorX(PoseFrame frame)
+    // 지난번 관절들 감싸는 상자. 사람 놓쳤으면 화면 가운데
+    Rect NextBox()
     {
-      for (int i = 0; i < BodyJoint.Count; i++)
-        frame.Points[i].x = frame.Width - frame.Points[i].x;
-    }
-
-    // 다음에 잘라낼 상자: 지난 결과의 관절을 감싸는 상자를 조금 넓힌 것. 사람을 놓쳤으면 화면 가운데.
-    private Rect NextBox()
-    {
-      float width = Camera.Width, height = Camera.Height;
-      float aspect = RtmPoseModel.InputWidth / (float)RtmPoseModel.InputHeight;
+      float aspect = (float)RtmPoseModel.InputWidth / RtmPoseModel.InputHeight;
 
       if (!Latest.HasPerson)
       {
-        float h = height * FirstBoxHeight;
-        return Centered(new Vector2(width * 0.5f, height * 0.5f), h * aspect, h);
+        return new Rect((Cam.width - Cam.height * aspect) / 2f, 0f, Cam.height * aspect, Cam.height);
       }
 
       Vector2 min = new Vector2(float.MaxValue, float.MaxValue);
@@ -103,19 +76,19 @@ namespace Mori.PoseDetection
       for (int i = 0; i < BodyJoint.Count; i++)
       {
         if (!Latest.IsVisible(i)) continue;
-        var p = new Vector2(width - Latest.Points[i].x, Latest.Points[i].y);   // 거울 좌표 → 웹캠 원본 좌표
+        Vector2 p = new Vector2(Cam.width - Latest.Points[i].x, Latest.Points[i].y);   // 거울 좌표를 원래대로
         min = Vector2.Min(min, p);
         max = Vector2.Max(max, p);
       }
 
-      float boxWidth = (max.x - min.x) * BoxPadding;
-      float boxHeight = (max.y - min.y) * BoxPadding;
-      if (boxWidth > boxHeight * aspect) boxHeight = boxWidth / aspect;   // 모델 입력 비율(3:4)에 맞추기
-      else boxWidth = boxHeight * aspect;
-      return Centered((min + max) * 0.5f, boxWidth, boxHeight);
-    }
+      float w = (max.x - min.x) * BoxPadding;
+      float h = (max.y - min.y) * BoxPadding;
+      // 모델 입력 비율(3:4) 맞추기
+      if (w > h * aspect) h = w / aspect;
+      else w = h * aspect;
 
-    private static Rect Centered(Vector2 center, float width, float height)
-      => new Rect(center.x - width * 0.5f, center.y - height * 0.5f, width, height);
+      Vector2 center = (min + max) / 2f;
+      return new Rect(center.x - w / 2f, center.y - h / 2f, w, h);
+    }
   }
 }

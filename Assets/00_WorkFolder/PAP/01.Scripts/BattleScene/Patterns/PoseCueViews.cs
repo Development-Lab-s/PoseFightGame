@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace _00_WorkFolder.PAP._01.Scripts.BattleScene.Patterns
 {
     // KJS의 PatternViews와 같은 모양: ShowXXX(sequence, duration)로 패턴 큐를 화면에 띄운다.
-    // 패턴이 겹치면 나중에 뜬 패턴이 화면을 가져간다 (앞 패턴은 판정만 계속 받음).
+    // 패턴이 겹치면 먼저 칠 패턴이 화면을 쓰고, 그 패턴이 타이밍을 지나거나 끝나면 다음 패턴이 이어서 보인다.
     public sealed class PoseCueViews : MonoBehaviour
     {
         [SerializeField] private RectTransform _punch;           // 잽 과녁 링
@@ -31,6 +31,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene.Patterns
         private Vector3 _circleStartScale;
         private ComicCueRing _circleRing;
         private Sequence _visible;   // 지금 화면에 보이는 패턴
+        private bool _visibleLate;   // 보이는 패턴이 타이밍을 이미 지났는지
 
         private void Awake()
         {
@@ -89,16 +90,19 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene.Patterns
 
         private bool ShowArrow(Sequence sequence, float duration, string label, Vector2 start, Vector2 target, Color tint)
         {
-            _labelFrame.anchoredPosition = Vector2.up * (_arrow.rectTransform.rect.height * ArrowLabelHeight);
-            return Show(sequence, duration, label, tint, (progress, onBeat) => _arrow.Show(start, target, progress, onBeat, tint));
+            return Show(sequence, duration, label, tint, (progress, onBeat) =>
+            {
+                _labelFrame.anchoredPosition = Vector2.up * (_arrow.rectTransform.rect.height * ArrowLabelHeight);
+                _arrow.Show(start, target, progress, onBeat, tint);
+            });
         }
 
         private bool ShowDodge(Sequence sequence, float duration, string label, Vector2 min, Vector2 max,
             System.Func<float, (Vector2 Min, Vector2 Max)> fillArea)
         {
-            _labelFrame.anchoredPosition = DodgeLabelPosition;
             return Show(sequence, duration, label, DodgeRed, (progress, onBeat) =>
             {
+                _labelFrame.anchoredPosition = DodgeLabelPosition;
                 Stretch(_region.rectTransform, min, max);
                 var (fillMin, fillMax) = fillArea(progress);
                 Stretch(_meter.rectTransform, fillMin, fillMax);
@@ -116,14 +120,20 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene.Patterns
         {
             if (sequence == null || duration <= 0f) return false;
 
-            HideAll();
-            _visible = sequence;
             sequence.AppendInterval(duration);
             sequence.OnUpdate(() =>
             {
-                if (_visible != sequence) return;
                 float elapsed = sequence.Elapsed();
-                draw(Mathf.Clamp01(elapsed / duration), elapsed >= duration);
+                bool late = elapsed >= duration;
+                // 화면이 비었거나, 보이던 패턴이 타이밍을 지났으면 아직 안 지난 이 패턴이 화면을 가져간다
+                if (_visible != sequence && (_visible == null || (_visibleLate && !late)))
+                {
+                    HideAll();
+                    _visible = sequence;
+                }
+                if (_visible != sequence) return;
+                _visibleLate = late;
+                draw(Mathf.Clamp01(elapsed / duration), late);
                 if (label != null) ShowLabel(label, labelColor, elapsed);
             });
             return true;
