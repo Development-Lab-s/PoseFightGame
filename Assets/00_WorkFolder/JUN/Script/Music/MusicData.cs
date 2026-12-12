@@ -14,6 +14,7 @@ namespace _00_WorkFolder.JUN.Script.Music
 
         public TimelineAsset Timeline => _timeline;
         public double BPM => _bpm;
+        public double BeatSeconds => 60.0 / _bpm;
         public bool Loop => _loop;
 
         public double SnapToHalfBeat(double time)
