@@ -16,6 +16,12 @@ namespace Mori.PoseDetection
     const float Cooldown = 0.25f;
     const float MinScore = 0.15f;   // 팔 뻗으면 점수가 떨어져서 낮게 잡음
 
+    // 체형 맞추기. 팔 긴 사람 / 어깨 좁은 사람은 같은 동작도 숫자가 크게 나옴
+    // 그래서 이 사람 아래팔 길이로 나눠서 보통 사람(0.8) 크기로 바꾼 다음 판정
+    const float NormalForearm = 0.8f;   // 보통 사람 아래팔 길이 (어깨너비 기준)
+    const float ForearmShrink = 0.2f;   // 아래팔 길이 기준이 1초에 줄어드는 비율
+    const float MinSize = 0.8f, MaxSize = 1.3f;
+
     // 잽
     const float JabWait = 0.1f;            // 잽은 이만큼 기다렸다 확정 (그 사이 훅/어퍼 나오면 그걸로)
     const float JabShrink = 0.7f;          // 아래팔이 제일 길 때보다 이 비율 이하로 짧아지면
@@ -54,6 +60,8 @@ namespace Mori.PoseDetection
     Queue<Shot> _history = new Queue<Shot>();
     float _readyTime;
     float _jabTime = -1f;
+    float _forearmLength = NormalForearm;   // 이 사람 아래팔 길이. 최근에 제일 길던 값
+    float _lastTime;
 
     public PunchDetector(bool isLeft)
     {
@@ -65,12 +73,26 @@ namespace Mori.PoseDetection
       int shoulder = _isLeft ? BodyJoint.LeftShoulder : BodyJoint.RightShoulder;
       int elbow = _isLeft ? BodyJoint.LeftElbow : BodyJoint.RightElbow;
       int wrist = _isLeft ? BodyJoint.LeftWrist : BodyJoint.RightWrist;
-      if (!frame.IsVisible(elbow, MinScore) || !frame.IsVisible(wrist, MinScore)) return PoseAction.None;
+      // 팔이 안 보이면 기다리던 잽도 버림 (안 그러면 다시 보이는 순간 엉뚱하게 잽이 나감)
+      if (!frame.IsVisible(elbow, MinScore) || !frame.IsVisible(wrist, MinScore))
+      {
+        _jabTime = -1f;
+        return PoseAction.None;
+      }
+      if (_jabTime >= 0f && time - _jabTime > JabWait * 3f) _jabTime = -1f;   // 사람 놓쳤다 돌아온 오래된 잽
 
       Vector2 s = frame.Body(shoulder);
       Vector2 e = frame.Body(elbow);
       Vector2 w = frame.Body(wrist);
       float inside = _isLeft ? 1f : -1f;
+
+      // 아래팔은 카메라 쪽으로 뻗으면 짧아 보이니까 최근에 제일 길던 값을 이 사람 길이로 봄
+      _forearmLength = Mathf.Max((w - e).magnitude, _forearmLength - _forearmLength * ForearmShrink * (time - _lastTime));
+      _lastTime = time;
+      float size = Mathf.Clamp(_forearmLength / NormalForearm, MinSize, MaxSize);
+      s /= size;
+      e /= size;
+      w /= size;
 
       Shot now = new Shot();
       now.time = time;
@@ -124,21 +146,24 @@ namespace Mori.PoseDetection
       }
       Vector2 move = now.wrist - first.wrist;
       float forearm = now.forearm.magnitude;
+      // 아래팔이 짧아졌으면 카메라 쪽으로 뻗은 거라 잽. 어퍼/훅은 팔이 옆으로 보여서 안 짧아짐
+      bool shrink = forearm <= longestForearm * JabShrink;
 
-      if (now.wrist.y - lowestWrist >= UpperMinRise &&
+      if (!shrink &&
+          now.wrist.y - lowestWrist >= UpperMinRise &&
           now.wrist.y >= UpperEndY &&
           now.forearm.y >= UpperForearmUp &&
           Mathf.Abs(move.x) <= UpperMaxSide)
         return _isLeft ? PoseAction.LeftUppercut : PoseAction.RightUppercut;
 
-      if (now.elbowY >= HookMinElbowY &&
+      if (!shrink &&
+          now.elbowY >= HookMinElbowY &&
           now.forearm.x >= HookMinSide &&
           Mathf.Abs(now.forearm.y) <= now.forearm.x * HookMaxTilt &&
           now.wrist.x - outerWrist >= HookMinSweep &&
           Mathf.Abs(move.y) <= HookMaxRise)
         return _isLeft ? PoseAction.LeftHook : PoseAction.RightHook;
 
-      bool shrink = forearm <= longestForearm * JabShrink;
       bool elbowUp = now.elbowY - lowestElbow >= JabElbowRise;
       if ((shrink || elbowUp) &&
           forearm <= JabMaxForearm &&

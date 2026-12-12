@@ -41,7 +41,7 @@ namespace Mori.PoseDetection
       }
 
       // 피하기는 자세 바뀐 순간에만 한 번
-      PoseAction dodge = _dodge.Detect(frame);
+      PoseAction dodge = _dodge.Detect(frame, time);
       if (dodge != HeldPoses && dodge != PoseAction.None) Send(dodge);
       HeldPoses = dodge;
     }

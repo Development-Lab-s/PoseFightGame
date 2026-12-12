@@ -13,7 +13,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene.Patterns
         public abstract bool Apply(Sequence sequence, PoseCueViews views);
         public virtual bool MissOnTimeout => true;   // 끝까지 못 맞추면 MISS
 
-        public bool AcceptsPose(PoseAction pose) => (RequiredPoses & pose) != 0;
+        public virtual bool AcceptsPose(PoseAction pose) => (RequiredPoses & pose) != 0;
 
         // 타임라인 마커에 넣은 Pattern 에셋 → 패턴 클래스
         public static AbstractPosePattern Create(PoseAction poses, float duration)
