@@ -30,9 +30,20 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         private double _lastTime;
         private bool _started;
 
-        private void OnEnable() => music.PatternJudged += OnJudged;
+        private void OnEnable()
+        {
+            music.PatternJudged += OnJudged;
+            music.PunchWhiffed += OnWhiffed;
+        }
 
-        private void OnDisable() => music.PatternJudged -= OnJudged;
+        private void OnDisable()
+        {
+            music.PatternJudged -= OnJudged;
+            music.PunchWhiffed -= OnWhiffed;
+        }
+
+        // 패턴 없이 지른 펀치: 판정 글자 없이 화면만 살짝 친다
+        private void OnWhiffed(PoseAction punch) => comic.PlayWhiff();
 
         public void StartBattle()
         {

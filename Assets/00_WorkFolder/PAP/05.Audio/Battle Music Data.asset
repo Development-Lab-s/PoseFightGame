@@ -15,4 +15,4 @@ MonoBehaviour:
   _timeline: {fileID: 11400000, guid: 4b86776c0533465d8e5480006f5b9a8c, type: 2}
   _bpm: 120
   _firstBeatOffset: 0
-  _loop: 1
+  _loop: 0

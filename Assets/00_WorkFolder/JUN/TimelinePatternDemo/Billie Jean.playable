@@ -12,9 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 16.241477516059955
+  m_Time: 16.1965
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-8951926570413425641
@@ -29,9 +28,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 64.54982869379015
+  m_Time: 64.5048
   _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-8919647925284493305
@@ -46,9 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 73.28644539614561
+  m_Time: 73.2414
   _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-8812325497100225076
@@ -63,9 +60,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 14.185802997858673
+  m_Time: 14.1408
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-8591282225204201507
@@ -80,9 +76,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 74.0573233404711
+  m_Time: 74.0123
   _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-8363697582371463523
@@ -97,9 +92,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 34.74254817987152
+  m_Time: 34.6975
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-7711443516956311582
@@ -114,9 +108,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 11.102291220556745
+  m_Time: 11.0573
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-7568343772911164445
@@ -131,9 +124,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 46.048758029978586
+  m_Time: 46.0038
   _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-7492652180317856025
@@ -148,9 +140,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 74.57124197002142
+  m_Time: 74.5262
   _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-7424463752221607754
@@ -165,9 +156,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 19.324989293361885
+  m_Time: 19.28
   _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-6724917536121295480
@@ -182,9 +172,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 18.29715203426124
+  m_Time: 18.2522
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-6632215663127849369
@@ -199,9 +188,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 60.9523982869379
+  m_Time: 60.9074
   _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-6601363346365601635
@@ -216,9 +204,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 12.64404710920771
+  m_Time: 12.599
   _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-6522713362404307249
@@ -233,9 +220,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 69.17509635974304
+  m_Time: 69.1301
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-6491068410028626005
@@ -250,9 +236,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 12.130128479657388
+  m_Time: 12.0851
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-6365377310617974424
@@ -267,9 +252,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 39.11085653104925
+  m_Time: 39.0659
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-6327709482966371772
@@ -284,9 +268,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 59.924561027837264
+  m_Time: 59.8796
   _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-6271915709190360787
@@ -301,9 +284,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 63.008072805139186
+  m_Time: 62.9631
   _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-6250734295440841015
@@ -318,9 +300,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 47.33355460385439
+  m_Time: 47.2886
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-6061900762852796329
@@ -335,9 +316,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 49.132269807280515
+  m_Time: 49.0873
   _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-6012783735366378617
@@ -352,9 +332,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 30.631199143468947
+  m_Time: 30.5862
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-5563832492022646277
@@ -369,9 +348,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 5.963104925053533
+  m_Time: 5.9181
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-5563189410706303115
@@ -386,9 +364,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 5.449186295503211
+  m_Time: 5.4042
   _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-5423831749030727226
@@ -403,9 +380,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 65.5776659528908
+  m_Time: 65.5327
   _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-5006112802621421427
@@ -420,9 +396,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 8.018779443254818
+  m_Time: 7.9738
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-4933770277553362502
@@ -437,9 +412,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 40.90957173447538
+  m_Time: 40.8646
   _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-4824367637127497786
@@ -454,9 +428,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 71.23077087794432
+  m_Time: 71.1858
   _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-4814380412438871669
@@ -471,9 +444,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 34.2286295503212
+  m_Time: 34.1836
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-4619084194693774513
@@ -488,9 +460,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 31.915995717344753
+  m_Time: 31.871
   _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-4402135384087012793
@@ -505,9 +476,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 75.3421199143469
+  m_Time: 75.2971
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-4365889630505335147
@@ -522,9 +492,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 22.66546038543897
+  m_Time: 22.6205
   _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-3734851398806374738
@@ -539,9 +508,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 21.89458244111349
+  m_Time: 21.8496
   _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-3541029161879274737
@@ -556,9 +524,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 57.86888650963598
+  m_Time: 57.8239
   _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-3507089817132533536
@@ -573,9 +540,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 54.78537473233405
+  m_Time: 54.7404
   _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-3369055185062833409
@@ -590,9 +556,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 7.5048608137044965
+  m_Time: 7.4599
   _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-3208585591327315471
@@ -607,9 +572,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 30.11728051391863
+  m_Time: 30.0723
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-3037393504996811526
@@ -624,9 +588,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 75.85603854389721
+  m_Time: 75.811
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-2893528327912221684
@@ -641,9 +604,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 9.560535331905783
+  m_Time: 9.5155
   _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-2890252840311511959
@@ -658,9 +620,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 21.380663811563167
+  m_Time: 21.3357
   _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-2739963239511627207
@@ -675,9 +636,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 62.49415417558887
+  m_Time: 62.4492
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-2208326434736175447
@@ -692,9 +652,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 24.721134903640255
+  m_Time: 24.6761
   _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-1561162036595687460
@@ -709,9 +668,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 66.60550321199143
+  m_Time: 66.5605
   _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-1324147662441736166
@@ -726,9 +684,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 72.00164882226981
+  m_Time: 71.9566
   _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-1126673436869772393
@@ -743,9 +700,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 35.256466809421845
+  m_Time: 35.2115
   _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-936252273255504490
@@ -760,9 +716,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 26.005931477516057
+  m_Time: 25.9609
   _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-707679604265071021
@@ -777,9 +732,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 78.93955032119915
+  m_Time: 78.8946
   _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-667865714761259178
@@ -794,9 +748,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 70.97381156316916
+  m_Time: 70.9288
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &-564270203851804019
@@ -811,9 +764,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 28.832483940042824
+  m_Time: 28.7875
   _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &11400000
@@ -973,9 +925,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 44.250042826552466
+  m_Time: 44.205
   _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &695623392347659131
@@ -990,9 +941,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 10.074453961456102
+  m_Time: 10.0295
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &1084586872937339745
@@ -1007,9 +957,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 28.061605995717343
+  m_Time: 28.0166
   _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &1230643306623950284
@@ -1024,9 +973,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 8.53269807280514
+  m_Time: 8.4877
   _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &1656430580114932821
@@ -1041,9 +989,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 78.16867237687366
+  m_Time: 78.1237
   _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &1740490877445040311
@@ -1058,9 +1005,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 63.77895074946467
+  m_Time: 63.734
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &1762157331697360117
@@ -1075,9 +1021,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 74.82820128479658
+  m_Time: 74.7832
   _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &1764639325239060973
@@ -1092,9 +1037,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 51.44490364025696
+  m_Time: 51.3999
   _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &1815039608011597613
@@ -1109,9 +1053,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 38.339978586723774
+  m_Time: 38.295
   _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &1839197605492741895
@@ -1126,9 +1069,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 37.055182012847965
+  m_Time: 37.0102
   _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &2096603757186595636
@@ -1143,9 +1085,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 56.584089935760176
+  m_Time: 56.5391
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &2407492530537793316
@@ -1160,9 +1101,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 52.72970021413276
+  m_Time: 52.6847
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &2957147812813409407
@@ -1177,9 +1117,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 17.2693147751606
+  m_Time: 17.2243
   _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &3057815737571491161
@@ -1194,9 +1133,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 48.10443254817987
+  m_Time: 48.0594
   _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &3231024952586240411
@@ -1211,9 +1149,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 41.93740899357602
+  m_Time: 41.8924
   _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &3734084081792124822
@@ -1228,9 +1165,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 80.22434689507494
+  m_Time: 80.1793
   _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &3809384674728691886
@@ -1245,9 +1181,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 13.41492505353319
+  m_Time: 13.3699
   _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &4499364003343908063
@@ -1262,9 +1197,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 46.56267665952891
+  m_Time: 46.5177
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &4609276534629305638
@@ -1279,9 +1213,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 45.53483940042827
+  m_Time: 45.4898
   _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &4758935064371222895
@@ -1296,9 +1229,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 26.77680942184154
+  m_Time: 26.7318
   _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &4922845465165757204
@@ -1313,9 +1245,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 76.36995717344755
+  m_Time: 76.325
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &5005919425693606662
@@ -1330,9 +1261,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 2.365674518201285
+  m_Time: 2.3207
   _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &5105832305061755763
@@ -1347,9 +1277,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 53.50057815845825
+  m_Time: 53.4556
   _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &5238177010473973046
@@ -1364,9 +1293,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 3.3935117773019274
+  m_Time: 3.3485
   _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &5255417154039156459
@@ -1381,9 +1309,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 23.950256959314775
+  m_Time: 23.9053
   _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &5548964864228511749
@@ -1398,9 +1325,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 4.421349036402569
+  m_Time: 4.3763
   _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &5607714684852601369
@@ -1415,9 +1341,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 6.990942184154175
+  m_Time: 6.9459
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &5694851759058234420
@@ -1432,9 +1357,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 70.716852248394
+  m_Time: 70.6719
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &6113479669249278640
@@ -1449,9 +1373,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 59.15368308351178
+  m_Time: 59.1087
   _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &6390046020833800647
@@ -1466,9 +1389,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 9.046616702355461
+  m_Time: 9.0016
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &6394034378396933034
@@ -1483,9 +1405,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 43.22220556745182
+  m_Time: 43.1772
   _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &6596886971025632476
@@ -1500,9 +1421,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 39.881734475374735
+  m_Time: 39.8367
   _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &6739603034663375006
@@ -1517,9 +1437,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 50.16010706638116
+  m_Time: 50.1151
   _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &6759521599530377732
@@ -1534,9 +1453,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 58.382805139186296
+  m_Time: 58.3378
   _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &6933521670182328511
@@ -1551,9 +1469,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 6.477023554603854
+  m_Time: 6.432
   _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &6949118899723434080
@@ -1585,9 +1502,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 15.213640256959316
+  m_Time: 15.1686
   _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &7051432642863869306
@@ -1602,9 +1518,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 1.3378372591006424
+  m_Time: 1.2928
   _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &7089383428317171694
@@ -1619,9 +1534,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 36.02734475374732
+  m_Time: 35.9823
   _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &7208058095475513223
@@ -1636,9 +1550,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 20.352826552462524
+  m_Time: 20.3078
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &7216836668834932161
@@ -1653,9 +1566,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 77.39779443254818
+  m_Time: 77.3528
   _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &7247142040690792939
@@ -1670,9 +1582,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 10.588372591006424
+  m_Time: 10.5434
   _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &7293224476777257316
@@ -1687,9 +1598,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 69.68901498929337
+  m_Time: 69.644
   _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &7523983924601175323
@@ -1704,9 +1614,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 42.45132762312634
+  m_Time: 42.4063
   _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &7680839525614901219
@@ -1721,9 +1630,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 67.11942184154175
+  m_Time: 67.0744
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &7723978515741466936
@@ -1738,9 +1646,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 61.723276231263384
+  m_Time: 61.6783
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &8000164049160543698
@@ -1755,9 +1662,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 55.55625267665953
+  m_Time: 55.5113
   _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &8392567107792981369
@@ -1772,9 +1678,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 11.616209850107067
+  m_Time: 11.5712
   _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &8413313149349505334
@@ -1789,9 +1694,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 45.02092077087794
+  m_Time: 44.9759
   _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &8601825758973130206
@@ -1806,9 +1710,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 31.14511777301927
+  m_Time: 31.1001
   _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &8654852307050421599
@@ -1823,9 +1726,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 50.674025695931476
+  m_Time: 50.629
   _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &8795827938573468769
@@ -1840,9 +1742,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 67.63334047109208
+  m_Time: 67.5883
   _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &8923072754222888548
@@ -1857,9 +1758,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 79.45346895074947
+  m_Time: 79.4085
   _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &8945816348891760478
@@ -1874,9 +1774,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
-  m_Time: 32.9438329764454
+  m_Time: 32.8988
   _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
-  _cueLeadBeats: -1
   _minimumCueLeadSeconds: -1
   _cueStartAdvanceSeconds: 0
 --- !u!114 &8959608642698414303

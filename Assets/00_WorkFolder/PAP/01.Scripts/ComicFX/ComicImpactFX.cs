@@ -43,6 +43,9 @@ namespace _00_WorkFolder.PAP._01.Scripts.ComicFX
             rgbSplit.Punch(amount);
         }
 
+        // 판정 없는 펀치: 판정 글자 없이 화면만 살짝
+        public void PlayWhiff() => rgbSplit.Punch(WeakAmount);
+
         public void PlayHit()
         {
             if (!playEffects) return;
