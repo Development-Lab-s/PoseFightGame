@@ -80,10 +80,7 @@ namespace _00_WorkFolder.JUN.Script.Music
                 for (int i = _cues.Length - 1; i >= 0; i--)
                 {
                     var cue = _cues[i];
-                    float leadSeconds = _musicPlayer != null
-                        ? _musicPlayer.GetCueLeadSeconds(cue.Marker)
-                        : cue.Marker.MinimumCueLeadSeconds;
-                    double startTime = PoseCueTiming.GetStartTime(cue.Time, leadSeconds, cue.Marker.CueStartAdvanceSeconds);
+                    double startTime = PoseCueTiming.GetMarkerStartTime(cue.Marker, _musicPlayer);
                     if (time < startTime) continue;
 
                     bool keepLateWindow = !hasLaterCue && (_musicPlayer == null || _musicPlayer.IsPending(cue.Marker));

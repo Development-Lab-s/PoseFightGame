@@ -11,6 +11,8 @@ namespace _00_WorkFolder.PAP._01.Scripts.ComicFX
     // PosePatternBattle calls these per judgement - Strike: the player lands a punch. Hit: the enemy lands a punch.
     public sealed class ComicImpactFX : MonoBehaviour
     {
+        [SerializeField, Tooltip("끄면 타격/피격/회피 이펙트와 RGB 충격을 재생하지 않는다 (판정은 그대로).")]
+        private bool playEffects = false;
         [SerializeField] private RgbSplitDirector rgbSplit;
         [SerializeField] private MMF_Player[] strikeFeedbacks; // bad, good, perfect
         [SerializeField] private MMF_Player hitFeedback;
@@ -35,6 +37,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.ComicFX
 
         public void PlayStrike(int amount)
         {
+            if (!playEffects) return;
             int grade = amount >= PerfectAmount ? 2 : amount > WeakAmount ? 1 : 0;
             strikeFeedbacks[grade].PlayFeedbacks();
             rgbSplit.Punch(amount);
@@ -42,12 +45,14 @@ namespace _00_WorkFolder.PAP._01.Scripts.ComicFX
 
         public void PlayHit()
         {
+            if (!playEffects) return;
             hitFeedback.PlayFeedbacks();
             rgbSplit.Hit();
         }
 
         public void PlayDodge(PoseAction dodge)
         {
+            if (!playEffects) return;
             int index = dodge == PoseAction.LeftSlip ? 1 : dodge == PoseAction.RightSlip ? 2 : 0;
             dodgeFeedbacks[index].PlayFeedbacks();
         }

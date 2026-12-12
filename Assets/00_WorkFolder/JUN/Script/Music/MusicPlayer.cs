@@ -47,7 +47,8 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
                 : time;
         }
     }
-    public float GetCueLeadSeconds(PatternMarker marker) => Mathf.Max(marker.MinimumCueLeadSeconds, _earlyWindow);
+    public double BeatSeconds => _musicData != null && _musicData.BPM > 0.0 ? _musicData.BeatSeconds : PoseCueTiming.FallbackBeatSeconds;
+    public double GetCueLeadSeconds(PatternMarker marker) => PoseCueTiming.GetLeadSeconds(marker, BeatSeconds, _earlyWindow);
     internal float LateWindow => _lateWindow;
     internal bool IsPending(PatternMarker marker) => _pending.Contains(marker);   // 판정 끝난 큐는 화면에서 바로 뺀다 (연타용)
     public event Action<Pattern, double> PatternReached;
@@ -191,8 +192,7 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
             for (int i = _punchCues.Count - 1; i >= 0; i--)
             {
                 var note = _punchCues[i];
-                float leadSeconds = GetCueLeadSeconds(note);
-                double startTime = PoseCueTiming.GetStartTime(note.time, leadSeconds, note.CueStartAdvanceSeconds);
+                double startTime = PoseCueTiming.GetStartTime(note.time, GetCueLeadSeconds(note));
                 if (time < startTime) continue;
                 bool keepLateWindow = !hasLaterCue && IsPending(note);
                 hasLaterCue = true;

@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Right Hook
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.Pattern
   _requiredPoses: 1024
+  _defaultCueLeadBeats: 1

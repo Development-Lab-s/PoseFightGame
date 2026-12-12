@@ -279,9 +279,9 @@ MonoBehaviour:
   _musicData: {fileID: 11400000, guid: 2d7a79e6dc2940ee8cc27574e9914fc1, type: 2}
   _playOnStart: 1
   _poseRunner: {fileID: 0}
-  _perfectWindow: 0.22
-  _earlyWindow: 0.55
-  _lateWindow: 0.5
+  _perfectWindow: 0.1
+  _earlyWindow: 0.2
+  _lateWindow: 0.25
   _punchTarget: {fileID: 0}
   _punchApproach: {fileID: 0}
 --- !u!320 &1535378621

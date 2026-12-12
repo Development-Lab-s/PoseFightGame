@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Duck
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.Pattern
   _requiredPoses: 8
+  _defaultCueLeadBeats: 1

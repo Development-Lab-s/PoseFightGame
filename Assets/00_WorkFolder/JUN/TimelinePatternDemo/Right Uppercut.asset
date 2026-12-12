@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Right Uppercut
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.Pattern
   _requiredPoses: 256
+  _defaultCueLeadBeats: 1

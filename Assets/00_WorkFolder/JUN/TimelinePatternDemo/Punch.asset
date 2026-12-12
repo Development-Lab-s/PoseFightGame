@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: Punch
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.Pattern
   _requiredPoses: 65
+  _defaultCueLeadBeats: 1
