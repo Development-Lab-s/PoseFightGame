@@ -21,6 +21,11 @@ namespace Mori.PoseDetection
     private DodgeDetector _dodge = new DodgeDetector();
     private SwipeDetector _swipe = new SwipeDetector();
 
+    // 한 팔로 펀치하면 몸이 돌면서 반대 팔도 움직인다 → 거의 동시에 나온 반대 팔 펀치는 무시
+    private const float OtherArmLockSeconds = 0.15f;
+    private float _lastPunchTime = -1f;
+    private bool _lastPunchLeft;
+
     // 처음 상태로 (캘리브레이션도 다시)
     internal void Reset()
     {
@@ -41,8 +46,8 @@ namespace Mori.PoseDetection
       if (swipe != 0) MenuSwiped?.Invoke(swipe);
 
       // 펀치는 캘리브레이션 없이도 판정 (선택 화면에서도 잽으로 고른다)
-      Recognize(_leftArm.Detect(frame, time));
-      Recognize(_rightArm.Detect(frame, time));
+      RecognizePunch(_leftArm.Detect(frame, time), true, time);
+      RecognizePunch(_rightArm.Detect(frame, time), false, time);
 
       if (!_dodge.IsCalibrated)
       {
@@ -53,6 +58,16 @@ namespace Mori.PoseDetection
       PoseAction dodge = _dodge.Detect(frame);
       if (dodge != HeldPoses) Recognize(dodge);   // 피하기는 자세가 바뀐 순간 한 번만
       HeldPoses = dodge;
+    }
+
+    private void RecognizePunch(PoseAction action, bool isLeft, float time)
+    {
+      if (action == PoseAction.None) return;
+      bool otherArmJustPunched = isLeft != _lastPunchLeft && time - _lastPunchTime < OtherArmLockSeconds;
+      if (otherArmJustPunched) return;
+      _lastPunchTime = time;
+      _lastPunchLeft = isLeft;
+      Recognize(action);
     }
 
     private void Recognize(PoseAction action)
