@@ -20,8 +20,8 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
     [SerializeField] private RectTransform _punchApproach;
 
     private const double PoseResultGrace = 0.15;
-    private const PoseAction PunchActions = PoseAction.LeftPunch | PoseAction.RightPunch;
     private readonly List<PatternMarker> _pending = new();
+    private readonly List<PatternMarker> _punchCues = new();
     private PlayableDirector _director;
     private bool _waitingForCalibration;
     private double _lastPlaybackTime;
@@ -40,7 +40,7 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
                 : time;
         }
     }
-    internal float GetCueLeadSeconds(PatternMarker marker) => Mathf.Max(marker.MinimumCueLeadSeconds, _earlyWindow);
+    public float GetCueLeadSeconds(PatternMarker marker) => Mathf.Max(marker.MinimumCueLeadSeconds, _earlyWindow);
     internal float LateWindow => _lateWindow;
     internal bool IsPending(PatternMarker marker) => _pending.Contains(marker);   // 판정 끝난 큐는 화면에서 바로 뺀다 (연타용)
     public event Action<Pattern, double> PatternReached;
@@ -72,6 +72,7 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
         if (_poseRunner != null) _poseRunner.Catalog.PoseRecognized -= JudgePose;
         _waitingForCalibration = false;
         _pending.Clear();
+        _punchCues.Clear();
         if (_punchTarget != null) _punchTarget.gameObject.SetActive(false);
     }
 
@@ -83,6 +84,7 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
     public void Play()
     {
         _pending.Clear();
+        _punchCues.Clear();
         _waitingForCalibration = false;
         _director.Stop(); // Reset one-shot markers before replaying.
 
@@ -97,6 +99,8 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
         if (_waitingForCalibration) return;
 
         LoadPendingMarkers(timeline);
+        foreach (var marker in _pending)
+            if (PoseCueTiming.IsPunch(marker.Pattern)) _punchCues.Add(marker);
         _lastPlaybackTime = 0.0;
         _director.playableAsset = timeline;
         _director.timeUpdateMode = DirectorUpdateMode.DSPClock;
@@ -168,16 +172,18 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
         if (_director.state == PlayState.Playing)
         {
             double time = PlaybackTime;
-            foreach (var note in _pending)
+            for (int i = _punchCues.Count - 1; i >= 0; i--)
             {
-                double remaining = note.time - time;
-                if (remaining < -_lateWindow || !note.Pattern.AcceptsPose(PunchActions)) continue;
+                var note = _punchCues[i];
                 float leadSeconds = GetCueLeadSeconds(note);
-                if (remaining > leadSeconds) continue;
+                double previousTime = i > 0 ? _punchCues[i - 1].time : -1.0;
+                double startTime = PoseCueTiming.GetStartTime(note.time, leadSeconds, previousTime);
+                if (time < startTime) continue;
+                if (!PoseCueTiming.HasTimeToShow(note.time, time, _lateWindow, IsPending(note))) break;
 
-                float progress = remaining <= 0.0 ? 1f : 1f - Mathf.Clamp01((float)(remaining / leadSeconds));
+                float progress = PoseCueTiming.GetProgress(note.time, startTime, time);
                 _punchApproach.localScale = Vector3.Lerp(_punchApproachStartScale, Vector3.one, progress);
-                if (_punchApproachRing != null) _punchApproachRing.SetAligned(remaining <= 0.0);
+                if (_punchApproachRing != null) _punchApproachRing.SetAligned(time >= note.time);
                 target.SetActive(true);
                 return;
             }
