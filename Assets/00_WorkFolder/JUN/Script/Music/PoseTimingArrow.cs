@@ -40,21 +40,22 @@ namespace _00_WorkFolder.JUN.Script.Music
             float ringThickness = radius * (_aligned ? 0.23f : 0.08f);
             Vector2 rim = target - forward * (radius * 0.94f);
             Vector2 tip = Vector2.Lerp(start, target, _progress);
+        float maxHeadLength = radius * 1.3f;
+        float headLength = Mathf.Clamp(Vector2.Dot(tip - start, forward), 0f, maxHeadLength);
 
             Color guideTint = new(_tint.r, _tint.g, _tint.b, 0.28f);
             AddLine(mesh, start, rim, side * (stemWidth * 0.18f), guideTint);
-            Vector2 stemEnd = _aligned ? rim : tip - forward * radius * 1.3f;
+        TimingCueMesh.AddDisc(mesh, start, stemWidth * 0.5f, _tint, 16);
+        Vector2 stemEnd = _aligned ? rim : tip - forward * headLength;
             if (Vector2.Dot(stemEnd - start, forward) > 0f)
-            {
                 AddLine(mesh, start, stemEnd, side * (stemWidth * 0.5f), _tint);
-                TimingCueMesh.AddDisc(mesh, start, stemWidth * 0.5f, _tint, 16);
-            }
-            if (!_aligned)
+        if (!_aligned && headLength > 0f)
             {
+            Vector2 headWidth = side * (radius * 0.45f * headLength / maxHeadLength);
                 int head = mesh.currentVertCount;
                 mesh.AddVert(tip, _tint, Vector2.zero);
-                mesh.AddVert(stemEnd - side * radius * 0.45f, _tint, Vector2.zero);
-                mesh.AddVert(stemEnd + side * radius * 0.45f, _tint, Vector2.zero);
+            mesh.AddVert(stemEnd - headWidth, _tint, Vector2.zero);
+            mesh.AddVert(stemEnd + headWidth, _tint, Vector2.zero);
                 mesh.AddTriangle(head, head + 1, head + 2);
             }
 
