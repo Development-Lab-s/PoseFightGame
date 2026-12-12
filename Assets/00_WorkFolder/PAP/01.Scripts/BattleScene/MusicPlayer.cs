@@ -45,6 +45,13 @@ public class MusicPlayer : MonoBehaviour
     private double _lastTime;
 
     public MusicData Data => _musicData;
+    public double BeatSeconds => _musicData != null && _musicData.BPM > 0.0
+        ? _musicData.BeatSeconds
+        : PoseCueTiming.FallbackBeatSeconds;
+
+    public double GetCueLeadSeconds(PatternMarker marker)
+        => PoseCueTiming.GetLeadSeconds(marker, BeatSeconds, _earlyWindow);
+
     internal double PlaybackTime
     {
         get
@@ -120,7 +127,12 @@ public class MusicPlayer : MonoBehaviour
         foreach (var marker in track.GetMarkers())
             if (marker is PatternMarker note && note.Pattern != null && note.Pattern.RequiredPoses != PoseAction.None)
                 _upcoming.Add(note);
-        _upcoming.Sort((first, second) => first.time.CompareTo(second.time));
+        _upcoming.Sort((first, second) =>
+        {
+            int byStartTime = PoseCueTiming.GetMarkerStartTime(first, this)
+                .CompareTo(PoseCueTiming.GetMarkerStartTime(second, this));
+            return byStartTime != 0 ? byStartTime : first.time.CompareTo(second.time);
+        });
     }
 
     private void Update()
@@ -133,16 +145,13 @@ public class MusicPlayer : MonoBehaviour
         if (time < _lastTime && _director.playableAsset is TimelineAsset timeline) LoadMarkers(timeline);   // 루프로 처음으로 돌아감
         _lastTime = time;
 
-        while (_upcoming.Count > 0 && time >= _upcoming[0].time - CueLead(_upcoming[0]))
+        while (_upcoming.Count > 0 && time >= PoseCueTiming.GetMarkerStartTime(_upcoming[0], this))
         {
             StartPattern(_upcoming[0], (float)(_upcoming[0].time - time));
             _upcoming.RemoveAt(0);
         }
         CheckHeldDodge();
     }
-
-    // 큐가 뜨는 시간: 마커에 적은 시간과 GOOD 받는 시간 중 긴 쪽
-    private float CueLead(PatternMarker marker) => Mathf.Max(marker.MinimumCueLeadSeconds, _earlyWindow);
 
     // KJS StartGame의 패턴 하나 부분
     private void StartPattern(PatternMarker marker, float duration)
