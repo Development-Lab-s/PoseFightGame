@@ -6,6 +6,7 @@ using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Serialization;
 using UnityEngine.Timeline;
+using UnityEngine.UI;
 
 namespace _00_WorkFolder.JUN.Script.Music
 {
@@ -23,11 +24,17 @@ namespace _00_WorkFolder.JUN.Script.Music
 
         private enum Lane { DodgeLeft, DodgeRight, DodgeTop, HookLeft, HookRight, UppercutLeft, UppercutRight }
 
-        private readonly System.Random _labelRandom = new();
-        private double _labelMarkerTime = double.NaN;
-        private Vector2 _labelOffset;
+        private sealed class CueView
+        {
+            public int Index;
+            public TMP_Text Label;
+            public Image Region;
+            public Image Meter;
+            public PoseTimingArrow Arrow;
+        }
+
         private MusicPlayer _musicPlayer;
-        private PoseTimingArrow _arrow;
+        private PoseCueViews<CueView> _views;
         private TimelineAsset _timeline;
         private (double Time, string Label, Lane Lane, PatternMarker Marker)[] _cues =
             Array.Empty<(double, string, Lane, PatternMarker)>();
@@ -35,6 +42,7 @@ namespace _00_WorkFolder.JUN.Script.Music
         private void Awake()
         {
             if (_director != null) _musicPlayer = _director.GetComponent<MusicPlayer>();
+            _views = new PoseCueViews<CueView>(CreateView, Hide);
         }
 
         private void LateUpdate()
@@ -42,7 +50,7 @@ namespace _00_WorkFolder.JUN.Script.Music
             if (_label == null || _region == null || _meter == null) return;
             if (_director == null || _director.state != PlayState.Playing)
             {
-                Hide();
+                _views.EndFrame();
                 return;
             }
 
@@ -68,31 +76,32 @@ namespace _00_WorkFolder.JUN.Script.Music
             {
                 double time = _musicPlayer != null ? _musicPlayer.PlaybackTime : _director.time;
                 float lateSeconds = _musicPlayer != null ? _musicPlayer.LateWindow : _lateSeconds;
+                bool hasLaterCue = false;
                 for (int i = _cues.Length - 1; i >= 0; i--)
                 {
                     var cue = _cues[i];
                     float leadSeconds = _musicPlayer != null
                         ? _musicPlayer.GetCueLeadSeconds(cue.Marker)
                         : cue.Marker.MinimumCueLeadSeconds;
-                    double previousTime = i > 0 ? _cues[i - 1].Time : -1.0;
-                    double startTime = PoseCueTiming.GetStartTime(cue.Time, leadSeconds, previousTime);
+                    double startTime = PoseCueTiming.GetStartTime(cue.Time, leadSeconds, cue.Marker.CueStartAdvanceSeconds);
                     if (time < startTime) continue;
 
-                    bool pending = _musicPlayer == null || _musicPlayer.IsPending(cue.Marker);
-                    if (!PoseCueTiming.HasTimeToShow(cue.Time, time, lateSeconds, pending)) break;
+                    bool keepLateWindow = !hasLaterCue && (_musicPlayer == null || _musicPlayer.IsPending(cue.Marker));
+                    hasLaterCue = true;
+                    if (!PoseCueTiming.HasTimeToShow(cue.Time, time, lateSeconds, keepLateWindow)) continue;
 
                     double remaining = cue.Time - time;
                     float progress = PoseCueTiming.GetProgress(cue.Time, startTime, time);
-                    bool showsArrow = ShowCue(cue.Lane, remaining, progress);
-                    ShowLabel(cue.Label, cue.Time, remaining, time - startTime, lateSeconds, showsArrow);
-                    return;
+                    var view = _views.Show(cue.Marker);
+                    ShowCue(view, cue.Lane, remaining, progress);
+                    ShowLabel(view, cue.Label, time - startTime);
                 }
             }
 
-            Hide();
+            _views.EndFrame();
         }
 
-        private bool ShowCue(Lane lane, double remaining, float progress)
+        private void ShowCue(CueView view, Lane lane, double remaining, float progress)
         {
             bool onBeat = remaining <= 0.0;
             var (start, target, tint) = lane switch
@@ -106,33 +115,74 @@ namespace _00_WorkFolder.JUN.Script.Music
 
             if (start != target)
             {
-                _region.enabled = false;
-                _meter.enabled = false;
-                if (_arrow == null) _arrow = CreateArrow();
-                _arrow.Show(start, target, progress, onBeat, tint);
-                return true;
+                view.Region.enabled = false;
+                view.Meter.enabled = false;
+                float spacing = 0.13f * PoseCueTiming.SlotOffset(view.Index);
+                bool horizontal = lane == Lane.HookLeft || lane == Lane.HookRight;
+                float axis = horizontal ? start.y : start.x;
+                spacing = Mathf.Clamp(spacing, 0.08f - axis, 0.92f - axis);
+                Vector2 shift = horizontal ? new Vector2(0f, spacing) : new Vector2(spacing, 0f);
+                if (view.Arrow == null) view.Arrow = CreateArrow(view.Label);
+                view.Arrow.Show(start + shift, target + shift, progress, onBeat, tint);
+                return;
             }
 
-            if (_arrow != null) _arrow.enabled = false;
+            if (view.Arrow != null) view.Arrow.enabled = false;
             float pulse = onBeat ? Mathf.Clamp01(1f + (float)remaining / PulseSeconds) : 0f;
-            ShowDodgeRegion(lane, progress, pulse);
-            return false;
+            ShowDodgeRegion(view, lane, progress, pulse);
         }
 
-        private PoseTimingArrow CreateArrow()
+        private CueView CreateView(int index)
+        {
+            if (index == 0) return new CueView { Label = _label, Region = _region, Meter = _meter };
+
+            var region = Instantiate(_region, _region.transform.parent, false);
+            var meter = _meter.transform.parent == _region.transform
+                ? region.transform.GetChild(_meter.transform.GetSiblingIndex()).GetComponent<Image>()
+                : Instantiate(_meter, region.transform, false);
+            var label = CreateLabel();
+            return new CueView { Index = index, Label = label, Region = region, Meter = meter };
+        }
+
+        private TextMeshProUGUI CreateLabel()
+        {
+            // In BattleScene the source label's GameObject also owns this renderer.
+            var labelObject = new GameObject("Pose Timing Cue Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+            labelObject.layer = _label.gameObject.layer;
+            var label = labelObject.GetComponent<TextMeshProUGUI>();
+            var rect = label.rectTransform;
+            rect.SetParent(_label.transform.parent, false);
+            rect.anchorMin = _label.rectTransform.anchorMin;
+            rect.anchorMax = _label.rectTransform.anchorMax;
+            rect.pivot = _label.rectTransform.pivot;
+
+            label.font = _label.font;
+            label.fontSharedMaterial = _label.fontSharedMaterial;
+            label.fontStyle = _label.fontStyle;
+            label.fontSize = _label.fontSize;
+            label.fontSizeMin = _label.fontSizeMin;
+            label.fontSizeMax = _label.fontSizeMax;
+            label.alignment = _label.alignment;
+            label.color = _label.color;
+            label.raycastTarget = false;
+            label.enabled = false;
+            return label;
+        }
+
+        private static PoseTimingArrow CreateArrow(TMP_Text label)
         {
             var cue = new GameObject("Pose Timing Arrow", typeof(RectTransform), typeof(PoseTimingArrow));
-            cue.layer = _label.gameObject.layer;
+            cue.layer = label.gameObject.layer;
             var arrow = cue.GetComponent<PoseTimingArrow>();
             arrow.raycastTarget = false;
             var rect = arrow.rectTransform;
-            rect.SetParent(_label.transform.parent, false);
-            rect.SetSiblingIndex(_label.transform.GetSiblingIndex());
+            rect.SetParent(label.transform.parent, false);
+            rect.SetSiblingIndex(label.transform.GetSiblingIndex());
             Stretch(rect, Vector2.zero, Vector2.one);
             return arrow;
         }
 
-        private void ShowDodgeRegion(Lane lane, float fill, float pulse)
+        private static void ShowDodgeRegion(CueView view, Lane lane, float fill, float pulse)
         {
             var (min, max) = lane switch
             {
@@ -140,42 +190,34 @@ namespace _00_WorkFolder.JUN.Script.Music
                 Lane.DodgeRight => (new Vector2(0.56f, 0f), Vector2.one),
                 _ => (new Vector2(0f, 0.62f), Vector2.one),
             };
-            Stretch(_region.rectTransform, min, max);
+            Stretch(view.Region.rectTransform, min, max);
             var (fillMin, fillMax) = lane switch
             {
                 Lane.DodgeLeft => (Vector2.zero, new Vector2(fill, 1f)),
                 Lane.DodgeRight => (new Vector2(1f - fill, 0f), Vector2.one),
                 _ => (new Vector2(0f, 1f - fill), Vector2.one),
             };
-            Stretch(_meter.rectTransform, fillMin, fillMax);
-            _region.color = new Color(DodgeRed.r, DodgeRed.g, DodgeRed.b, 0.10f);
-            _meter.color = new Color(DodgeRed.r, DodgeRed.g, DodgeRed.b, 0.30f + pulse * 0.25f);
-            _region.enabled = true;
-            _meter.enabled = fill > 0f;
+            Stretch(view.Meter.rectTransform, fillMin, fillMax);
+            view.Region.color = new Color(DodgeRed.r, DodgeRed.g, DodgeRed.b, 0.10f);
+            view.Meter.color = new Color(DodgeRed.r, DodgeRed.g, DodgeRed.b, 0.30f + pulse * 0.25f);
+            view.Region.enabled = true;
+            view.Meter.enabled = fill > 0f;
         }
 
-        private void ShowLabel(string label, double markerTime, double remaining, double elapsedSeconds, float lateSeconds, bool showsArrow)
+        private static void ShowLabel(CueView view, string label, double elapsedSeconds)
         {
-            if (!_label.enabled || _labelMarkerTime != markerTime || _label.text != label)
-            {
-                _labelMarkerTime = markerTime;
-                _label.text = label;
-                _labelOffset = new Vector2(
-                    ((float)_labelRandom.NextDouble() - 0.5f) * 160f,
-                    ((float)_labelRandom.NextDouble() - 0.5f) * 48f + 42f);
-            }
-
-            float elapsed = (float)elapsedSeconds;
-            float jump = Mathf.Clamp01(elapsed / 0.70f);
-            float height = Mathf.Sin(Mathf.PI * jump) * 84f - 60f * jump * jump;
-            float pop = Mathf.Clamp01(elapsed / 0.24f);
-            float scale = Mathf.Lerp(0.70f, 1f, pop) + Mathf.Sin(Mathf.PI * pop) * 0.30f;
-            _label.rectTransform.anchoredPosition = showsArrow
-                ? Vector2.up * (_arrow.rectTransform.rect.height * 0.22f)
-                : _labelOffset + Vector2.up * height;
-            _label.rectTransform.localScale = Vector3.one * scale;
-            _label.alpha = Mathf.Clamp01((float)(remaining + lateSeconds) / 0.16f);
-            _label.enabled = true;
+            var text = view.Label;
+            if (text.text != label) text.text = label;
+            float pop = Mathf.Clamp01((float)elapsedSeconds / 0.24f);
+            var parent = (RectTransform)text.transform.parent;
+            int column = PoseCueTiming.SlotOffset(view.Index % 3);
+            float row = 0.24f + 0.10f * (view.Index / 3);
+            text.rectTransform.anchoredPosition = new Vector2(parent.rect.width * 0.29f * column, parent.rect.height * row);
+            text.rectTransform.sizeDelta = new Vector2(parent.rect.width * 0.33f, parent.rect.height * 0.12f);
+            text.rectTransform.localScale = Vector3.one * Mathf.Lerp(0.65f, 0.80f, pop);
+            text.enableAutoSizing = true;
+            text.alpha = 1f;
+            text.enabled = true;
         }
 
         private static void Stretch(RectTransform rect, Vector2 min, Vector2 max)
@@ -186,22 +228,26 @@ namespace _00_WorkFolder.JUN.Script.Music
             rect.offsetMax = Vector2.zero;
         }
 
-        private void OnDisable() => Hide();
+        private void OnDisable() => _views?.EndFrame();
 
         private void OnDestroy()
         {
-            if (_arrow != null) Destroy(_arrow.gameObject);
+            _views?.DestroyViews(view =>
+            {
+                if (view.Arrow != null) Destroy(view.Arrow.gameObject);
+                if (view.Index == 0) return;
+                if (view.Label != null) Destroy(view.Label.gameObject);
+                if (view.Region != null) Destroy(view.Region.gameObject);
+            });
         }
 
-        private void Hide()
+        private static void Hide(CueView view)
         {
-            if (_region != null) _region.enabled = false;
-            if (_meter != null) _meter.enabled = false;
-            if (_label != null) _label.enabled = false;
-            if (_arrow != null) _arrow.enabled = false;
+            if (view.Region != null) view.Region.enabled = false;
+            if (view.Meter != null) view.Meter.enabled = false;
+            if (view.Label != null) view.Label.enabled = false;
+            if (view.Arrow != null) view.Arrow.enabled = false;
         }
-
-        internal static bool HasDirectionalCue(Pattern pattern) => GetStyle(pattern).Label != null;
 
         private static (string Label, Lane Lane) GetStyle(Pattern pattern)
         {

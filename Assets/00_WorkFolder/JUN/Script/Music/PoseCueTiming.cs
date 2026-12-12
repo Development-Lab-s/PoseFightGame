@@ -1,7 +1,7 @@
 using System;
+using System.Collections.Generic;
 using Mori.PoseDetection;
 using UnityEngine;
-using UnityEngine.Timeline;
 
 namespace _00_WorkFolder.JUN.Script.Music
 {
@@ -12,21 +12,12 @@ namespace _00_WorkFolder.JUN.Script.Music
 
         internal static bool IsPunch(Pattern pattern) => pattern != null && pattern.AcceptsPose(PunchActions);
 
-        internal static double GetStartTime(double targetTime, float leadSeconds, double previousTargetTime)
-        {
-            double start = Math.Max(0.0, targetTime - leadSeconds);
-            if (previousTargetTime >= 0.0)
-            {
-                double gap = targetTime - previousTargetTime;
-                start = Math.Max(start, previousTargetTime + Math.Min(CompletionHoldSeconds, gap * 0.5));
-            }
+        internal static double GetStartTime(double targetTime, float leadSeconds, float advanceSeconds = 0f)
+            => Math.Max(0.0, targetTime - leadSeconds - advanceSeconds);
 
-            return Math.Min(start, targetTime);
-        }
-
-        internal static bool HasTimeToShow(double targetTime, double time, float lateSeconds, bool pending)
+        internal static bool HasTimeToShow(double targetTime, double time, float lateSeconds, bool keepLateWindow)
         {
-            double hold = pending ? Math.Max(lateSeconds, CompletionHoldSeconds) : CompletionHoldSeconds;
+            double hold = keepLateWindow ? Math.Max(lateSeconds, CompletionHoldSeconds) : CompletionHoldSeconds;
             return time <= targetTime + hold;
         }
 
@@ -35,22 +26,75 @@ namespace _00_WorkFolder.JUN.Script.Music
 
         public static double GetMarkerStartTime(PatternMarker marker, MusicPlayer player)
         {
-            var track = marker.parent;
-            bool isPunch = IsPunch(marker.Pattern);
-            double previous = -1.0;
-            if (track != null)
+            float lead = player != null ? player.GetCueLeadSeconds(marker) : marker.MinimumCueLeadSeconds;
+            return GetStartTime(marker.time, lead, marker.CueStartAdvanceSeconds);
+        }
+
+        internal static int SlotOffset(int index) => index % 2 == 0 ? -(index / 2) : (index + 1) / 2;
+    }
+
+    internal sealed class PoseCueViews<T> where T : class
+    {
+        private sealed class Slot
+        {
+            public T View;
+            public PatternMarker Marker;
+            public bool Used;
+        }
+
+        private readonly List<Slot> _slots = new();
+        private readonly Func<int, T> _create;
+        private readonly Action<T> _hide;
+
+        public PoseCueViews(Func<int, T> create, Action<T> hide)
+        {
+            _create = create;
+            _hide = hide;
+        }
+
+        public T Show(PatternMarker marker)
+        {
+            int free = -1;
+            for (int i = 0; i < _slots.Count; i++)
             {
-                foreach (var item in track.GetMarkers())
+                var slot = _slots[i];
+                if (slot.Marker == marker)
                 {
-                    if (item is not PatternMarker other || other.time >= marker.time || other.time <= previous)
-                        continue;
-                    if (isPunch ? IsPunch(other.Pattern) : TimelinePoseCue.HasDirectionalCue(other.Pattern))
-                        previous = other.time;
+                    slot.Used = true;
+                    return slot.View;
                 }
+                if (free < 0 && slot.Marker == null) free = i;
             }
 
-            float lead = player != null ? player.GetCueLeadSeconds(marker) : marker.MinimumCueLeadSeconds;
-            return GetStartTime(marker.time, lead, previous);
+            if (free < 0)
+            {
+                free = _slots.Count;
+                _slots.Add(new Slot { View = _create(free) });
+            }
+
+            var assigned = _slots[free];
+            assigned.Marker = marker;
+            assigned.Used = true;
+            return assigned.View;
+        }
+
+        public void EndFrame()
+        {
+            foreach (var slot in _slots)
+            {
+                if (!slot.Used && slot.Marker != null)
+                {
+                    _hide(slot.View);
+                    slot.Marker = null;
+                }
+                slot.Used = false;
+            }
+        }
+
+        public void DestroyViews(Action<T> destroy)
+        {
+            foreach (var slot in _slots) destroy(slot.View);
+            _slots.Clear();
         }
     }
 }
