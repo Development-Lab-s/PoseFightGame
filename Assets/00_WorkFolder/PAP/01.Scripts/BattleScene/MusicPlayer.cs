@@ -45,6 +45,8 @@ public class MusicPlayer : MonoBehaviour
     private double _lastTime;
 
     public MusicData Data => _musicData;
+    public double BeatSeconds => _musicData != null ? _musicData.BeatSeconds : PoseCueTiming.FallbackBeatSeconds;
+
     internal double PlaybackTime
     {
         get
@@ -141,8 +143,8 @@ public class MusicPlayer : MonoBehaviour
         CheckHeldDodge();
     }
 
-    // 큐가 뜨는 시간: 마커에 적은 시간과 GOOD 받는 시간 중 긴 쪽
-    private float CueLead(PatternMarker marker) => Mathf.Max(marker.MinimumCueLeadSeconds, _earlyWindow);
+    // 마커의 박 수를 초로 바꾸고, GOOD 판정 시작보다 늦지 않도록 반박 단위로 맞춘다.
+    private float CueLead(PatternMarker marker) => (float)PoseCueTiming.GetLeadSeconds(marker, BeatSeconds, _earlyWindow);
 
     // KJS StartGame의 패턴 하나 부분
     private void StartPattern(PatternMarker marker, float duration)
