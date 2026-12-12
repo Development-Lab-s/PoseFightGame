@@ -21,11 +21,11 @@ public class MusicPlayer : MonoBehaviour
     [SerializeField] private PoseDetectionRunner _poseRunner;
     [SerializeField] private PoseCueViews _views;
 
-    [Header("Timings")]
-    [SerializeField, Min(0f)] private float _perfectWindow = 0.22f;   // 타이밍과 이 안으로 차이 나면 PERFECT
-    [SerializeField, Min(0f)] private float _earlyWindow = 0.55f;     // 이만큼 일찍까지 GOOD
-    [SerializeField, Min(0f)] private float _lateWindow = 0.50f;      // 이만큼 늦게까지 GOOD
-
+    // 판정 시간 (초). 일찍 받아 주는 시간이 길면 큐가 뜨자마자 엉뚱한 동작에 노트가 먹혀서 사라짐
+    // 인식은 실제 동작보다 0.1~0.2초 늦게 들어와서 늦은 쪽을 더 넉넉하게
+    private const float PerfectWindow = 0.25f;   // 타이밍과 이 안으로 차이 나면 PERFECT
+    private const float EarlyWindow = 0.3f;      // 이만큼 일찍까지 GOOD
+    private const float LateWindow = 0.5f;       // 이만큼 늦게까지 GOOD
     private const float PoseResultGrace = 0.15f;   // 카메라·인식이 늦게 들어오는 것까지 기다려 주는 시간
     private const PoseAction Punches = PoseAction.LeftPunch | PoseAction.RightPunch |
                                        PoseAction.LeftHook | PoseAction.RightHook |
@@ -45,6 +45,7 @@ public class MusicPlayer : MonoBehaviour
     private double _lastTime;
 
     public MusicData Data => _musicData;
+    public double BeatSeconds => _musicData.BeatSeconds;   // 한 박 길이 (JUN CueLeadTimeDrawer가 씀)
     internal double PlaybackTime
     {
         get
@@ -130,7 +131,8 @@ public class MusicPlayer : MonoBehaviour
 
         if (_director.state != PlayState.Playing) return;
         double time = PlaybackTime;
-        if (time < _lastTime && _director.playableAsset is TimelineAsset timeline) LoadMarkers(timeline);   // 루프로 처음으로 돌아감
+        // 루프로 처음으로 돌아감. 시간이 살짝 뒤로 튀는 걸로 다시 불러오면 노트가 두 번 떠서 1초 이상 돌아갔을 때만
+        if (time + 1.0 < _lastTime && _director.playableAsset is TimelineAsset timeline) LoadMarkers(timeline);
         _lastTime = time;
 
         while (_upcoming.Count > 0 && time >= _upcoming[0].time - CueLead(_upcoming[0]))
@@ -141,8 +143,8 @@ public class MusicPlayer : MonoBehaviour
         CheckHeldDodge();
     }
 
-    // 큐가 뜨는 시간: 마커에 적은 시간과 GOOD 받는 시간 중 긴 쪽
-    private float CueLead(PatternMarker marker) => Mathf.Max(marker.MinimumCueLeadSeconds, _earlyWindow);
+    // 큐는 모든 노트가 똑같이 한 박 전에 뜬다 (마커마다 따로 적은 값은 안 씀)
+    private float CueLead(PatternMarker marker) => (float)_musicData.BeatSeconds;
 
     // KJS StartGame의 패턴 하나 부분
     private void StartPattern(PatternMarker marker, float duration)
@@ -156,7 +158,7 @@ public class MusicPlayer : MonoBehaviour
         }
 
         var note = new Note { Asset = marker.Pattern, Pattern = pattern, Sequence = sequence };
-        sequence.AppendInterval(_lateWindow + PoseResultGrace);   // 늦게 맞춘 것까지 받아 주는 시간
+        sequence.AppendInterval(LateWindow + PoseResultGrace);   // 늦게 맞춘 것까지 받아 주는 시간
         sequence.OnComplete(() =>
         {
             if (!_notes.Contains(note)) return;
@@ -178,7 +180,7 @@ public class MusicPlayer : MonoBehaviour
         {
             if (!note.Pattern.AcceptsPose(action)) continue;
             float difference = note.Pattern.DurationSecond - note.Sequence.Elapsed();   // + 일찍 / - 늦게
-            if (difference > _earlyWindow || difference < -_lateWindow) continue;
+            if (difference > EarlyWindow || difference < -LateWindow) continue;
             if (best != null && Mathf.Abs(difference) >= Mathf.Abs(bestDifference)) continue;
             best = note;
             bestDifference = difference;
@@ -191,7 +193,7 @@ public class MusicPlayer : MonoBehaviour
         }
 
         NoteStop(best);
-        var grade = Mathf.Abs(bestDifference) <= _perfectWindow ? TimingGrade.Perfect : TimingGrade.Good;
+        var grade = Mathf.Abs(bestDifference) <= PerfectWindow ? TimingGrade.Perfect : TimingGrade.Good;
         Judge(best, action, grade, -bestDifference);
     }
 
