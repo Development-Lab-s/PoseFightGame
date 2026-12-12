@@ -9,7 +9,7 @@ namespace _00_WorkFolder.JUN.Script.Music
     internal sealed class CueLeadTimeDrawer : PropertyDrawer
     {
         private static readonly GUIContent StartTimeLabel = new(
-            "UI Start Time (s)", "When this cue starts after accounting for the previous cue on the same display.");
+            "UI Start Time (s)", "When this cue appears, independently of other cues.");
 
         public override float GetPropertyHeight(SerializedProperty property, GUIContent label)
             => 2f * EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing;

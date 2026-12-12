@@ -26,7 +26,14 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
     private bool _waitingForCalibration;
     private double _lastPlaybackTime;
     private Vector3 _punchApproachStartScale;
-    private PunchTimingRing _punchApproachRing;
+    private PoseCueViews<PunchView> _punchViews;
+
+    private sealed class PunchView
+    {
+        public RectTransform Target;
+        public RectTransform Approach;
+        public PunchTimingRing Ring;
+    }
 
     public MusicData Data => _musicData;
     internal double PlaybackTime
@@ -54,10 +61,10 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
     {
         _director = GetComponent<PlayableDirector>();
         _director.playOnAwake = false;
-        if (_punchApproach != null)
+        if (_punchApproach != null && _punchTarget != null)
         {
             _punchApproachStartScale = _punchApproach.localScale;
-            _punchApproachRing = _punchApproach.GetComponent<PunchTimingRing>();
+            _punchViews = new PoseCueViews<PunchView>(CreatePunchView, HidePunchView);
         }
         if (_punchTarget != null) _punchTarget.gameObject.SetActive(false);
     }
@@ -73,7 +80,15 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
         _waitingForCalibration = false;
         _pending.Clear();
         _punchCues.Clear();
-        if (_punchTarget != null) _punchTarget.gameObject.SetActive(false);
+        _punchViews?.EndFrame();
+    }
+
+    private void OnDestroy()
+    {
+        _punchViews?.DestroyViews(view =>
+        {
+            if (view.Target != null && view.Target != _punchTarget) Destroy(view.Target.gameObject);
+        });
     }
 
     private void Start()
@@ -85,6 +100,7 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
     {
         _pending.Clear();
         _punchCues.Clear();
+        _punchViews?.EndFrame();
         _waitingForCalibration = false;
         _director.Stop(); // Reset one-shot markers before replaying.
 
@@ -166,30 +182,54 @@ public class MusicPlayer : MonoBehaviour, INotificationReceiver
 
     private void LateUpdate()
     {
-        if (_punchTarget == null || _punchApproach == null) return;
+        if (_punchViews == null) return;
 
-        var target = _punchTarget.gameObject;
         if (_director.state == PlayState.Playing)
         {
             double time = PlaybackTime;
+            bool hasLaterCue = false;
             for (int i = _punchCues.Count - 1; i >= 0; i--)
             {
                 var note = _punchCues[i];
                 float leadSeconds = GetCueLeadSeconds(note);
-                double previousTime = i > 0 ? _punchCues[i - 1].time : -1.0;
-                double startTime = PoseCueTiming.GetStartTime(note.time, leadSeconds, previousTime);
+                double startTime = PoseCueTiming.GetStartTime(note.time, leadSeconds, note.CueStartAdvanceSeconds);
                 if (time < startTime) continue;
-                if (!PoseCueTiming.HasTimeToShow(note.time, time, _lateWindow, IsPending(note))) break;
+                bool keepLateWindow = !hasLaterCue && IsPending(note);
+                hasLaterCue = true;
+                if (!PoseCueTiming.HasTimeToShow(note.time, time, _lateWindow, keepLateWindow)) continue;
 
                 float progress = PoseCueTiming.GetProgress(note.time, startTime, time);
-                _punchApproach.localScale = Vector3.Lerp(_punchApproachStartScale, Vector3.one, progress);
-                if (_punchApproachRing != null) _punchApproachRing.SetAligned(time >= note.time);
-                target.SetActive(true);
-                return;
+                var view = _punchViews.Show(note);
+                view.Approach.localScale = Vector3.Lerp(_punchApproachStartScale, Vector3.one, progress);
+                if (view.Ring != null) view.Ring.SetAligned(time >= note.time);
+                if (!view.Target.gameObject.activeSelf) view.Target.gameObject.SetActive(true);
             }
         }
 
-        target.SetActive(false);
+        _punchViews.EndFrame();
+    }
+
+    private PunchView CreatePunchView(int index)
+    {
+        var target = _punchTarget;
+        var approach = _punchApproach;
+        if (index > 0)
+        {
+            target = Instantiate(_punchTarget, _punchTarget.parent, false);
+            var sourceChildren = _punchTarget.GetComponentsInChildren<RectTransform>(true);
+            int approachIndex = Array.IndexOf(sourceChildren, _punchApproach);
+            approach = approachIndex >= 0
+                ? target.GetComponentsInChildren<RectTransform>(true)[approachIndex]
+                : Instantiate(_punchApproach, target, false);
+            target.anchoredPosition += Vector2.right * (155f * PoseCueTiming.SlotOffset(index));
+        }
+
+        return new PunchView { Target = target, Approach = approach, Ring = approach.GetComponent<PunchTimingRing>() };
+    }
+
+    private static void HidePunchView(PunchView view)
+    {
+        if (view.Target != null) view.Target.gameObject.SetActive(false);
     }
 
     private void JudgePose(PoseAction action, long timestamp)
