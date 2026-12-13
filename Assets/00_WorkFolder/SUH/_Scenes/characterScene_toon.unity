@@ -84148,6 +84148,66 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9612b6a5928757449bc066ca586553d4, type: 3}
+--- !u!1 &1899405549
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1899405552}
+  - component: {fileID: 1899405551}
+  - component: {fileID: 1899405550}
+  m_Layer: 0
+  m_Name: Pose Runner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1899405550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1899405549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e00eb563c0cd4384c9db7e1cb259b4eb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._01.Scripts.BattleScene.CutsceneArmsUpSkip
+  runner: {fileID: 1899405551}
+  cutscene: {fileID: 1278349978}
+--- !u!114 &1899405551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1899405549}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 551db025e3ec45d40b829d7a43e655e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mori.PoseDetection.PoseDetectionRunner
+  _model: {fileID: 5022602860645237092, guid: 5e5083af823cc6546b2ae08517082a5d, type: 3}
+--- !u!4 &1899405552
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1899405549}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1901893970 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 695623165812474086, guid: 99212d9fc1c572b4eb517a6418425524, type: 3}
@@ -106694,3 +106754,4 @@ SceneRoots:
   - {fileID: 48830753}
   - {fileID: 876331662}
   - {fileID: 1432333200}
+  - {fileID: 1899405552}

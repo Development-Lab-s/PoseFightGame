@@ -41,6 +41,7 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
         public event Action Finished;
 
         public bool IsPlaying { get; private set; }
+        public bool HoldSkip { get; set; }   // 양팔 들기 같은 다른 입력으로 건너뛰기 게이지 채우기
         public int CurrentShot { get; private set; } = -1;
         public ShowShot ActiveShot { get; private set; }
         public Vector3 CameraPosition => targetCamera.transform.position;
@@ -73,7 +74,7 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
             }
 
             float dt = Time.unscaledDeltaTime;
-            bool held = ready && SkipInput.Held(data.skipWithMouse);
+            bool held = ready && (SkipInput.Held(data.skipWithMouse) || HoldSkip);
             _skipHold = held ? _skipHold + dt : Mathf.Max(0f, _skipHold - dt * data.skipDrainSpeed);
             overlay.SetSkipProgress(_skipHold / data.skipHoldTime);
             if (_skipHold >= data.skipHoldTime) Skip();
