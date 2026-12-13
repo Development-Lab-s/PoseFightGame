@@ -8,7 +8,8 @@ namespace Mori.PoseDetection
   {
     [SerializeField] private PoseDetectionRunner _runner;
 
-    const float LineWidth = 4f;
+    const float LineWidth = 8f;     // 미리보기가 작아서 4면 게임 화면에서 1~2픽셀밖에 안 됨
+    const float MinScore = 0.15f;   // 펀치 판정이랑 같은 값. 0.3이면 팔 움직일 때 선이 자꾸 사라짐
 
     // 두 개씩 짝지어서 선으로 이음
     static readonly int[] Bones =
@@ -40,7 +41,7 @@ namespace Mori.PoseDetection
       for (int i = 0; i < Bones.Length; i += 2)
       {
         int a = Bones[i], b = Bones[i + 1];
-        if (frame.IsVisible(a) && frame.IsVisible(b))
+        if (frame.IsVisible(a, MinScore) && frame.IsVisible(b, MinScore))
           AddLine(vh, ToLocal(frame, a), ToLocal(frame, b));
       }
     }

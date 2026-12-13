@@ -1,63 +1,37 @@
 using MoreMountains.Feedbacks;
 using Mori.PoseDetection;
 using UnityEngine;
-using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 namespace _00_WorkFolder.PAP._01.Scripts.ComicFX
 {
-    // Picks the MMF_Player for the judgement and plays it. Everything the effect does - the swirl ring, the word
-    // wrapped round the enemy, smoke / fire / shards, speed lines, camera shake, flash, the stamp - is authored
-    // as feedbacks in those MMF_Players (see "Comic Feedbacks" in BattleScene).
-    // PosePatternBattle calls these per judgement - Strike: the player lands a punch. Hit: the enemy lands a punch.
+    // 판정에 맞는 MMF_Player 하나를 틀어 주기만 한다.
+    // 연기, 흔들림, 글자 같은 이펙트 내용은 코드가 아니라 BattleScene "Comic Feedbacks" 아래 MMF_Player에서 고친다.
     public sealed class ComicImpactFX : MonoBehaviour
     {
-        [SerializeField, Tooltip("끄면 타격/피격/회피 이펙트와 RGB 충격을 재생하지 않는다 (판정은 그대로).")]
-        private bool playEffects = false;
-        [SerializeField] private RgbSplitDirector rgbSplit;
-        [SerializeField] private MMF_Player[] strikeFeedbacks; // bad, good, perfect
-        [SerializeField] private MMF_Player hitFeedback;
-        [SerializeField] private MMF_Player[] dodgeFeedbacks; // duck, slip left, slip right
+        [SerializeField] private MMF_Player perfect;    // Strike Perfect
+        [SerializeField] private MMF_Player good;       // Strike Good
+        [SerializeField, FormerlySerializedAs("hitFeedback")] private MMF_Player hit;   // Player Hit
+        [SerializeField] private MMF_Player duck;       // Dodge Duck
+        [SerializeField] private MMF_Player slipLeft;   // Dodge Slip Left
+        [SerializeField] private MMF_Player slipRight;  // Dodge Slip Right
 
-        private const int WeakAmount = 1;
-        private const int PerfectAmount = 7;
-
-        private int _testStep;
-
-        private void Update()
+        // 내 펀치가 맞았을 때
+        public void PlayStrike(bool isPerfect)
         {
-            Keyboard keyboard = Keyboard.current;
-            if (keyboard == null) return;
-            if (keyboard.fKey.wasPressedThisFrame)
-                PlayStrike(new[] { 1, 3, 7 }[_testStep++ % 3]);
-            if (keyboard.hKey.wasPressedThisFrame)
-                PlayHit();
-            if (keyboard.jKey.wasPressedThisFrame)
-                PlayDodge(new[] { PoseAction.Duck, PoseAction.LeftSlip, PoseAction.RightSlip }[_testStep++ % 3]);
+            if (isPerfect) perfect.PlayFeedbacks();
+            else good.PlayFeedbacks();
         }
 
-        public void PlayStrike(int amount)
-        {
-            if (!playEffects) return;
-            int grade = amount >= PerfectAmount ? 2 : amount > WeakAmount ? 1 : 0;
-            strikeFeedbacks[grade].PlayFeedbacks();
-            rgbSplit.Punch(amount);
-        }
+        // 피하기를 놓쳐서 내가 맞았을 때
+        public void PlayHit() => hit.PlayFeedbacks();
 
-        // 판정 없는 펀치: 판정 글자 없이 화면만 살짝
-        public void PlayWhiff() => rgbSplit.Punch(WeakAmount);
-
-        public void PlayHit()
-        {
-            if (!playEffects) return;
-            hitFeedback.PlayFeedbacks();
-            rgbSplit.Hit();
-        }
-
+        // 피하기 성공
         public void PlayDodge(PoseAction dodge)
         {
-            if (!playEffects) return;
-            int index = dodge == PoseAction.LeftSlip ? 1 : dodge == PoseAction.RightSlip ? 2 : 0;
-            dodgeFeedbacks[index].PlayFeedbacks();
+            if (dodge == PoseAction.LeftSlip) slipLeft.PlayFeedbacks();
+            else if (dodge == PoseAction.RightSlip) slipRight.PlayFeedbacks();
+            else duck.PlayFeedbacks();
         }
     }
 }

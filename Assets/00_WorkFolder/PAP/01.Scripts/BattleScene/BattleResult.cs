@@ -50,13 +50,13 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         private void OnEnable()
         {
             _director.stopped += OnStopped;
-            runner.Catalog.PoseRecognized += OnPose;
+            runner.Catalog.MenuPunched += OnPunch;
         }
 
         private void OnDisable()
         {
             _director.stopped -= OnStopped;
-            runner.Catalog.PoseRecognized -= OnPose;
+            runner.Catalog.MenuPunched -= OnPunch;
         }
 
         private void Update()
@@ -76,11 +76,10 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
             Show();
         }
 
-        // 잽으로 넘어가기
-        private void OnPose(PoseAction action)
+        // 확실한 잽으로 넘어가기
+        private void OnPunch()
         {
-            bool jab = action == PoseAction.LeftPunch || action == PoseAction.RightPunch;
-            if (jab && _shown && Time.unscaledTime - _shownAt >= SkipAfter) Leave();
+            if (_shown && Time.unscaledTime - _shownAt >= SkipAfter) Leave();
         }
 
         private void Show()
