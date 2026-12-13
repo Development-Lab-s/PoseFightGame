@@ -6587,7 +6587,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4282439423
+    rgba: 4279101183
   m_fontColor: {r: 1, g: 0.9, b: 0.05, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -9947,7 +9947,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 3003121663
+    rgba: 4289899949
   m_fontColor: {r: 0.68, g: 0.68, b: 0.7, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -11217,7 +11217,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da7821603c179ca4ba03b6237c8e9949, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicPlayer
-  _musicData: {fileID: 11400000, guid: 2d7a79e6dc2940ee8cc27574e9914fc1, type: 2}
+  _musicData: {fileID: 11400000, guid: ba3014275a844c35a9f9351fe4eca271, type: 2}
   _playOnStart: 0
   _poseRunner: {fileID: 1064799468}
   _views: {fileID: 381049745}
@@ -11230,7 +11230,7 @@ PlayableDirector:
   m_GameObject: {fileID: 761610271}
   m_Enabled: 1
   serializedVersion: 3
-  m_PlayableAsset: {fileID: 11400000, guid: eadc607cff7141a41bdd20ffac662a83, type: 2}
+  m_PlayableAsset: {fileID: 11400000, guid: 9a4b7c2bd98457f43b1e67c284551f6d, type: 2}
   m_InitialState: 0
   m_WrapMode: 1
   m_DirectorUpdateMode: 0
@@ -11239,6 +11239,8 @@ PlayableDirector:
   - key: {fileID: 8959608642698414303, guid: 4b86776c0533465d8e5480006f5b9a8c, type: 2}
     value: {fileID: 761610274}
   - key: {fileID: 8959608642698414303, guid: eadc607cff7141a41bdd20ffac662a83, type: 2}
+    value: {fileID: 761610274}
+  - key: {fileID: -2658254511345500420, guid: 9a4b7c2bd98457f43b1e67c284551f6d, type: 2}
     value: {fileID: 761610274}
   m_ExposedReferences:
     m_References: []
@@ -25358,7 +25360,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4283587839
+    rgba: 4285215743
   m_fontColor: {r: 1, g: 0.2, b: 0.42, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
