@@ -92,13 +92,13 @@ Shader "PAP/UI Webcam Duotone"
                 float2 d = _MainTex_TexelSize.xy * _LineWidth;
                 float dx = Bright(i.uv + float2(d.x, 0)) - Bright(i.uv - float2(d.x, 0));
                 float dy = Bright(i.uv + float2(0, d.y)) - Bright(i.uv - float2(0, d.y));
-                float line = smoothstep(_Edge - _Softness, _Edge + _Softness, length(float2(dx, dy)));
+                float outline = smoothstep(_Edge - _Softness, _Edge + _Softness, length(float2(dx, dy)));
 
                 // 아주 어두운 곳은 검게 칠함
                 float fill = 1 - smoothstep(_Threshold - _Softness, _Threshold + _Softness, Bright(i.uv));
 
                 fixed4 col = _Dark;
-                col.a = max(line, fill) * i.color.a;
+                col.a = max(outline, fill) * i.color.a;
                 #ifdef UNITY_UI_CLIP_RECT
                 col.a *= UnityGet2DClipping(i.local.xy, _ClipRect);
                 #endif

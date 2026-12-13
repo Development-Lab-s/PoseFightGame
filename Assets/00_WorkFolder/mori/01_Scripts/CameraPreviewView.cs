@@ -20,6 +20,8 @@ namespace Mori.PoseDetection
       _image.uvRect = new Rect(1f, 0f, -1f, 1f);   // 좌우 뒤집기
       _fitter.aspectRatio = (float)cam.width / cam.height;
 
+      if (_duckGuide == null) return;   // 기준선을 안 넣은 화면 (전투 씬)은 웹캠만
+
       bool calibrated = _runner.Catalog.IsCalibrated;
       _leftSlipGuide.gameObject.SetActive(calibrated);
       _rightSlipGuide.gameObject.SetActive(calibrated);

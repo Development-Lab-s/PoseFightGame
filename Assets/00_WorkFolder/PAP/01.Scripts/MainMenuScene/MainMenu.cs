@@ -1,8 +1,8 @@
+using _00_WorkFolder.PAP._01.Scripts.UI;
 using Mori.PoseDetection;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 namespace _00_WorkFolder.PAP._01.Scripts.MainMenuScene
 {
@@ -12,13 +12,11 @@ namespace _00_WorkFolder.PAP._01.Scripts.MainMenuScene
     public sealed class MainMenu : MonoBehaviour
     {
         [SerializeField] private PoseDetectionRunner runner;
-        [SerializeField] private TMP_Text statusText;     // 지금 할 일 (PLAY 아래 줄)
         [SerializeField] private RectTransform holdBar;   // 주먹 들고 버틴 시간 게이지 (PLAY 띠 아래쪽)
-        [SerializeField] private TMP_Text marquee;        // 아래에 흘러가는 글자
 
         private const string NextScene = "SelectScene";
         private const float TooClose = 0.45f;   // 어깨너비가 화면 너비의 이만큼보다 넓으면 너무 가까움
-        private const string MarqueeWord = "·  POSE FIGHT  ";
+        private const string MarqueeWord = "·  ZAP ZAP HOOK  ";
         private const int MarqueeRepeat = 12;
         private const float MarqueeSpeed = 60f;  // 1초에 흘러가는 거리
 
@@ -32,44 +30,30 @@ namespace _00_WorkFolder.PAP._01.Scripts.MainMenuScene
         private void Start()
         {
             runner.Catalog.Recalibrate();   // 메인 메뉴에 올 때마다 새로 잡음
-
-            marquee.text = string.Concat(System.Linq.Enumerable.Repeat(MarqueeWord, MarqueeRepeat));
-            _marqueeLoop = marquee.GetPreferredValues(MarqueeWord + MarqueeWord).x - marquee.GetPreferredValues(MarqueeWord).x;
         }
 
         private void Update()
         {
-            PoseFrame frame = runner.Latest;
             PoseCatalog catalog = runner.Catalog;
-
-            if (!frame.HasPerson) statusText.text = "STEP INTO THE FRAME";
-            else if (frame.ShoulderWidth > frame.Width * TooClose) statusText.text = "STEP BACK";
-            else if (!catalog.IsCalibrated) statusText.text = "GUARD UP";
-            else statusText.text = "JAB!";
 
             float hold = catalog.IsCalibrated ? 1f : catalog.CalibrateProgress;
             holdBar.anchorMax = new Vector2(hold, 1f);
 
-            RectTransform line = marquee.rectTransform;
-            float x = line.anchoredPosition.x - MarqueeSpeed * Time.deltaTime;
-            if (x < -_marqueeLoop) x += _marqueeLoop;
-            line.anchoredPosition = new Vector2(x, line.anchoredPosition.y);
-
-            // 키보드는 테스트용
             if (Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame) Load();
         }
 
-        // 잽: 보정이 끝났을 때만 시작
+        // 잽: 바로 시작. 보정이 아직이면 저장해 둔 보정값을 다시 씀 (저장된 게 없으면 전투 씬에서 주먹 들기를 기다림)
         private void StartGame()
         {
-            if (runner.Catalog.IsCalibrated) Load();
+            if (!runner.Catalog.IsCalibrated) runner.Catalog.LoadCalibration();
+            Load();
         }
 
         private void Load()
         {
             if (_started) return;
             _started = true;
-            SceneManager.LoadScene(NextScene);
+            SceneFader.Load(NextScene);
         }
     }
 }

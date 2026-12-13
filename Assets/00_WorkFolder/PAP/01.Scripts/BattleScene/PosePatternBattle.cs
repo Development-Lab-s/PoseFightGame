@@ -110,8 +110,12 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
                 else comic.PlayDodge(action);
                 return;
             }
-            if (grade == MusicPlayer.TimingGrade.Miss) return;
-            comic.PlayStrike(grade == MusicPlayer.TimingGrade.Perfect);
+            if (grade == MusicPlayer.TimingGrade.Miss)
+            {
+                comic.PlayMiss();
+                return;
+            }
+            comic.PlayStrike(grade == MusicPlayer.TimingGrade.Perfect, action);
         }   // 점수는 BattleScore가 같은 판정 이벤트를 받아서 계산
 
         private static bool IsDodge(Pattern pattern) => (pattern.RequiredPoses & Dodges) != 0;

@@ -1,10 +1,10 @@
+using _00_WorkFolder.PAP._01.Scripts.UI;
 using DG.Tweening;
 using Mori.PoseDetection;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Playables;
-using UnityEngine.SceneManagement;
 
 namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
 {
@@ -16,6 +16,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         [SerializeField] private BattleScore score;
         [SerializeField] private PoseDetectionRunner runner;
         [SerializeField] private GameObject hud;                // 결과창이 뜨면 숨길 전투 HUD
+        [SerializeField] private GameObject cameraPreview;      // 결과창이 뜨면 숨길 웹캠 화면
         [SerializeField] private CanvasGroup resultCanvas;
         [SerializeField] private RectTransform[] popInOrder;    // 차례로 튀어나올 프레임들
         [SerializeField] private TMP_Text scoreText;
@@ -90,6 +91,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
             bool isBest = BattleRecords.SaveIfBest(BattleRecords.CurrentStage, score.Total, score.Accuracy);
 
             hud.SetActive(false);
+            cameraPreview.SetActive(false);
             resultCanvas.gameObject.SetActive(true);
             resultCanvas.alpha = 0f;
             scoreText.text = "0";
@@ -125,7 +127,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         {
             if (_leaving) return;
             _leaving = true;
-            SceneManager.LoadScene(SelectSceneName);
+            SceneFader.Load(SelectSceneName);
         }
     }
 }

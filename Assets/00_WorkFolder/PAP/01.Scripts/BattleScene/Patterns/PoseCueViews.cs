@@ -1,6 +1,5 @@
 using System;
 using DG.Tweening;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -20,8 +19,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene.Patterns
             public ComicCueArrow Arrow;           // 훅 · 어퍼 화살표
             public Image Region;                  // 피하기 영역
             public Image Meter;                   // 피하기 영역이 차오르는 부분
-            public RectTransform LabelFrame;      // 글자 뒤 검은 리본 프레임
-            public TMP_Text Label;                // HOOK LEFT 같은 글자 (프레임 안)
+            public RectTransform LabelFrame;      // 예전 글자 프레임 (이제 안 씀, 항상 숨김)
 
             [NonSerialized] public Sequence Owner;   // 이 슬롯을 쓰고 있는 패턴
             [NonSerialized] public bool Late;        // 그 패턴이 타이밍을 지났는지
@@ -37,13 +35,9 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene.Patterns
         private static readonly Vector2 PunchGap = new Vector2(0.22f, 0f);       // 잽 링은 옆으로
         private static readonly Vector2 HookGap = new Vector2(0f, 0.12f);        // 훅 화살표는 위아래로
         private static readonly Vector2 UppercutGap = new Vector2(0.12f, 0f);    // 어퍼 화살표는 옆으로
-        private static readonly Vector2 DodgeLabelGap = new Vector2(0f, -0.12f); // 피하기는 글자만 아래로
 
-        private const float LabelPopTime = 0.24f;
         private const float PulseSeconds = 0.14f;
-        private const float ArrowLabelHeight = 0.22f;                       // 화살표 글자 높이 (화면 높이 비율)
-        private const float LabelEdge = 0.42f;                              // 글자가 가운데에서 갈 수 있는 끝 (화면 비율)
-        private static readonly Vector2 DodgeLabelPosition = new Vector2(0f, 42f);
+        private const float StayAfterBeat = 0.2f;   // 타이밍이 지나고 큐가 화면에 남는 시간 (판정은 그 뒤로도 조금 더 받아 줌)
 
         // 게임 색 (결과창 · HUD와 같은 계열)
         private static readonly Color HookOrange = new Color(1f, 0.55f, 0.2f);
@@ -66,7 +60,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene.Patterns
 
         public bool ShowPunch(Sequence sequence, float duration)
         {
-            return Show(sequence, duration, null, Color.white, PunchGap, (slot, shift, progress, onBeat) =>
+            return Show(sequence, duration, PunchGap, (slot, shift, progress, onBeat) =>
             {
                 slot.Punch.anchoredPosition = slot.PunchPosition + shift * CanvasSize;
                 slot.Punch.gameObject.SetActive(true);
@@ -79,19 +73,18 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene.Patterns
         {
             Vector2 start = isLeft ? new Vector2(0.21f, 0.43f) : new Vector2(0.79f, 0.43f);
             Vector2 target = isLeft ? new Vector2(0.72f, 0.43f) : new Vector2(0.28f, 0.43f);
-            return ShowArrow(sequence, duration, isLeft ? "HOOK LEFT" : "HOOK RIGHT", start, target, HookOrange, HookGap);
+            return ShowArrow(sequence, duration, start, target, HookOrange, HookGap);
         }
 
         public bool ShowUppercut(Sequence sequence, float duration, bool isLeft)
         {
             float x = isLeft ? 0.28f : 0.72f;
-            return ShowArrow(sequence, duration, isLeft ? "UPPER LEFT" : "UPPER RIGHT",
-                new Vector2(x, 0.13f), new Vector2(x, 0.67f), UppercutCyan, UppercutGap);
+            return ShowArrow(sequence, duration, new Vector2(x, 0.13f), new Vector2(x, 0.67f), UppercutCyan, UppercutGap);
         }
 
         public bool ShowDuck(Sequence sequence, float duration)
         {
-            return ShowDodge(sequence, duration, "DUCK", new Vector2(0f, 0.62f), Vector2.one,
+            return ShowDodge(sequence, duration, new Vector2(0f, 0.62f), Vector2.one,
                 fill => (new Vector2(0f, 1f - fill), Vector2.one));
         }
 
@@ -99,9 +92,9 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene.Patterns
         {
             // 왼쪽으로 피하라 = 오른쪽에서 공격이 온다 → 오른쪽 영역이 찬다
             if (isLeft)
-                return ShowDodge(sequence, duration, "SLIP LEFT", new Vector2(0.56f, 0f), Vector2.one,
+                return ShowDodge(sequence, duration, new Vector2(0.56f, 0f), Vector2.one,
                     fill => (new Vector2(1f - fill, 0f), Vector2.one));
-            return ShowDodge(sequence, duration, "SLIP RIGHT", Vector2.zero, new Vector2(0.44f, 1f),
+            return ShowDodge(sequence, duration, Vector2.zero, new Vector2(0.44f, 1f),
                 fill => (Vector2.zero, new Vector2(fill, 1f)));
         }
 
@@ -117,26 +110,19 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene.Patterns
             }
         }
 
-        private bool ShowArrow(Sequence sequence, float duration, string label, Vector2 start, Vector2 target, Color tint, Vector2 gap)
+        // 훅 · 어퍼: 글자 없이 화살표만
+        private bool ShowArrow(Sequence sequence, float duration, Vector2 start, Vector2 target, Color tint, Vector2 gap)
         {
-            return Show(sequence, duration, label, tint, gap, (slot, shift, progress, onBeat) =>
-            {
-                Vector2 size = slot.Arrow.rectTransform.rect.size;
-                // 글자는 화면 밖으로 안 나가게
-                Vector2 labelPosition = Vector2.up * ArrowLabelHeight + shift;
-                labelPosition.x = Mathf.Clamp(labelPosition.x, -LabelEdge, LabelEdge);
-                labelPosition.y = Mathf.Clamp(labelPosition.y, -LabelEdge, LabelEdge);
-                slot.LabelFrame.anchoredPosition = labelPosition * size;
-                slot.Arrow.Show(start + shift, target + shift, progress, onBeat, tint);
-            });
+            return Show(sequence, duration, gap, (slot, shift, progress, onBeat) =>
+                slot.Arrow.Show(start + shift, target + shift, progress, onBeat, tint));
         }
 
-        private bool ShowDodge(Sequence sequence, float duration, string label, Vector2 min, Vector2 max,
+        // 피하기: 글자 없이 빨간 위험 영역만
+        private bool ShowDodge(Sequence sequence, float duration, Vector2 min, Vector2 max,
             Func<float, (Vector2 Min, Vector2 Max)> fillArea)
         {
-            return Show(sequence, duration, label, DodgeRed, DodgeLabelGap, (slot, shift, progress, onBeat) =>
+            return Show(sequence, duration, Vector2.zero, (slot, shift, progress, onBeat) =>
             {
-                slot.LabelFrame.anchoredPosition = DodgeLabelPosition + shift * CanvasSize;
                 Stretch(slot.Region.rectTransform, min, max);
                 var (fillMin, fillMax) = fillArea(progress);
                 Stretch(slot.Meter.rectTransform, fillMin, fillMax);
@@ -150,8 +136,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene.Patterns
         }
 
         // KJS PatternViews.Show와 같은 역할: duration만큼 기다리는 동안 매 프레임 draw(슬롯, 옮길 거리, 진행도 0~1, 타이밍 지남)
-        private bool Show(Sequence sequence, float duration, string label, Color labelColor, Vector2 gap,
-            Action<Slot, Vector2, float, bool> draw)
+        private bool Show(Sequence sequence, float duration, Vector2 gap, Action<Slot, Vector2, float, bool> draw)
         {
             if (sequence == null || duration <= 0f) return false;
 
@@ -165,8 +150,13 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene.Patterns
 
                 Slot slot = _slots[index];
                 slot.Late = late;
+                // 모든 큐가 똑같이 타이밍 0.2초 뒤에 사라짐
+                if (elapsed > duration + StayAfterBeat)
+                {
+                    HideSlot(slot);
+                    return;
+                }
                 draw(slot, gap * SlotSteps[index], Mathf.Clamp01(elapsed / duration), late);
-                if (label != null) ShowLabel(slot, label, labelColor, elapsed);
             });
             return true;
         }
@@ -188,16 +178,6 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene.Patterns
             HideSlot(_slots[pick]);
             _slots[pick].Owner = sequence;
             return pick;
-        }
-
-        // 검은 리본 프레임에 색 글자가 "뿅" 하고 커지며 나타남
-        private static void ShowLabel(Slot slot, string label, Color color, float elapsed)
-        {
-            float pop = Mathf.Clamp01(elapsed / LabelPopTime);
-            slot.Label.text = label;
-            slot.Label.color = color;
-            slot.LabelFrame.localScale = Vector3.one * (Mathf.Lerp(0.7f, 1f, pop) + Mathf.Sin(Mathf.PI * pop) * 0.3f);
-            slot.LabelFrame.gameObject.SetActive(true);
         }
 
         private static void HideSlot(Slot slot)

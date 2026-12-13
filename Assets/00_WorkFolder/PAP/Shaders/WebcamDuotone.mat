@@ -32,7 +32,7 @@ Material:
     - _ColorMask: 15
     - _Edge: 0.25
     - _LineWidth: 1.5
-    - _Softness: 0.05
+    - _Softness: 0.015
     - _Stencil: 0
     - _StencilComp: 8
     - _StencilOp: 0
