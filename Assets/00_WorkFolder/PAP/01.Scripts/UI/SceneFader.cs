@@ -21,7 +21,11 @@ namespace _00_WorkFolder.PAP._01.Scripts.UI
             cover.alpha = 1f;   // 검은 화면으로 시작해서
         }
 
-        private void Start() => cover.DOFade(0f, FadeTime).SetUpdate(true).SetLink(gameObject);   // 밝아짐
+        private void Start()
+        {
+            cover.DOFade(0f, FadeTime).SetUpdate(true).SetLink(gameObject);   // 밝아짐
+            AudioListener.volume = 1f;   // 앞 씬에서 줄인 소리 다시 켜기
+        }
 
         // 검게 어두워진 뒤 씬 이동 (페이더가 없는 씬이면 바로 이동)
         public static void Load(string sceneName)
@@ -39,6 +43,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.UI
             if (_loading) return;
             _loading = true;
             cover.DOKill();
+            DOTween.To(() => AudioListener.volume, value => AudioListener.volume = value, 0f, FadeTime).SetUpdate(true).SetLink(gameObject);   // 소리도 같이 줄어듦
             cover.DOFade(1f, FadeTime).SetUpdate(true).SetLink(gameObject)
                 .OnComplete(() => SceneManager.LoadScene(sceneName));
         }
