@@ -11,7 +11,7 @@ namespace Mori.PoseDetection
     const float CalibrateTime = 1f;
     const float FistsUpHeight = 0.3f;   // 손목이 어깨보다 이만큼 위 (어깨너비 기준)
     const float SlipDistance = 0.14f;   // 어깨너비 * 이 값만큼 옆으로 가면 슬립
-    const float DuckDistance = 0.32f;   // 코~어깨 높이 * 이 값만큼 내려가면 덕
+    const float DuckDistance = 0.25f;   // 코~어깨 높이 * 이 값만큼 내려가면 덕 (0.32는 다 숙여야 잡혀서 늘 0.3~0.7초 늦었음)
     const float DuckOverSlip = 0.5f;    // 덕은 내려간 거리가 옆으로 간 거리 * 이 값보다 커야 함
     const float FollowTime = 2f;        // 가만히 있을 때 기준 위치가 따라오는 시간
     const float FollowTimeDodging = 8f; // 피하는 중엔 천천히 (너무 빨리 따라오면 피하기가 풀림)
