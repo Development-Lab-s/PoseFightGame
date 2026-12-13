@@ -22,7 +22,7 @@ namespace Mori.PoseDetection
     RightHook = 1 << 10,
   }
 
-  public sealed class PoseCatalog
+  public sealed partial class PoseCatalog   // 메뉴용 스와이프·주먹은 PoseCatalog.MenuGestures.cs
   {
     private static readonly PoseAction[] Actions =
     {
@@ -36,10 +36,10 @@ namespace Mori.PoseDetection
     // 펀치는 가만히 있어도 잡히는 일이 있어서 원래 값 쪽으로 절반쯤 되돌림 (흐릿한 손목 떨림이 펀치로 잡히던 것 방지)
     internal const float MinVisibility = 0.5f;               // (0.5) 원래대로
     internal const float PunchMinWristVisibility = 0.30f;    // (0.30) 원래대로
-    internal const float PunchMinForwardReach = 0.22f;       // (0.25)
-    internal const float PunchMinForwardChange = 0.09f;      // (0.10)
-    internal const float PunchMinReachChange = 0.19f;        // (0.22)
-    internal const float PunchMinArmExtension = 0.80f;       // (0.85)
+    internal const float PunchMinForwardReach = 0.20f;       // (0.25) 잽이 잘 안 잡혀서 0.22 → 0.20
+    internal const float PunchMinForwardChange = 0.085f;     // (0.10) 0.09 → 0.085
+    internal const float PunchMinReachChange = 0.17f;        // (0.22) 0.19 → 0.17
+    internal const float PunchMinArmExtension = 0.77f;       // (0.85) 0.80 → 0.77
     private const float PunchFallbackReach = 1.08f;          // (1.15)
     private const float PunchReturnRatio = 0.5f;             // 연타: 다음 펀치 전에 팔을 절반만 당겨도 됨 (원래: 시작 위치 + 0.08까지)
     internal const long PunchWindowMs = 450;                 // (350)
@@ -57,16 +57,8 @@ namespace Mori.PoseDetection
     private const float HookMaxHeightChange = 0.26f;         // (0.22)
     private const float HookMinForwardReach = 0.10f;         // (0.12)
     private const float HookMaxElbowAngle = 145f;            // (140)
-    private const long SettingsPoseHoldMs = 1000;
-    private const long SettingsPoseReleaseMs = 200;
-    private const float RaisedHandMinHeight = 0.20f;
-    private const float RaisedHandMinReach = -0.10f;
-    private const float RaisedHandMaxReach = 0.95f;
-    private const long PoseDropoutToleranceMs = 150;
     private const long CalibrationHoldMs = 1000;
     private const int CalibrationMinSamples = 8;
-    private const float MinArmSegment = 0.18f;
-    private const float MaxTPoseArmSlope = 0.45f;
     private const float SlipEnter = 0.14f;                   // (0.20)
     private const float SlipExit = 0.07f;                    // (0.10)
     private const float DuckEnter = 0.32f;                   // (0.45)
@@ -99,31 +91,20 @@ namespace Mori.PoseDetection
 
     private readonly ArmState _leftArm = new ArmState();
     private readonly ArmState _rightArm = new ArmState();
-    private long _settingsPoseStarted = -1;
-    private long _lastSettingsPoseTimestamp = -1;
-    private bool _settingsPoseLatched;
     private long _calibrationStarted;
-    private long _lastCalibrationPoseTimestamp;
     private int _calibrationFrames;
     // Screen-space nose X/Y, shoulder width, and nose-to-shoulder height.
     private Vector4 _calibrationMean;
-    private Vector4 _pendingBaseline;
     private Vector4 _baseline;
     private long _lastTimestamp = -1;
 
     public event Action<PoseAction, long> PoseRecognized;
-    internal event Action SettingsPoseRecognized;
     public PoseAction HeldPoses { get; private set; }
     public bool IsCalibrated => _baseline.z > 0f;
-    internal bool IsSettingsOpen { get; private set; }
-    internal bool HasPendingCalibration => _pendingBaseline.z > 0f;
 
     internal void Reset()
     {
-      CompleteCalibration(apply: false);
-      _settingsPoseStarted = -1;
-      _lastSettingsPoseTimestamp = -1;
-      _settingsPoseLatched = false;
+      _calibrationFrames = 0;
       _baseline = default;
       _lastTimestamp = -1;
       ResetActionTracking();
@@ -134,47 +115,27 @@ namespace Mori.PoseDetection
       _leftArm.Reset();
       _rightArm.Reset();
       HeldPoses = PoseAction.None;
+      ResetMenuGestures();
     }
 
-    internal void CompleteCalibration(bool apply)
-    {
-      if (apply && HasPendingCalibration)
-      {
-        _baseline = _pendingBaseline;
-        ResetActionTracking();
-      }
-      _pendingBaseline = default;
-      _calibrationFrames = 0;
-      IsSettingsOpen = false;
-    }
-
-    internal void Evaluate(PoseLandmarkerResult result, long timestamp, bool mirrored, float imageAspectRatio)
+    internal void Evaluate(PoseLandmarkerResult result, long timestamp, bool mirrored)
     {
       long frameGap = _lastTimestamp < 0 ? 0 : timestamp - _lastTimestamp;
       if (_lastTimestamp >= 0 && (frameGap <= 0 || frameGap > PunchWindowMs))
       {
         ResetActionTracking();
         _calibrationFrames = 0;
-        _settingsPoseStarted = -1;
       }
       _lastTimestamp = timestamp;
 
       var poses = result.poseLandmarks;
       var screenJoints = poses != null && poses.Count > 0 ? poses[0].landmarks : null;
-      var openSettings = SettingsPoseRecognized;
-      bool isSettingsPose = openSettings != null && UpdateSettingsPose(screenJoints, timestamp);
-      if (IsSettingsOpen || (openSettings == null && !IsCalibrated))
+      EvaluateMenuGestures(screenJoints, timestamp, mirrored);   // 캘리브레이션 없이 동작
+      bool wasCalibrated = IsCalibrated;
+      if (!wasCalibrated)
       {
-        UpdateCalibrationPose(screenJoints, timestamp, imageAspectRatio);
-        if (openSettings == null && HasPendingCalibration) CompleteCalibration(apply: true);
-        return;
-      }
-      if (!IsCalibrated || isSettingsPose)
-      {
-        HeldPoses = PoseAction.None;
-        _leftArm.ClearSamples();
-        _rightArm.ClearSamples();
-        return;
+        UpdateCalibration(screenJoints, timestamp);
+        if (!IsCalibrated) return;
       }
 
       var held = GetScreenPose(screenJoints, mirrored);
@@ -209,6 +170,8 @@ namespace Mori.PoseDetection
 
       var entered = held & ~HeldPoses;
       HeldPoses = held;
+      // Record the starting pose without treating calibration as a game input.
+      if (!wasCalibrated) return;
       entered |= armActions;
       foreach (var action in Actions)
       {
@@ -220,77 +183,29 @@ namespace Mori.PoseDetection
     private static bool IsVisible(List<NormalizedLandmark> joints, int index)
       => joints != null && joints.Count > index && (joints[index].visibility ?? 0f) >= MinVisibility;
 
-    private bool UpdateSettingsPose(List<NormalizedLandmark> joints, long timestamp)
-    {
-      if (!IsRaisedHandsPose(joints))
-      {
-        long sinceLastMatch = timestamp - _lastSettingsPoseTimestamp;
-        if (sinceLastMatch > PoseDropoutToleranceMs) _settingsPoseStarted = -1;
-        if (sinceLastMatch >= SettingsPoseReleaseMs) _settingsPoseLatched = false;
-        return false;
-      }
-
-      _lastSettingsPoseTimestamp = timestamp;
-      if (_settingsPoseLatched || IsSettingsOpen) return true;
-
-      if (_settingsPoseStarted < 0) _settingsPoseStarted = timestamp;
-      if (timestamp - _settingsPoseStarted >= SettingsPoseHoldMs)
-      {
-        _settingsPoseLatched = true;
-        IsSettingsOpen = true;
-        _settingsPoseStarted = -1;
-        _calibrationFrames = 0;
-        ResetActionTracking();
-        SettingsPoseRecognized?.Invoke();
-      }
-      return true;
-    }
-
-    private static bool IsRaisedHandsPose(List<NormalizedLandmark> joints)
+    private void UpdateCalibration(List<NormalizedLandmark> joints, long timestamp)
     {
       if (!IsVisible(joints, 0) || !IsVisible(joints, 11) || !IsVisible(joints, 12) ||
-          !IsVisible(joints, 15) || !IsVisible(joints, 16)) return false;
+          !IsVisible(joints, 15) || !IsVisible(joints, 16))
+      {
+        _calibrationFrames = 0;
+        return;
+      }
 
       var nose = joints[0];
       var leftShoulder = joints[11];
       var rightShoulder = joints[12];
       float width = Mathf.Abs(leftShoulder.x - rightShoulder.x);
       float headHeight = (leftShoulder.y + rightShoulder.y) * 0.5f - nose.y;
-      if (width < 0.06f || headHeight < 0.025f) return false;
-
-      float minHeight = headHeight * RaisedHandMinHeight;
-      float leftOutward = Mathf.Sign(leftShoulder.x - rightShoulder.x);
-      return IsRaisedArm(joints, 11, leftOutward, minHeight, width) &&
-        IsRaisedArm(joints, 12, -leftOutward, minHeight, width);
-    }
-
-    private static bool IsRaisedArm(List<NormalizedLandmark> joints, int shoulderIndex,
-      float outward, float minHeight, float shoulderWidth)
-    {
-      var shoulder = joints[shoulderIndex];
-      var wrist = joints[shoulderIndex + 4];
-      float reach = (wrist.x - shoulder.x) * outward / shoulderWidth;
-      if (shoulder.y - wrist.y < minHeight || reach < RaisedHandMinReach || reach > RaisedHandMaxReach) return false;
-
-      int elbowIndex = shoulderIndex + 2;
-      if (!IsVisible(joints, elbowIndex)) return true;
-
-      var elbow = joints[elbowIndex];
-      return (elbow.x - shoulder.x) * outward >= shoulderWidth * MinArmSegment && elbow.y - wrist.y >= minHeight;
-    }
-
-    private void UpdateCalibrationPose(List<NormalizedLandmark> joints, long timestamp, float imageAspectRatio)
-    {
-      if (HasPendingCalibration) return;
-      if (!TryGetTPoseSample(joints, imageAspectRatio, out var sample))
+      if (width < 0.06f || headHeight < 0.025f ||
+          leftShoulder.y - joints[15].y < headHeight * 0.2f ||
+          rightShoulder.y - joints[16].y < headHeight * 0.2f)
       {
-        if (timestamp - _lastCalibrationPoseTimestamp > PoseDropoutToleranceMs) _calibrationFrames = 0;
+        _calibrationFrames = 0;
         return;
       }
-      _lastCalibrationPoseTimestamp = timestamp;
 
-      float width = sample.z;
-      float headHeight = sample.w;
+      var sample = new Vector4(nose.x, nose.y, width, headHeight);
       var mean = _calibrationMean;
       bool moved = Mathf.Abs(sample.x - mean.x) > width * 0.12f ||
         Mathf.Abs(sample.y - mean.y) > headHeight * 0.20f || Mathf.Abs(width - mean.z) > width * 0.15f;
@@ -307,42 +222,7 @@ namespace Mori.PoseDetection
       if (_calibrationFrames < CalibrationMinSamples || timestamp - _calibrationStarted < CalibrationHoldMs)
         return;
 
-      _pendingBaseline = _calibrationMean;
-    }
-
-    private static bool AreArmsVisible(List<NormalizedLandmark> joints)
-      => IsVisible(joints, 11) && IsVisible(joints, 12) && IsVisible(joints, 13) &&
-        IsVisible(joints, 14) && IsVisible(joints, 15) && IsVisible(joints, 16);
-
-    private static bool TryGetTPoseSample(List<NormalizedLandmark> joints, float imageAspectRatio, out Vector4 sample)
-    {
-      sample = default;
-      if (!IsVisible(joints, 0) || !AreArmsVisible(joints)) return false;
-
-      var nose = joints[0];
-      var leftShoulder = joints[11];
-      var rightShoulder = joints[12];
-      float width = Mathf.Abs(leftShoulder.x - rightShoulder.x);
-      float headHeight = (leftShoulder.y + rightShoulder.y) * 0.5f - nose.y;
-      if (width < 0.06f || headHeight < 0.025f) return false;
-
-      float leftOutward = Mathf.Sign(leftShoulder.x - rightShoulder.x);
-      float minSegment = width * MinArmSegment;
-      if (!IsHorizontalArmSegment(leftShoulder, joints[13], leftOutward, minSegment, imageAspectRatio) ||
-          !IsHorizontalArmSegment(joints[13], joints[15], leftOutward, minSegment, imageAspectRatio) ||
-          !IsHorizontalArmSegment(rightShoulder, joints[14], -leftOutward, minSegment, imageAspectRatio) ||
-          !IsHorizontalArmSegment(joints[14], joints[16], -leftOutward, minSegment, imageAspectRatio)) return false;
-
-      sample = new Vector4(nose.x, nose.y, width, headHeight);
-      return true;
-    }
-
-    private static bool IsHorizontalArmSegment(NormalizedLandmark start, NormalizedLandmark end,
-      float outward, float minSegment, float imageAspectRatio)
-    {
-      float horizontal = (end.x - start.x) * outward;
-      return horizontal >= minSegment &&
-        Mathf.Abs(end.y - start.y) <= horizontal * imageAspectRatio * MaxTPoseArmSlope;
+      _baseline = _calibrationMean;
     }
 
     internal Vector3 GuideLines => GetGuideLines(SlipEnter, DuckEnter);

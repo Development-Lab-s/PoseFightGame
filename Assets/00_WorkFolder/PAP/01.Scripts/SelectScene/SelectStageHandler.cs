@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using _00_WorkFolder.PAP._01.Scripts.SelectScene.Stage;
 using DG.Tweening;
 using MoreMountains.Feedbacks;
+using Mori.PoseDetection;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -14,7 +15,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene
         public List<MapStage> mapStages;
 
         [SerializeField] private DragAndDropMove moveDrag;
-        [SerializeField] private SelectPoseInput poseInput;
+        [SerializeField] private PoseDetectionRunner runner;   // 스와이프·주먹 인식은 PoseCatalog (MenuSwiped / MenuPunched)
         [SerializeField] private MMF_Player swipeLeftFeedback;
         [SerializeField] private MMF_Player swipeRightFeedback;
         [SerializeField] private MMF_Player punchFeedback;
@@ -35,17 +36,21 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene
 
         private void OnEnable()
         {
-            if (poseInput == null) return;
-            poseInput.Swiped += Step;
-            poseInput.Punched += Confirm;
+            if (runner == null) return;
+            runner.Catalog.MenuSwiped += OnSwiped;
+            runner.Catalog.MenuPunched += OnPunched;
         }
 
         private void OnDisable()
         {
-            if (poseInput == null) return;
-            poseInput.Swiped -= Step;
-            poseInput.Punched -= Confirm;
+            if (runner == null) return;
+            runner.Catalog.MenuSwiped -= OnSwiped;
+            runner.Catalog.MenuPunched -= OnPunched;
         }
+
+        private void OnSwiped(int direction, long timestamp) => Step(direction);
+
+        private void OnPunched(long timestamp) => Confirm();
 
         private void Start()
         {

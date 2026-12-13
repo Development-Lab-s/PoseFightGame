@@ -15,7 +15,7 @@ EditorBuildSettings:
     path: Assets/00_WorkFolder/PAP/00.Scenes/SelectScene.unity
     guid: 5f938e595b03d034b849100ec0e8f518
   - enabled: 1
-    path: Assets/00_WorkFolder/SUH/Scene/characterScene_toon.unity
+    path: Assets/00_WorkFolder/SUH/_Scenes/characterScene_toon.unity
     guid: 5f2ba08bfca6d9d4f813ca3fa83d5968
   - enabled: 1
     path: Assets/00_WorkFolder/PAP/00.Scenes/BattleScene.unity
