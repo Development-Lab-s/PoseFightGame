@@ -200,7 +200,11 @@ public class MusicPlayer : MonoBehaviour
                 continue;
             }
             // 받을 수 있는 노트가 여러 개면 먼저 온 노트부터 (잽 두 번 노트에서 늦은 첫 잽이 두 번째 노트를 가져가서 첫 노트가 MISS 났었음)
-            if (best != null && difference >= bestDifference) continue;
+            // 단 PERFECT로 딱 맞춘 노트가 있으면 그 노트 (첫 노트를 건너뛰고 둘째를 딱 맞췄는데 첫 노트로 가서 둘째가 MISS 났었음)
+            bool bestIsPerfect = best != null && Mathf.Abs(bestDifference) <= PerfectWindow;
+            bool isPerfect = Mathf.Abs(difference) <= PerfectWindow;
+            if (best != null && bestIsPerfect) continue;
+            if (best != null && !isPerfect && difference >= bestDifference) continue;
             best = note;
             bestDifference = difference;
         }
