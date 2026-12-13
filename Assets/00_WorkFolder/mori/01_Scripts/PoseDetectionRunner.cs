@@ -23,6 +23,11 @@ namespace Mori.PoseDetection
     long _boxTime;
     int _searchStep;
 
+    void Awake()
+    {
+      Catalog.LoadCalibration();   // 메인 메뉴에서 저장한 보정값이 있으면 바로 사용
+    }
+
     void Start()
     {
       _pose = new RtmPoseModel(_model);

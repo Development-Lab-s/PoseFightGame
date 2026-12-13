@@ -54,7 +54,7 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
             moveDrag.enabled = false;
             if (choices.Length == 0) return;
             Layout(0f);
-            if (recordView != null) recordView.Show(choices[0].StageName, 1, TotalScore());
+            if (recordView != null) recordView.Show(choices[0].StageName, 1);
         }
 
         private void Update()
@@ -95,7 +95,7 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
         {
             _turn?.Kill();
             _index = index;
-            if (recordView != null) recordView.Show(choices[index].StageName, index + 1, TotalScore());
+            if (recordView != null) recordView.Show(choices[index].StageName, index + 1);
 
             float delta = Mathf.DeltaAngle(_angle, index * StepAngle);
             if (Mathf.Approximately(Mathf.Abs(delta), 180f))

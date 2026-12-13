@@ -45,6 +45,7 @@ static class UiSnapshot
     static void Snap(string job)
     {
         if (job == "select") { SnapSelect(); return; }
+        if (job == "main") { SnapMain(); return; }
         Scene scene = EditorSceneManager.OpenPreviewScene(BattlePath);
         var restore = new List<Action>();
         try
@@ -88,6 +89,26 @@ static class UiSnapshot
                 canvases = new List<Canvas> { hud.GetComponent<Canvas>(), cues.GetComponent<Canvas>(), stamp.GetComponent<Canvas>() };
             }
             Render(scene, canvases, job);
+        }
+        finally
+        {
+            EditorSceneManager.ClosePreviewScene(scene);
+        }
+    }
+
+    static void SnapMain()
+    {
+        Scene scene = EditorSceneManager.OpenPreviewScene("Assets/00_WorkFolder/PAP/00.Scenes/MainMenu.unity");
+        try
+        {
+            Transform canvas = Find(scene, "Main Menu Canvas");
+            var none = new List<Action>();
+            ((RectTransform)canvas.Find("Play Bar/Hold Track/Hold Bar")).anchorMax = new Vector2(0.6f, 1f);
+            // 웹캠 대신 스크래치 폴더 사진 (가드 자세 복서)
+            var fake = new Texture2D(2, 2);
+            fake.LoadImage(File.ReadAllBytes(Path.Combine(Dir, "idle.png")));
+            canvas.Find("Art/Camera").GetComponent<UnityEngine.UI.RawImage>().texture = fake;
+            Render(scene, new List<Canvas> { canvas.GetComponent<Canvas>() }, "main");
         }
         finally
         {

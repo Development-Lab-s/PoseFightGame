@@ -59,7 +59,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene
             currentStage?.IsSelectObject(false);
             currentStage = targetStage;
             currentStage?.IsSelectObject(true);
-            if (recordView != null) recordView.Show(StageName(targetStage), currentIndex + 1, TotalScore());
+            if (recordView != null) recordView.Show(StageName(targetStage), currentIndex + 1);
 
             moveDrag.MoveCameraInstance(targetStage.transform.position);
         }

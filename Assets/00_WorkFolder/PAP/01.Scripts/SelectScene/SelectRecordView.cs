@@ -12,16 +12,14 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene
         [SerializeField] private TMP_Text clearText;   // 깬 적 있으면 CRUSHED!
         [SerializeField] private TMP_Text gradeText;
         [SerializeField] private TMP_Text stageNumberText;   // 1-1, 1-2 ...
-        [SerializeField] private TMP_Text totalText;         // 모든 스테이지 베스트 점수 합
 
         private const string NoRecord = "-";
 
-        public void Show(string stage, int number, int total)
+        public void Show(string stage, int number)
         {
             BattleRecords.Record record = BattleRecords.Load(stage);
             stageNameText.text = stage;
             stageNumberText.text = $"1-{number}";
-            totalText.text = Dots(total);
             bestScoreText.text = record.Exists ? Dots(record.Score) : NoRecord;
             accuracyText.text = record.Exists ? $"{record.Accuracy:0.0}%" : NoRecord;
             clearText.text = record.Exists ? "CRUSHED!" : "NOT PLAYED";

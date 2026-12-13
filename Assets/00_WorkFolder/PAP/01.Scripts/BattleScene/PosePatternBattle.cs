@@ -1,6 +1,9 @@
+using System.Collections;
 using System.Linq;
 using _00_WorkFolder.JUN.Script.Music;
+using DG.Tweening;
 using Mori.PoseDetection;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
@@ -18,8 +21,12 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         [SerializeField] private PoseDetectionRunner runner;
         [SerializeField] private GameObject calibrationPrompt;
         [SerializeField] private ComicFX.ComicImpactFX comic;
+        [SerializeField] private TMP_Text countdownText;   // 3, 2, 1, GO!
 
         private const float ImpactLead = 0.4f;
+        private const float CountStep = 0.8f;      // 숫자 하나 보여주는 시간
+        private const float CountPopScale = 1.6f;  // 숫자가 크게 나왔다가 줄어듦
+        private const float CountPopTime = 0.25f;
         private const PoseAction Dodges = PoseAction.Duck | PoseAction.LeftSlip | PoseAction.RightSlip;
 
         private PatternMarker[] _attacks = System.Array.Empty<PatternMarker>();
@@ -37,7 +44,25 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
             _started = true;
             _next = 0;
             _lastTime = 0.0;
-            music.Play();
+            StartCoroutine(CountdownThenPlay());
+        }
+
+        // 3 → 2 → 1 → GO! 와 함께 음악 시작.
+        // 보정은 메인 메뉴에서 저장해 둠. 메인 메뉴를 안 거치고 바로 켰을 때만 주먹 들기를 기다림
+        private IEnumerator CountdownThenPlay()
+        {
+            while (!runner.Catalog.IsCalibrated) yield return null;
+
+            foreach (string count in new[] { "3", "2", "1", "GO!" })
+            {
+                if (count == "GO!") music.Play();
+                countdownText.text = count;
+                countdownText.gameObject.SetActive(true);
+                countdownText.transform.localScale = Vector3.one * CountPopScale;
+                countdownText.transform.DOScale(1f, CountPopTime).SetEase(Ease.OutBack).SetLink(gameObject);
+                yield return new WaitForSeconds(CountStep);
+            }
+            countdownText.gameObject.SetActive(false);
         }
 
         private void Update()
