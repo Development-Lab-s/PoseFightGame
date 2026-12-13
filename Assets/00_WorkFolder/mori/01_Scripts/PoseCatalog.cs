@@ -12,6 +12,9 @@ namespace Mori.PoseDetection
 
     public PoseAction HeldPoses { get; private set; }   // 지금 하고 있는 피하기
     public bool IsCalibrated => _dodge.IsCalibrated;
+    public float CalibrateProgress => _dodge.Progress;   // 주먹 들고 버틴 정도 0~1
+    public void LoadCalibration() => _dodge.Load();      // 저장된 보정값 (메인 메뉴에서 잡은 것)
+    public void Recalibrate() => _dodge.Recalibrate();   // 메인 메뉴: 다시 잡기
     public Vector3 GuideLines => _dodge.GuideLines;
 
     PunchDetector _leftArm = new PunchDetector(true);
