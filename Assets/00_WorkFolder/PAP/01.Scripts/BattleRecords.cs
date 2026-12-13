@@ -1,3 +1,4 @@
+using _00_WorkFolder.JUN.Script.Music;
 using UnityEngine;
 
 namespace _00_WorkFolder.PAP._01.Scripts
@@ -7,6 +8,7 @@ namespace _00_WorkFolder.PAP._01.Scripts
     public static class BattleRecords
     {
         public static string CurrentStage = "The Gym";   // 선택 화면에서 고른 스테이지 이름 (SelectStageHandler가 넣음)
+        public static MusicData CurrentMusic;            // 선택 화면에서 고른 노래 (비어 있으면 전투 씬에 넣어 둔 노래)
 
         public struct Record
         {

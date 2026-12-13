@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using _00_WorkFolder.JUN.Script.Music;
+using _00_WorkFolder.PAP._01.Scripts;
 using _00_WorkFolder.PAP._01.Scripts.BattleScene.Patterns;
 using DG.Tweening;
 using Mori.PoseDetection;
@@ -72,6 +73,7 @@ public class MusicPlayer : MonoBehaviour
     {
         _director = GetComponent<PlayableDirector>();
         _director.playOnAwake = false;
+        if (BattleRecords.CurrentMusic != null) _musicData = BattleRecords.CurrentMusic;   // 선택 화면에서 고른 노래
     }
 
     private void OnEnable()

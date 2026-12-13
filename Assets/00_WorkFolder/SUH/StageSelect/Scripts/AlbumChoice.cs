@@ -1,3 +1,4 @@
+using _00_WorkFolder.JUN.Script.Music;
 using _00_WorkFolder.PAP._01.Scripts.SelectScene.Stage;
 using _00_WorkFolder.SUH.ArenaFX.Scripts;
 using DG.Tweening;
@@ -30,6 +31,7 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
 
         public CDCaseReveal Album => album;
         public string StageName => stage.GetStageData() != null ? stage.GetStageData().stageName : stage.name;
+        public MusicData Music => stage.GetStageData() != null ? stage.GetStageData().music : null;
 
         private void OnEnable()
         {

@@ -1057,7 +1057,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._01.Scripts.SelectScene.Stage.MapStage
   model: {fileID: 248391646}
-  stageData: {fileID: 11400000, guid: 03cd63129e6387c468aacd96c0d29270, type: 2}
+  stageData: {fileID: 11400000, guid: c322f2dd0b8d56a4ea948880350030e4, type: 2}
   spotLight: {fileID: 625146527}
   beam: {fileID: 1325187277}
 --- !u!1 &248391645
@@ -3128,7 +3128,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._01.Scripts.SelectScene.Stage.MapStage
   model: {fileID: 1138245377}
-  stageData: {fileID: 11400000, guid: 4f0240aee321c1b429fc6f0af7773fb7, type: 2}
+  stageData: {fileID: 11400000, guid: 7f165ddfdb2b9db4181b51755f32ee09, type: 2}
   spotLight: {fileID: 782321726}
   beam: {fileID: 1530338833}
 --- !u!1 &493986340
@@ -11652,7 +11652,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._01.Scripts.SelectScene.Stage.MapStage
   model: {fileID: 1181724741}
-  stageData: {fileID: 11400000, guid: 03cd63129e6387c468aacd96c0d29270, type: 2}
+  stageData: {fileID: 11400000, guid: d252e55148fd86c49b4b85570c5d95b4, type: 2}
   spotLight: {fileID: 1327311889}
   beam: {fileID: 736474218}
 --- !u!65 &1276803960
@@ -17036,8 +17036,8 @@ MonoBehaviour:
             m_RotationOrder: 4
           Initialized: 0
           ConditionPropertyName: 
-          EnumConditionPropertyName: 
-          EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
+          EnumConditionPropertyName: Mode
+          EnumConditions: 0100010000000000000000000000000000000000000000000000000000000000
         CurveRemapZero: 0
         CurveRemapOne: 0.55
         DestinationAlpha: 1
@@ -19576,7 +19576,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._01.Scripts.SelectScene.Stage.MapStage
   model: {fileID: 1810656003}
-  stageData: {fileID: 11400000, guid: 4f0240aee321c1b429fc6f0af7773fb7, type: 2}
+  stageData: {fileID: 11400000, guid: 6a3ec25527a5f964c922f0f014a389b1, type: 2}
   spotLight: {fileID: 53509705}
   beam: {fileID: 476999537}
 --- !u!65 &2004953953

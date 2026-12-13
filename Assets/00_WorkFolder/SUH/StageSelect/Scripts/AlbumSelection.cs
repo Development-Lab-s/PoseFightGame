@@ -123,6 +123,7 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
             _confirmed = true;
             var selected = choices[_index];
             BattleRecords.CurrentStage = selected.StageName;
+            BattleRecords.CurrentMusic = selected.Music;
             punchFeedback?.PlayFeedbacks();
             viewCamera.transform.DOKill();
             moveDrag.enabled = false;
