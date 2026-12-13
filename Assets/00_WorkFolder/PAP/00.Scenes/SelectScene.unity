@@ -5043,7 +5043,6 @@ MonoBehaviour:
   clearText: {fileID: 1299389095}
   gradeText: {fileID: 639980080}
   stageNumberText: {fileID: 271004325}
-  totalText: {fileID: 1440635165}
 --- !u!225 &645797370
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -8451,8 +8450,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 111111111
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: a21c0077902b1184aae219f1b7111519, type: 2}
-  m_sharedMaterial: {fileID: -7108219573487179704, guid: a21c0077902b1184aae219f1b7111519, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: e9de802307c9af9498dd2cd7c10242d1, type: 2}
+  m_sharedMaterial: {fileID: -3664261569755178026, guid: e9de802307c9af9498dd2cd7c10242d1, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
