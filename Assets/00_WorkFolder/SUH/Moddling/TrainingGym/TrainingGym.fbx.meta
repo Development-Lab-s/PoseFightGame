@@ -1,0 +1,285 @@
+fileFormatVersion: 2
+guid: 9e8567c9dd898ac4089015ce0c744874
+ModelImporter:
+  serializedVersion: 24200
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Apron - Midnight
+    second: {fileID: 2100000, guid: 9c8c79b25a32b84419930bb0d5895d3e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Bench pads - Black leather
+    second: {fileID: 2100000, guid: 9fa8d8f2d0a37414f99a3cd14e81c09a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Brick - Fired clay
+    second: {fileID: 2100000, guid: fab88eaf64558fd4c911061d84b6c8fb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Canvas - Slate blue
+    second: {fileID: 2100000, guid: 4e712061258b54149a57db4e559cd3e7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Corner - Royal blue
+    second: {fileID: 2100000, guid: 480d1f60882d00f41923a5454ca26d80, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Corner - Vermilion
+    second: {fileID: 2100000, guid: f40711756badd394791a4ca7744597dc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Daylight - Frosted glass
+    second: {fileID: 2100000, guid: 70cbfcc5ce0d75c40a34847dd89cd629, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Drinks
+    second: {fileID: 2100000, guid: a1da63da195e49c43b3c52b054cd6ad1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Dumbbell
+    second: {fileID: 2100000, guid: 7a118a0ebe00d6c4b94bfeefa0c34b19, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Fluorescent - Diffuser
+    second: {fileID: 2100000, guid: f128802c9ec6e7947a2e59cf81eb85d0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GalvanizedSteel
+    second: {fileID: 2100000, guid: 9d639891143e8f1448a8098b66ef27bd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: InclineSitupBench - Graphite
+    second: {fileID: 2100000, guid: 496d3722486aa844e9f42315942379b6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LegBenchAdjust - Graphite
+    second: {fileID: 2100000, guid: 496d3722486aa844e9f42315942379b6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Lockers
+    second: {fileID: 2100000, guid: 2bf94b7712f3b2f469d16a89f1c2cf10, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Maple - Gym floor
+    second: {fileID: 2100000, guid: 94f029d7d18212240a979f039cda6f75, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: NeonLight
+    second: {fileID: 2100000, guid: d4bb76f00d285b64d953a1aefe3bba83, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Posts - Gunmetal
+    second: {fileID: 2100000, guid: 16cf5f0133e5310469191f4f3d0f45d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PowerLifting
+    second: {fileID: 2100000, guid: 3693fbbf44e35f04aae20b4e88a5f704, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PracticeDummy
+    second: {fileID: 2100000, guid: ee47fddca6ee32e4f8bbb0b6e029f3d4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: PunchBag
+    second: {fileID: 2100000, guid: c52e9ef2301ca0848add573772059dc6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RingAKS
+    second: {fileID: 2100000, guid: a81ef0c239828ae4fbb6f1959cd90e36, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Roof - Charcoal
+    second: {fileID: 2100000, guid: e5a85ce17b3eda342a57de74013f9aa6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Ropes - Chalk
+    second: {fileID: 2100000, guid: 419c7d812078e22428cc7b3631551e39, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: RubberBench
+    second: {fileID: 2100000, guid: 4239add03321a1840992fa15ac290d1e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: SitupBench
+    second: {fileID: 2100000, guid: 9612ae330db5ad745aeccf31f434aaa7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Speedbag
+    second: {fileID: 2100000, guid: 7f12590779dc2dd4296b1ba483a4b60f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VendingMachine
+    second: {fileID: 2100000, guid: 00482b0f14494b2479c805ba7c18f3a3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: VendingMachineFrame
+    second: {fileID: 2100000, guid: a4a76a61383f2e249b6f2f4bf49ae4fa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Wall bars - Ash
+    second: {fileID: 2100000, guid: b6c6cdc909a213946ad25ac19efc5fec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WeightliftingBench
+    second: {fileID: 2100000, guid: d654587370c000242b5e4aabedbf91d0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Weights
+    second: {fileID: 2100000, guid: 16521da933f3ada4289ccb62859de8ab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Weights Alt
+    second: {fileID: 2100000, guid: 16521da933f3ada4289ccb62859de8ab, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WeightsBench - Graphite
+    second: {fileID: 2100000, guid: 496d3722486aa844e9f42315942379b6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WorkoutBenchRestBar - Graphite
+    second: {fileID: 2100000, guid: 496d3722486aa844e9f42315942379b6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: WorkoutMat - Graphite
+    second: {fileID: 2100000, guid: 92a1f5523588ebb429db990f41ca68da, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 1
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 2
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 0
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
