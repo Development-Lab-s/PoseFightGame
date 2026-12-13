@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._01.Scripts.SelectScene.Stage.StageDataSO
   stageName: Its me
   music: {fileID: 11400000, guid: ba3014275a844c35a9f9351fe4eca271, type: 2}
+  previewClip: {fileID: 8300000, guid: a32c3dfe7225b4a4493cac15e661466a, type: 3}
+  previewStart: 0.24

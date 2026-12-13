@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._01.Scripts.SelectScene.Stage.StageDataSO
   stageName: Billie Jean
   music: {fileID: 11400000, guid: 2d7a79e6dc2940ee8cc27574e9914fc1, type: 2}
+  previewClip: {fileID: 8300000, guid: b471b28849fb1fe4791e5f0401dba00d, type: 3}
+  previewStart: 1.22

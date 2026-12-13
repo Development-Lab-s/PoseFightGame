@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._01.Scripts.SelectScene.Stage.StageDataSO
   stageName: Take Over
   music: {fileID: 11400000, guid: 4766b179a226a8942bfbfc59a5ecdcb7, type: 2}
+  previewClip: {fileID: 8300000, guid: c27433641a1b4023a5e437a3a5f055c8, type: 3}
+  previewStart: 0.42
