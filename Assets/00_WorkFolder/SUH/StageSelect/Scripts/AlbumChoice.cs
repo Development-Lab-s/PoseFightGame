@@ -30,8 +30,9 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
         private float _focus = -1f;
 
         public CDCaseReveal Album => album;
-        public string StageName => stage.GetStageData() != null ? stage.GetStageData().stageName : stage.name;
-        public MusicData Music => stage.GetStageData() != null ? stage.GetStageData().music : null;
+        public StageDataSO StageData => stage.GetStageData();
+        public string StageName => StageData != null ? StageData.stageName : stage.name;
+        public MusicData Music => StageData != null ? StageData.music : null;
 
         private void OnEnable()
         {

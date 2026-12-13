@@ -1,6 +1,7 @@
 using System.Collections;
 using _00_WorkFolder.PAP._01.Scripts;
 using _00_WorkFolder.PAP._01.Scripts.SelectScene;
+using _00_WorkFolder.PAP._01.Scripts.SelectScene.Stage;
 using DG.Tweening;
 using MoreMountains.Feedbacks;
 using Mori.PoseDetection;
@@ -27,16 +28,27 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
         [SerializeField] private MMF_Player swipeRightFeedback;
         [SerializeField] private MMF_Player punchFeedback;
         [SerializeField] private SelectRecordView recordView;
+        [SerializeField, Range(0f, 1f)] private float previewVolume = 0.5f;
 
         private const string NextScene = "characterScene_toon";
+        private AudioSource _preview;
         private int _index;
         private float _angle;
         private Tween _turn;
         private float StepAngle => 360f / choices.Length;
         private bool _confirmed;
 
+        private void Awake()
+        {
+            _preview = gameObject.AddComponent<AudioSource>();
+            _preview.playOnAwake = false;
+            _preview.spatialBlend = 0f;
+            _preview.loop = true;
+        }
+
         private void OnEnable()
         {
+            if (!_confirmed && choices.Length > 0) SetPreview(choices[_index].StageData);
             if (runner == null) return;
             runner.Catalog.MenuSwiped += Step;
             runner.Catalog.MenuPunched += Confirm;   // 확실한 잽만 (손 살짝 든 건 무시)
@@ -44,9 +56,39 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
 
         private void OnDisable()
         {
+            _preview.DOKill();
+            _preview.Stop();
             if (runner == null) return;
             runner.Catalog.MenuSwiped -= Step;
             runner.Catalog.MenuPunched -= Confirm;
+        }
+
+        private void SetPreview(StageDataSO stage)
+        {
+            // Cancel the pending clip swap as well as the fade on rapid swipes.
+            _preview.DOKill();
+            AudioClip clip = stage != null ? stage.previewClip : null;
+            if (_preview.isPlaying && _preview.clip == clip)
+            {
+                _preview.DOFade(previewVolume, 0.2f).SetUpdate(true);
+                return;
+            }
+
+            void SwapClip()
+            {
+                _preview.Stop();
+                _preview.clip = clip;
+                if (clip == null) return;
+                _preview.volume = 0f;
+                _preview.time = stage.previewStart < clip.length ? stage.previewStart : 0f;
+                _preview.Play();
+                _preview.DOFade(previewVolume, 0.25f).SetUpdate(true);
+            }
+
+            if (_preview.isPlaying)
+                _preview.DOFade(0f, 0.18f).SetUpdate(true).OnComplete(SwapClip);
+            else
+                SwapClip();
         }
 
         private void Start()
@@ -95,6 +137,7 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
         {
             _turn?.Kill();
             _index = index;
+            SetPreview(choices[index].StageData);
             if (recordView != null) recordView.Show(choices[index].StageName, index + 1);
 
             float delta = Mathf.DeltaAngle(_angle, index * StepAngle);
@@ -121,6 +164,7 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
         {
             if (_confirmed || choices.Length == 0) return;
             _confirmed = true;
+            SetPreview(null);
             var selected = choices[_index];
             BattleRecords.CurrentStage = selected.StageName;
             BattleRecords.CurrentMusic = selected.Music;
