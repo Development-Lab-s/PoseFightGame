@@ -18,11 +18,6 @@ namespace Mori.PoseDetection
     DodgeDetector _dodge = new DodgeDetector();
     SwipeDetector _swipe = new SwipeDetector();
 
-    // 한 팔로 치면 몸이 돌아서 반대 팔도 같이 움직임. 바로 뒤에 나온 반대 팔 펀치는 무시
-    const float OtherArmLock = 0.15f;
-    float _lastPunchTime = -1f;
-    bool _lastPunchLeft;
-
     public void Evaluate(PoseFrame frame)
     {
       if (!frame.IsVisible(BodyJoint.LeftShoulder) || !frame.IsVisible(BodyJoint.RightShoulder)) return;
@@ -31,8 +26,9 @@ namespace Mori.PoseDetection
       int swipe = _swipe.Detect(frame, time);
       if (swipe != 0) MenuSwiped?.Invoke(swipe);
 
-      Punch(_leftArm.Detect(frame, time), true, time);
-      Punch(_rightArm.Detect(frame, time), false, time);
+      // 반대 팔이 같이 움직여서 나온 펀치도 그냥 보냄 (막으면 진짜 펀치가 같이 막혔음. 노트가 종류로 걸러 줌)
+      SendPunch(_leftArm.Detect(frame, time));
+      SendPunch(_rightArm.Detect(frame, time));
 
       if (!_dodge.IsCalibrated)
       {
@@ -46,13 +42,13 @@ namespace Mori.PoseDetection
       HeldPoses = dodge;
     }
 
-    void Punch(PoseAction action, bool isLeft, float time)
+    // 잽인지 어퍼인지 애매하면 PunchDetector가 둘 다 담아 줌 → 하나씩 따로 보냄 (메뉴는 잽 하나만 봐서)
+    void SendPunch(PoseAction action)
     {
-      if (action == PoseAction.None) return;
-      if (isLeft != _lastPunchLeft && time - _lastPunchTime < OtherArmLock) return;
-      _lastPunchTime = time;
-      _lastPunchLeft = isLeft;
-      Send(action);
+      PoseAction uppercut = action & (PoseAction.LeftUppercut | PoseAction.RightUppercut);
+      PoseAction rest = action & ~uppercut;
+      if (rest != PoseAction.None) Send(rest);
+      if (uppercut != PoseAction.None) Send(uppercut);
     }
 
     void Send(PoseAction action)

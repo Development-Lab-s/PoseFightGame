@@ -6,8 +6,8 @@ using UnityEngine.Rendering.Universal;
 namespace _00_WorkFolder.PAP._01.Scripts
 {
     // 화면 RGB 분리(색수차). 항상 살짝 켜두고 상황에 따라 세기를 바꾼다.
-    // 세기 = 기본 + 박자 펄스 + 긴장(적 공격 준비) + 충격(맞음 / 때림 / 전투 시작)
-    // 맞음·때림 충격은 ComicImpactFX가 판정마다 Hit() / Punch()로 준다 (체력바는 없어짐)
+    // 세기 = 기본 + 박자 펄스 + 긴장(적 공격 준비) + 전투 시작 충격
+    // 맞음·때림 이펙트는 여기서 안 한다 (MMF_Player에서만)
     public class RgbSplitDirector : MonoBehaviour
     {
         [SerializeField] private Volume volume;
@@ -25,21 +25,14 @@ namespace _00_WorkFolder.PAP._01.Scripts
         private const float TensionLevel = 0.35f;
         private const float TensionTime = 0.2f;
 
-        // 충격: 세게 튀었다가 시간 동안 빠진다
+        // 전투 시작 충격: 세게 튀었다가 시간 동안 빠진다
         private const float IntroKick = 1f;
         private const float IntroTime = 1.6f;
-        private const float HitKick = 1f;         // 내가 맞았을 때
-        private const float HitTime = 0.45f;
-        private const float PunchKickMin = 0.35f; // 내가 때렸을 때 (Bad ~ Perfect)
-        private const float PunchKick = 1f;
-        private const float PunchTimeMin = 0.25f;
-        private const float PunchTime = 0.45f;
 
         private ChromaticAberration _rgb;
         private float _tension;
         private float _impact;
         private Tween _tensionTween;
-        private Tween _impactTween;
 
         private void Awake()
         {
@@ -49,7 +42,13 @@ namespace _00_WorkFolder.PAP._01.Scripts
             _rgb.intensity.overrideState = true;
         }
 
-        private void Start() => Kick(IntroKick, IntroTime);
+        private void Start()
+        {
+            _impact = IntroKick;
+            DOTween.To(() => _impact, x => _impact = x, 0f, IntroTime)
+                .SetEase(Ease.OutQuad)
+                .SetLink(gameObject);
+        }
 
         private void Update()
         {
@@ -63,25 +62,6 @@ namespace _00_WorkFolder.PAP._01.Scripts
         public void Tension() => TweenTension(TensionLevel);
 
         public void Release() => TweenTension(0f);
-
-        // ---------- 충격 (ComicImpactFX / 테스트 키) ----------
-
-        public void Punch(int amount)
-        {
-            float s = Mathf.InverseLerp(1, 7, amount);
-            Kick(Mathf.Lerp(PunchKickMin, PunchKick, s), Mathf.Lerp(PunchTimeMin, PunchTime, s));
-        }
-
-        public void Hit() => Kick(HitKick, HitTime);
-
-        private void Kick(float strength, float time)
-        {
-            _impactTween?.Kill();
-            _impact = Mathf.Max(_impact, strength);
-            _impactTween = DOTween.To(() => _impact, x => _impact = x, 0f, time)
-                .SetEase(Ease.OutQuad)
-                .SetLink(gameObject);
-        }
 
         private void TweenTension(float to)
         {

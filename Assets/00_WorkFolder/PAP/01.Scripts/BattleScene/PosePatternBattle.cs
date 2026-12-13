@@ -19,9 +19,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         [SerializeField] private GameObject calibrationPrompt;
         [SerializeField] private ComicFX.ComicImpactFX comic;
 
-        private const float ImpactLead = 0.4f;  
-        private const int PerfectStrike = 7;   // 타격 이펙트 세기 (ComicImpactFX.PlayStrike: 7 이상 PERFECT, 그 아래 GOOD)
-        private const int GoodStrike = 3;
+        private const float ImpactLead = 0.4f;
         private const PoseAction Dodges = PoseAction.Duck | PoseAction.LeftSlip | PoseAction.RightSlip;
 
         private PatternMarker[] _attacks = System.Array.Empty<PatternMarker>();
@@ -30,20 +28,9 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         private double _lastTime;
         private bool _started;
 
-        private void OnEnable()
-        {
-            music.PatternJudged += OnJudged;
-            music.PunchWhiffed += OnWhiffed;
-        }
+        private void OnEnable() => music.PatternJudged += OnJudged;
 
-        private void OnDisable()
-        {
-            music.PatternJudged -= OnJudged;
-            music.PunchWhiffed -= OnWhiffed;
-        }
-
-        // 패턴 없이 지른 펀치: 판정 글자 없이 화면만 살짝 친다
-        private void OnWhiffed(PoseAction punch) => comic.PlayWhiff();
+        private void OnDisable() => music.PatternJudged -= OnJudged;
 
         public void StartBattle()
         {
@@ -99,7 +86,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
                 return;
             }
             if (grade == MusicPlayer.TimingGrade.Miss) return;
-            comic.PlayStrike(grade == MusicPlayer.TimingGrade.Perfect ? PerfectStrike : GoodStrike);
+            comic.PlayStrike(grade == MusicPlayer.TimingGrade.Perfect);
         }   // 점수는 BattleScore가 같은 판정 이벤트를 받아서 계산
 
         private static bool IsDodge(Pattern pattern) => (pattern.RequiredPoses & Dodges) != 0;

@@ -2799,8 +2799,8 @@ MonoBehaviour:
         Owner: {fileID: 100961582}
         DebugActive: 0
         Mode: 0
-        TimeScale: 0.3
-        TimeScaleDuration: 0.3
+        TimeScale: 0.8
+        TimeScaleDuration: 0.1
         ResetTimescaleOnStop: 0
         UnfreezeTimescaleOnStop: 0
         TimeScaleLerp: 0
@@ -10836,9 +10836,7 @@ MonoBehaviour:
   _playOnStart: 0
   _poseRunner: {fileID: 1064799468}
   _views: {fileID: 381049745}
-  _perfectWindow: 0.4
-  _earlyWindow: 0.8
-  _lateWindow: 0.7
+  _gloves: {fileID: 1600135645}
 --- !u!320 &761610273
 PlayableDirector:
   m_ObjectHideFlags: 0
@@ -13040,17 +13038,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8dcb8f4ed77243399d3b9c3b4d64f38f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._01.Scripts.ComicFX.ComicImpactFX
-  playEffects: 0
-  rgbSplit: {fileID: 900000304}
-  strikeFeedbacks:
-  - {fileID: 2005939842}
-  - {fileID: 1453548638}
-  - {fileID: 1859353961}
-  hitFeedback: {fileID: 1365865713}
-  dodgeFeedbacks:
-  - {fileID: 1599937345}
-  - {fileID: 1617244011}
-  - {fileID: 100961582}
+  perfect: {fileID: 1859353961}
+  good: {fileID: 1453548638}
+  hit: {fileID: 1365865713}
+  duck: {fileID: 1599937345}
+  slipLeft: {fileID: 1617244011}
+  slipRight: {fileID: 100961582}
 --- !u!1 &900005021
 GameObject:
   m_ObjectHideFlags: 0
@@ -18226,7 +18219,7 @@ MonoBehaviour:
         DebugActive: 0
         BoundImage: {fileID: 900006014}
         Mode: 0
-        Duration: 0.085
+        Duration: 0.06
         AllowAdditivePlays: 0
         InstantAlpha: 1
         Curve:
@@ -18238,27 +18231,18 @@ MonoBehaviour:
             - serializedVersion: 3
               time: 0
               value: 1
-              inSlope: Infinity
-              outSlope: Infinity
-              tangentMode: 103
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.62
-              value: 0
-              inSlope: Infinity
-              outSlope: Infinity
-              tangentMode: 103
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
               weightedMode: 0
               inWeight: 0
               outWeight: 0
             - serializedVersion: 3
               time: 1
               value: 0
-              inSlope: Infinity
-              outSlope: Infinity
-              tangentMode: 103
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
               weightedMode: 0
               inWeight: 0
               outWeight: 0
@@ -18270,7 +18254,7 @@ MonoBehaviour:
           EnumConditionPropertyName: Mode
           EnumConditions: 0100010000000000000000000000000000000000000000000000000000000000
         CurveRemapZero: 0
-        CurveRemapOne: 1
+        CurveRemapOne: 0.35
         DestinationAlpha: 1
         DisableOnStop: 0
     - rid: 7464086548725104719
@@ -22326,7 +22310,7 @@ MonoBehaviour:
     - rid: 7464086578774933711
       type: {class: MMF_Scale, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
-        Active: 1
+        Active: 0
         UniqueID: 2063283623
         Label: 'Comic: smoke burst'
         OriginalLabel: Scale
@@ -22598,7 +22582,7 @@ MonoBehaviour:
         Owner: {fileID: 1365865713}
         DebugActive: 0
         Mode: 0
-        Duration: 0.8
+        Duration: 0.5
         StartsOff: 0
         EndsOff: 0
         RelativeValues: 0
@@ -22647,7 +22631,7 @@ MonoBehaviour:
           EnumConditionPropertyName: 
           EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
         RemapZero: 0
-        RemapOne: 1
+        RemapOne: 0.5
         InstantAlpha: 0
         DestinationAlpha: 0
     - rid: 7464086578774933713
@@ -25824,7 +25808,7 @@ MonoBehaviour:
         DebugActive: 0
         BoundImage: {fileID: 900006014}
         Mode: 0
-        Duration: 0.085
+        Duration: 0.06
         AllowAdditivePlays: 0
         InstantAlpha: 1
         Curve:
@@ -25836,27 +25820,18 @@ MonoBehaviour:
             - serializedVersion: 3
               time: 0
               value: 1
-              inSlope: Infinity
-              outSlope: Infinity
-              tangentMode: 103
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.62
-              value: 0
-              inSlope: Infinity
-              outSlope: Infinity
-              tangentMode: 103
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
               weightedMode: 0
               inWeight: 0
               outWeight: 0
             - serializedVersion: 3
               time: 1
               value: 0
-              inSlope: Infinity
-              outSlope: Infinity
-              tangentMode: 103
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
               weightedMode: 0
               inWeight: 0
               outWeight: 0
@@ -25868,7 +25843,7 @@ MonoBehaviour:
           EnumConditionPropertyName: Mode
           EnumConditions: 0100010000000000000000000000000000000000000000000000000000000000
         CurveRemapZero: 0
-        CurveRemapOne: 1
+        CurveRemapOne: 0.35
         DestinationAlpha: 1
         DisableOnStop: 0
     - rid: 7464086548725104745
@@ -31695,7 +31670,7 @@ MonoBehaviour:
     - rid: 7464086578774933769
       type: {class: MMF_Scale, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
-        Active: 1
+        Active: 0
         UniqueID: 84862401
         Label: 'Comic: smoke burst'
         OriginalLabel: Scale
@@ -31967,7 +31942,7 @@ MonoBehaviour:
         Owner: {fileID: 1453548638}
         DebugActive: 0
         Mode: 0
-        Duration: 0.8
+        Duration: 0.5
         StartsOff: 0
         EndsOff: 0
         RelativeValues: 0
@@ -32016,7 +31991,7 @@ MonoBehaviour:
           EnumConditionPropertyName: 
           EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
         RemapZero: 0
-        RemapOne: 1
+        RemapOne: 0.5
         InstantAlpha: 0
         DestinationAlpha: 0
     - rid: 7464086578774933771
@@ -35397,8 +35372,8 @@ MonoBehaviour:
         Owner: {fileID: 1599937345}
         DebugActive: 0
         Mode: 0
-        TimeScale: 0.3
-        TimeScaleDuration: 0.3
+        TimeScale: 0.8
+        TimeScaleDuration: 0.1
         ResetTimescaleOnStop: 0
         UnfreezeTimescaleOnStop: 0
         TimeScaleLerp: 0
@@ -37270,8 +37245,8 @@ MonoBehaviour:
         Owner: {fileID: 1617244011}
         DebugActive: 0
         Mode: 0
-        TimeScale: 0.3
-        TimeScaleDuration: 0.3
+        TimeScale: 0.8
+        TimeScaleDuration: 0.1
         ResetTimescaleOnStop: 0
         UnfreezeTimescaleOnStop: 0
         TimeScaleLerp: 0
@@ -40228,7 +40203,7 @@ MonoBehaviour:
         DebugActive: 0
         BoundImage: {fileID: 900006014}
         Mode: 0
-        Duration: 0.17
+        Duration: 0.06
         AllowAdditivePlays: 0
         InstantAlpha: 1
         Curve:
@@ -40240,45 +40215,18 @@ MonoBehaviour:
             - serializedVersion: 3
               time: 0
               value: 1
-              inSlope: Infinity
-              outSlope: Infinity
-              tangentMode: 103
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.28
-              value: 0
-              inSlope: Infinity
-              outSlope: Infinity
-              tangentMode: 103
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.48
-              value: 1
-              inSlope: Infinity
-              outSlope: Infinity
-              tangentMode: 103
-              weightedMode: 0
-              inWeight: 0
-              outWeight: 0
-            - serializedVersion: 3
-              time: 0.76
-              value: 0
-              inSlope: Infinity
-              outSlope: Infinity
-              tangentMode: 103
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
               weightedMode: 0
               inWeight: 0
               outWeight: 0
             - serializedVersion: 3
               time: 1
               value: 0
-              inSlope: Infinity
-              outSlope: Infinity
-              tangentMode: 103
+              inSlope: 0
+              outSlope: 0
+              tangentMode: 0
               weightedMode: 0
               inWeight: 0
               outWeight: 0
@@ -40290,7 +40238,7 @@ MonoBehaviour:
           EnumConditionPropertyName: Mode
           EnumConditions: 0100010000000000000000000000000000000000000000000000000000000000
         CurveRemapZero: 0
-        CurveRemapOne: 1
+        CurveRemapOne: 0.35
         DestinationAlpha: 1
         DisableOnStop: 0
     - rid: 7464086548725104727
@@ -47952,7 +47900,7 @@ MonoBehaviour:
     - rid: 7464086578774933748
       type: {class: MMF_Scale, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
-        Active: 1
+        Active: 0
         UniqueID: -1753217714
         Label: 'Comic: smoke burst'
         OriginalLabel: Scale
@@ -48224,7 +48172,7 @@ MonoBehaviour:
         Owner: {fileID: 1859353961}
         DebugActive: 0
         Mode: 0
-        Duration: 0.8
+        Duration: 0.5
         StartsOff: 0
         EndsOff: 0
         RelativeValues: 0
@@ -48273,7 +48221,7 @@ MonoBehaviour:
           EnumConditionPropertyName: 
           EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
         RemapZero: 0
-        RemapOne: 1
+        RemapOne: 0.5
         InstantAlpha: 0
         DestinationAlpha: 0
     - rid: 7464086578774933750
@@ -48368,7 +48316,7 @@ MonoBehaviour:
     - rid: 7464086578774933751
       type: {class: MMF_SetActive, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
-        Active: 1
+        Active: 0
         UniqueID: -501494088
         Label: 'Comic: smoke b on'
         OriginalLabel: Set Active
@@ -48457,7 +48405,7 @@ MonoBehaviour:
     - rid: 7464086578774933752
       type: {class: MMF_Scale, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
-        Active: 1
+        Active: 0
         UniqueID: 330542014
         Label: 'Comic: smoke b burst'
         OriginalLabel: Scale
@@ -48657,7 +48605,7 @@ MonoBehaviour:
     - rid: 7464086578774933753
       type: {class: MMF_CanvasGroup, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
-        Active: 1
+        Active: 0
         UniqueID: 1494478439
         Label: 'Comic: smoke b erode'
         OriginalLabel: CanvasGroup
@@ -48784,7 +48732,7 @@ MonoBehaviour:
     - rid: 7464086578774933754
       type: {class: MMF_SetActive, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
-        Active: 1
+        Active: 0
         UniqueID: -470743709
         Label: 'Comic: smoke b off'
         OriginalLabel: Set Active
@@ -56362,7 +56310,7 @@ MonoBehaviour:
     - rid: 7464086578774933786
       type: {class: MMF_Scale, ns: MoreMountains.Feedbacks, asm: MoreMountains.Tools}
       data:
-        Active: 1
+        Active: 0
         UniqueID: -2100343457
         Label: 'Comic: smoke burst'
         OriginalLabel: Scale
@@ -56634,7 +56582,7 @@ MonoBehaviour:
         Owner: {fileID: 2005939842}
         DebugActive: 0
         Mode: 0
-        Duration: 0.8
+        Duration: 0.5
         StartsOff: 0
         EndsOff: 0
         RelativeValues: 0
@@ -56683,7 +56631,7 @@ MonoBehaviour:
           EnumConditionPropertyName: 
           EnumConditions: 0000000000000000000000000000000000000000000000000000000000000000
         RemapZero: 0
-        RemapOne: 1
+        RemapOne: 0.5
         InstantAlpha: 0
         DestinationAlpha: 0
     - rid: 7464086578774933788

@@ -21,12 +21,17 @@ public class MusicPlayer : MonoBehaviour
     [SerializeField] private PoseDetectionRunner _poseRunner;
     [SerializeField] private PoseCueViews _views;
 
-    // 판정 시간 (초). 일찍 받아 주는 시간이 길면 큐가 뜨자마자 엉뚱한 동작에 노트가 먹혀서 사라짐
-    // 인식은 실제 동작보다 0.1~0.2초 늦게 들어와서 늦은 쪽을 더 넉넉하게
+    // 판정 시간 (초)
+    // 플레이 기록: 안 들어간 펀치 상당수가 0.30~0.48초 일찍이었음 (큐 뜨고 바로 치는 경우)
+    // 큐는 한 박(약 0.51초) 전에 뜨니까 일찍 쪽은 0.5초 = 큐가 뜬 뒤에 친 건 거의 다 받아 줌
     private const float PerfectWindow = 0.25f;   // 타이밍과 이 안으로 차이 나면 PERFECT
-    private const float EarlyWindow = 0.3f;      // 이만큼 일찍까지 GOOD
-    private const float LateWindow = 0.5f;       // 이만큼 늦게까지 GOOD
+    private const float EarlyWindow = 0.5f;      // 이만큼 일찍까지 GOOD
+    private const float LateWindow = 0.75f;      // 이만큼 늦게까지 GOOD (잽 두 번 연속 노트에서 첫 잽이 0.7초쯤 늦게 들어옴)
+    private const float SideEffectMargin = 0.15f;  // 다른 종류 노트가 이만큼 더 가까우면 딸려 나온 동작으로 보고 무시 (피하기만)
     private const float PoseResultGrace = 0.15f;   // 카메라·인식이 늦게 들어오는 것까지 기다려 주는 시간
+    private const float DuckDelay = 0.3f;    // 덕은 다 숙여야 잡혀서 늘 이만큼 늦게 들어옴 (로그: +0.29~0.62)
+    private const float HookDelay = 0.3f;    // 훅도 다 휘둘러야 잡혀서 늦음 (0.15 당겨도 맞은 훅이 평균 +0.3)
+    private const float UppercutDelay = 0.15f;   // 어퍼도 조금 늦음 (로그: 맞은 어퍼 평균 +0.2)
     private const PoseAction Punches = PoseAction.LeftPunch | PoseAction.RightPunch |
                                        PoseAction.LeftHook | PoseAction.RightHook |
                                        PoseAction.LeftUppercut | PoseAction.RightUppercut;
@@ -176,19 +181,42 @@ public class MusicPlayer : MonoBehaviour
 
         Note best = null;
         float bestDifference = 0f;
+        float otherDifference = float.MaxValue;   // 이 동작을 안 받는 다른 노트 중 제일 가까운 것
+        bool isPunch = (action & Punches) != 0;
+
+        // 인식이 늦게 들어오는 동작은 그만큼 먼저 한 걸로 침
+        float delay = 0f;
+        if (action == PoseAction.Duck) delay = DuckDelay;
+        if ((action & (PoseAction.LeftHook | PoseAction.RightHook)) != 0) delay = HookDelay;
+        if ((action & (PoseAction.LeftUppercut | PoseAction.RightUppercut)) != 0) delay = UppercutDelay;
+
         foreach (var note in _notes)
         {
-            if (!note.Pattern.AcceptsPose(action)) continue;
-            float difference = note.Pattern.DurationSecond - note.Sequence.Elapsed();   // + 일찍 / - 늦게
+            float difference = note.Pattern.DurationSecond - note.Sequence.Elapsed() + delay;   // + 일찍 / - 늦게
             if (difference > EarlyWindow || difference < -LateWindow) continue;
-            if (best != null && Mathf.Abs(difference) >= Mathf.Abs(bestDifference)) continue;
+            if (!note.Pattern.AcceptsPose(action))
+            {
+                otherDifference = Mathf.Min(otherDifference, Mathf.Abs(difference));
+                continue;
+            }
+            // 받을 수 있는 노트가 여러 개면 먼저 온 노트부터 (잽 두 번 노트에서 늦은 첫 잽이 두 번째 노트를 가져가서 첫 노트가 MISS 났었음)
+            if (best != null && difference >= bestDifference) continue;
             best = note;
             bestDifference = difference;
         }
 
+        // 피하면 팔이 같이 움직여서 펀치가, 펀치하면 머리가 움직여서 피하기가 딸려 나옴
+        // 피하기만: 다른 종류 노트가 훨씬 가까우면 그 노트 하다가 딸려 나온 동작으로 보고 무시
+        // (펀치까지 막았더니 진짜 펀치가 5번 버려졌음. 펀치는 노트 종류로 충분히 걸러짐)
+        if (best != null && !isPunch && otherDifference + SideEffectMargin < Mathf.Abs(bestDifference))
+        {
+            Debug.Log($"[Timing] {action} ignored (side effect of another note)");
+            best = null;
+        }
+
         if (best == null)
         {
-            if ((action & Punches) != 0) PunchWhiffed?.Invoke(action);   // 판정 없이 쏘기만
+            if (isPunch) PunchWhiffed?.Invoke(action);   // 판정 없이 쏘기만
             return;
         }
 
@@ -215,7 +243,7 @@ public class MusicPlayer : MonoBehaviour
 
     private void Judge(Note note, PoseAction action, TimingGrade grade, double? delta)
     {
-        Debug.Log($"[Pattern] {note.Asset.name} {grade}", this);
+        Debug.Log($"[Pattern] {note.Asset.name} {grade} {(delta.HasValue ? delta.Value.ToString("+0.00;-0.00") + "s" : "")} t={Time.unscaledTime:0.00}", this);
         PatternJudged?.Invoke(note.Asset, action, grade, delta);
     }
 
