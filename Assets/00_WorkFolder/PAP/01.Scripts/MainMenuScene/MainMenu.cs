@@ -13,14 +13,18 @@ namespace _00_WorkFolder.PAP._01.Scripts.MainMenuScene
     {
         [SerializeField] private PoseDetectionRunner runner;
         [SerializeField] private RectTransform holdBar;   // 주먹 들고 버틴 시간 게이지 (PLAY 띠 아래쪽)
+        [SerializeField] private AudioSource startSound;       // 시작할 때 "뾰로롱"
+        [SerializeField] private AudioSource calibratedSound;  // 보정이 끝났을 때 "띵"
 
         private const string NextScene = "SelectScene";
+        private const float StartDelay = 0.6f;   // 뾰로롱이 들리고 나서 화면이 어두워지게
         private const float TooClose = 0.45f;   // 어깨너비가 화면 너비의 이만큼보다 넓으면 너무 가까움
         private const string MarqueeWord = "·  ZAP ZAP HOOK  ";
         private const int MarqueeRepeat = 12;
         private const float MarqueeSpeed = 60f;  // 1초에 흘러가는 거리
 
         private bool _started;
+        private bool _wasCalibrated;
         private float _marqueeLoop;   // 단어 하나 길이. 이만큼 가면 처음 자리로
 
         private void OnEnable() => runner.Catalog.MenuPunched += StartGame;
@@ -39,6 +43,9 @@ namespace _00_WorkFolder.PAP._01.Scripts.MainMenuScene
             float hold = catalog.IsCalibrated ? 1f : catalog.CalibrateProgress;
             holdBar.anchorMax = new Vector2(hold, 1f);
 
+            if (catalog.IsCalibrated && !_wasCalibrated) calibratedSound.Play();
+            _wasCalibrated = catalog.IsCalibrated;
+
             if (Keyboard.current != null && Keyboard.current.enterKey.wasPressedThisFrame) Load();
         }
 
@@ -53,7 +60,10 @@ namespace _00_WorkFolder.PAP._01.Scripts.MainMenuScene
         {
             if (_started) return;
             _started = true;
-            SceneFader.Load(NextScene);
+            startSound.Play();
+            Invoke(nameof(GoNext), StartDelay);
         }
+
+        private void GoNext() => SceneFader.Load(NextScene);
     }
 }
