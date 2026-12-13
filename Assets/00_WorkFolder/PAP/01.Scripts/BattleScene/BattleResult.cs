@@ -27,7 +27,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         [SerializeField] private GameObject newBest;            // "NEW BEST!"
 
         private const string SelectSceneName = "SelectScene";
-        private const float EndTolerance = 0.5f;     // 노래 끝에서 이 시간 안에 멈췄으면 끝까지 들은 것
+        private const float EndTolerance = 0.25f;     // 노래 끝에서 이 시간 남았으면 끝난 것
         private const float FadeTime = 0.4f;
         private const float PopTime = 0.3f;
         private const float CountTime = 1.2f;        // 점수가 0부터 올라가는 시간
@@ -37,7 +37,6 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         private const float AutoReturn = 10f;        // 가만히 있어도 이 시간 뒤엔 선택 화면으로
 
         private PlayableDirector _director;
-        private double _lastTime;
         private bool _shown;
         private bool _leaving;
         private float _shownAt;
@@ -48,21 +47,13 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
             resultCanvas.gameObject.SetActive(false);
         }
 
-        private void OnEnable()
-        {
-            _director.stopped += OnStopped;
-            runner.Catalog.MenuPunched += OnPunch;
-        }
+        private void OnEnable() => runner.Catalog.MenuPunched += OnPunch;
 
-        private void OnDisable()
-        {
-            _director.stopped -= OnStopped;
-            runner.Catalog.MenuPunched -= OnPunch;
-        }
+        private void OnDisable() => runner.Catalog.MenuPunched -= OnPunch;
 
         private void Update()
         {
-            if (_director.state == PlayState.Playing) _lastTime = _director.time;
+            if (!_shown && _director.state == PlayState.Playing) CheckSongEnd();
             if (!_shown) return;
 
             float elapsed = Time.unscaledTime - _shownAt;
@@ -70,11 +61,10 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
             if ((enter && elapsed >= SkipAfter) || elapsed >= AutoReturn) Leave();
         }
 
-        // 음악이 멈췄을 때: 끝까지 들었으면 결과창 (처음 재생할 때 Stop()으로 멈추는 건 무시)
-        private void OnStopped(PlayableDirector director)
+        // 노래가 끝에 닿으면 바로 결과창
+        private void CheckSongEnd()
         {
-            if (_shown || _lastTime < director.duration - EndTolerance) return;
-            Show();
+            if (_director.time >= _director.duration - EndTolerance) Show();
         }
 
         // 확실한 잽으로 넘어가기

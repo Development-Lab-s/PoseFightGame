@@ -48,19 +48,10 @@ public class MusicPlayer : MonoBehaviour
     private readonly List<Note> _notes = new();               // 화면에 떠서 판정 기다리는 패턴
     private PlayableDirector _director;
     private bool _waitingForCalibration;
-    private double _lastTime;
 
     public MusicData Data => _musicData;
     public double BeatSeconds => _musicData.BeatSeconds;   // 한 박 길이 (JUN CueLeadTimeDrawer가 씀)
-    internal double PlaybackTime
-    {
-        get
-        {
-            double time = _director.time;
-            double duration = _director.duration;
-            return _director.extrapolationMode == DirectorWrapMode.Loop && duration > 0.0 ? time % duration : time;
-        }
-    }
+    internal double PlaybackTime => _director.time;
 
     public event Action<Pattern, PoseAction, TimingGrade, double?> PatternJudged;
     public event Action<PoseAction> PunchWhiffed;   // 패턴 없이 지른 펀치
@@ -110,10 +101,9 @@ public class MusicPlayer : MonoBehaviour
         if (_waitingForCalibration) return;
 
         LoadMarkers(timeline);
-        _lastTime = 0.0;
         _director.playableAsset = timeline;
         _director.timeUpdateMode = DirectorUpdateMode.DSPClock;
-        _director.extrapolationMode = _musicData.Loop ? DirectorWrapMode.Loop : DirectorWrapMode.None;
+        _director.extrapolationMode = DirectorWrapMode.None;   // 노래는 한 번만 (끝나면 결과창)
         _director.initialTime = 0.0;
         _director.time = 0.0;
         _director.Play();
@@ -138,9 +128,6 @@ public class MusicPlayer : MonoBehaviour
 
         if (_director.state != PlayState.Playing) return;
         double time = PlaybackTime;
-        // 루프로 처음으로 돌아감. 시간이 살짝 뒤로 튀는 걸로 다시 불러오면 노트가 두 번 떠서 1초 이상 돌아갔을 때만
-        if (time + 1.0 < _lastTime && _director.playableAsset is TimelineAsset timeline) LoadMarkers(timeline);
-        _lastTime = time;
 
         while (_upcoming.Count > 0 && time >= _upcoming[0].time - CueLead(_upcoming[0]))
         {
