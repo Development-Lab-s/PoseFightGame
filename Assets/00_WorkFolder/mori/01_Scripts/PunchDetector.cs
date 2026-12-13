@@ -24,10 +24,14 @@ namespace Mori.PoseDetection
     const float SettleTime = 0.15f;   // 움직이기 시작하고 이만큼 더 지켜본 뒤 종류를 정함
     const float UpperMinRise = 0.55f;    // 손목이 이만큼 올라가면 어퍼 (로그: 어퍼 0.8~2.3)
     const float HookMinElbowOut = 0.3f;  // 팔꿈치가 어깨보다 이만큼 바깥이면 훅
-    const float HookMinOutward = 0.45f;  // 손목이 바깥으로 이만큼 가면 훅 (로그: 훅 0.49~1.71, 잽 · 어퍼는 0.32 이하)
+    const float HookMinOutward = 0.45f;  // 손목이 바깥으로 이만큼 가면 훅일 수도 있음
+    const float HookSureOutward = 0.8f;  // 이만큼 가면 확실히 훅 (로그: 훅 대부분 0.8~1.7, 옆으로 샌 잽이 0.51~0.70 → 그 사이는 잽이랑 훅 둘 다)
     const float JabShrink = 0.8f;        // 올려 친 펀치인데 아래팔이 제일 길 때의 이 비율보다 짧아 보이면 잽일 수도 있음
                                          // (로그: 아래에서 올려 친 잽 0.16~0.76, 어퍼 0.16~1.0 → 0.8 아래는 구분 못 함)
     const float ForearmForget = 0.2f;    // 제일 길던 아래팔 길이를 1초에 이 비율만큼 잊음 (자세 바뀌어도 따라가게)
+    const float ClearJabShrink = 0.6f;   // 메뉴 결정은 아래팔이 이 비율보다 짧아 보이는 확실한 잽만 (손만 살짝 올려도 잽이 돼서 선택씬이 넘어갔음)
+
+    public bool ClearJab { get; private set; }   // 이번 프레임에 확실한 잽이 나왔나
 
     struct Shot
     {
@@ -58,6 +62,7 @@ namespace Mori.PoseDetection
       int shoulder = _isLeft ? BodyJoint.LeftShoulder : BodyJoint.RightShoulder;
       int elbow = _isLeft ? BodyJoint.LeftElbow : BodyJoint.RightElbow;
       int wrist = _isLeft ? BodyJoint.LeftWrist : BodyJoint.RightWrist;
+      ClearJab = false;
 
       // 팔이 안 보이거나 방금 쳤으면 기록 안 함 (되돌리는 동작이 다음 펀치로 잡히지 않게)
       if (time < _readyTime || !frame.IsVisible(elbow, MinScore) || !frame.IsVisible(wrist, MinScore))
@@ -154,10 +159,12 @@ namespace Mori.PoseDetection
       PoseAction uppercut = _isLeft ? PoseAction.LeftUppercut : PoseAction.RightUppercut;
 
       PoseAction punch;
-      if (_outward >= HookMinOutward || _elbowOut >= HookMinElbowOut) punch = hook;
+      if (_outward >= HookSureOutward || _elbowOut >= HookMinElbowOut) punch = hook;
+      else if (_outward >= HookMinOutward) punch = jab | hook;   // 옆으로 조금 샌 잽이랑 작은 훅은 똑같이 보여서 둘 다
       else if (_rise < UpperMinRise) punch = jab;
       else if (shrink <= JabShrink) punch = jab | uppercut;   // 아래에서 올려 친 잽이랑 어퍼는 웹캠에서 똑같이 보여서 둘 다 (노트가 맞는 쪽만 받음)
       else punch = uppercut;
+      ClearJab = punch == jab && shrink <= ClearJabShrink;
 
       // 기준값 맞출 때 보려고: 종류 / 바깥 / 위 / 팔꿈치 바깥 / 아래팔 보이는 비율 / 시간
       Debug.Log($"[Punch] {(_isLeft ? "L" : "R")} {punch} out={_outward:0.00} up={_rise:0.00} elbowOut={_elbowOut:0.00} shrink={shrink:0.00} t={Time.unscaledTime:0.00}");
