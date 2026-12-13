@@ -23,6 +23,7 @@ namespace Mori.PoseDetection
     public int Width, Height;
     public long Timestamp = -1;   // ms
     public bool HasPerson;
+    public float Scale = 1f;   // 몸 크기 기준 (픽셀). Runner가 최근에 제일 넓던 어깨너비로 채움
 
     public bool IsVisible(int joint, float minScore = 0.3f) => HasPerson && Scores[joint] >= minScore;
 
@@ -31,12 +32,12 @@ namespace Mori.PoseDetection
     public Vector2 ShoulderCenter => (Points[BodyJoint.LeftShoulder] + Points[BodyJoint.RightShoulder]) / 2f;
     public float ShoulderWidth => Distance(BodyJoint.LeftShoulder, BodyJoint.RightShoulder);
 
-    // 어깨 가운데가 0, 어깨너비가 1, 위가 + 인 좌표
+    // 어깨 가운데가 0, 어깨너비(Scale)가 1, 위가 + 인 좌표
     // 카메라랑 멀든 가깝든 같은 동작이면 비슷한 값이 나옴
     public Vector2 Body(int joint)
     {
       Vector2 p = Points[joint] - ShoulderCenter;
-      return new Vector2(p.x, -p.y) / ShoulderWidth;
+      return new Vector2(p.x, -p.y) / Scale;
     }
   }
 }

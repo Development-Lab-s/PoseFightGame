@@ -39,14 +39,14 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
         {
             if (runner == null) return;
             runner.Catalog.MenuSwiped += Step;
-            runner.Catalog.PoseRecognized += OnPose;
+            runner.Catalog.MenuPunched += Confirm;   // 확실한 잽만 (손 살짝 든 건 무시)
         }
 
         private void OnDisable()
         {
             if (runner == null) return;
             runner.Catalog.MenuSwiped -= Step;
-            runner.Catalog.PoseRecognized -= OnPose;
+            runner.Catalog.MenuPunched -= Confirm;
         }
 
         private void Start()
@@ -54,7 +54,7 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
             moveDrag.enabled = false;
             if (choices.Length == 0) return;
             Layout(0f);
-            if (recordView != null) recordView.Show(choices[0].StageName);
+            if (recordView != null) recordView.Show(choices[0].StageName, 1);
         }
 
         private void Update()
@@ -66,9 +66,13 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
             if (keyboard.enterKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame) Confirm();
         }
 
-        private void OnPose(PoseAction action)
+        // 모든 스테이지 베스트 점수 합 (왼쪽 아래 TOTAL SCORED POINTS)
+        private int TotalScore()
         {
-            if (action == PoseAction.LeftPunch || action == PoseAction.RightPunch) Confirm();
+            int total = 0;
+            foreach (AlbumChoice choice in choices)
+                total += BattleRecords.Load(choice.StageName).Score;
+            return total;
         }
 
         private void Step(int direction)
@@ -91,7 +95,7 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
         {
             _turn?.Kill();
             _index = index;
-            if (recordView != null) recordView.Show(choices[index].StageName);
+            if (recordView != null) recordView.Show(choices[index].StageName, index + 1);
 
             float delta = Mathf.DeltaAngle(_angle, index * StepAngle);
             if (Mathf.Approximately(Mathf.Abs(delta), 180f))

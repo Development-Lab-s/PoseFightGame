@@ -11,18 +11,22 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene
         [SerializeField] private TMP_Text accuracyText;
         [SerializeField] private TMP_Text clearText;   // 깬 적 있으면 CRUSHED!
         [SerializeField] private TMP_Text gradeText;
+        [SerializeField] private TMP_Text stageNumberText;   // 1-1, 1-2 ...
 
         private const string NoRecord = "-";
 
-        public void Show(string stage)
+        public void Show(string stage, int number)
         {
             BattleRecords.Record record = BattleRecords.Load(stage);
             stageNameText.text = stage;
-            bestScoreText.text = record.Exists ? record.Score.ToString("N0") : NoRecord;
+            stageNumberText.text = $"1-{number}";
+            bestScoreText.text = record.Exists ? Dots(record.Score) : NoRecord;
             accuracyText.text = record.Exists ? $"{record.Accuracy:0.0}%" : NoRecord;
             clearText.text = record.Exists ? "CRUSHED!" : "NOT PLAYED";
             gradeText.text = record.Exists ? record.Grade : NoRecord;
-            gradeText.color = record.Exists ? BattleRecords.GradeColor(record.Grade) : Color.white;
         }
+
+        // 116130 → 116.130
+        private static string Dots(int value) => value.ToString("N0").Replace(',', '.');
     }
 }

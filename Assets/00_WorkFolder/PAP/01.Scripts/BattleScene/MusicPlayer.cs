@@ -21,12 +21,17 @@ public class MusicPlayer : MonoBehaviour
     [SerializeField] private PoseDetectionRunner _poseRunner;
     [SerializeField] private PoseCueViews _views;
 
-    [Header("Timings")]
-    [SerializeField, Min(0f)] private float _perfectWindow = 0.22f;   // 타이밍과 이 안으로 차이 나면 PERFECT
-    [SerializeField, Min(0f)] private float _earlyWindow = 0.55f;     // 이만큼 일찍까지 GOOD
-    [SerializeField, Min(0f)] private float _lateWindow = 0.50f;      // 이만큼 늦게까지 GOOD
-
+    // 판정 시간 (초)
+    // 플레이 기록: 안 들어간 펀치 상당수가 0.30~0.48초 일찍이었음 (큐 뜨고 바로 치는 경우)
+    // 큐는 한 박(약 0.51초) 전에 뜨니까 일찍 쪽은 0.5초 = 큐가 뜬 뒤에 친 건 거의 다 받아 줌
+    private const float PerfectWindow = 0.25f;   // 타이밍과 이 안으로 차이 나면 PERFECT
+    private const float EarlyWindow = 0.5f;      // 이만큼 일찍까지 GOOD
+    private const float LateWindow = 0.75f;      // 이만큼 늦게까지 GOOD (잽 두 번 연속 노트에서 첫 잽이 0.7초쯤 늦게 들어옴)
+    private const float SideEffectMargin = 0.15f;  // 다른 종류 노트가 이만큼 더 가까우면 딸려 나온 동작으로 보고 무시 (피하기만)
     private const float PoseResultGrace = 0.15f;   // 카메라·인식이 늦게 들어오는 것까지 기다려 주는 시간
+    private const float DuckDelay = 0.3f;    // 덕은 다 숙여야 잡혀서 늘 이만큼 늦게 들어옴 (로그: +0.29~0.62)
+    private const float HookDelay = 0.3f;    // 훅도 다 휘둘러야 잡혀서 늦음 (0.15 당겨도 맞은 훅이 평균 +0.3)
+    private const float UppercutDelay = 0.15f;   // 어퍼도 조금 늦음 (로그: 맞은 어퍼 평균 +0.2)
     private const PoseAction Punches = PoseAction.LeftPunch | PoseAction.RightPunch |
                                        PoseAction.LeftHook | PoseAction.RightHook |
                                        PoseAction.LeftUppercut | PoseAction.RightUppercut;
@@ -45,8 +50,7 @@ public class MusicPlayer : MonoBehaviour
     private double _lastTime;
 
     public MusicData Data => _musicData;
-    public double BeatSeconds => _musicData != null ? _musicData.BeatSeconds : PoseCueTiming.FallbackBeatSeconds;
-
+    public double BeatSeconds => _musicData.BeatSeconds;   // 한 박 길이 (JUN CueLeadTimeDrawer가 씀)
     internal double PlaybackTime
     {
         get
@@ -132,7 +136,8 @@ public class MusicPlayer : MonoBehaviour
 
         if (_director.state != PlayState.Playing) return;
         double time = PlaybackTime;
-        if (time < _lastTime && _director.playableAsset is TimelineAsset timeline) LoadMarkers(timeline);   // 루프로 처음으로 돌아감
+        // 루프로 처음으로 돌아감. 시간이 살짝 뒤로 튀는 걸로 다시 불러오면 노트가 두 번 떠서 1초 이상 돌아갔을 때만
+        if (time + 1.0 < _lastTime && _director.playableAsset is TimelineAsset timeline) LoadMarkers(timeline);
         _lastTime = time;
 
         while (_upcoming.Count > 0 && time >= _upcoming[0].time - CueLead(_upcoming[0]))
@@ -143,8 +148,8 @@ public class MusicPlayer : MonoBehaviour
         CheckHeldDodge();
     }
 
-    // 마커의 박 수를 초로 바꾸고, GOOD 판정 시작보다 늦지 않도록 반박 단위로 맞춘다.
-    private float CueLead(PatternMarker marker) => (float)PoseCueTiming.GetLeadSeconds(marker, BeatSeconds, _earlyWindow);
+    // 큐는 모든 노트가 똑같이 한 박 전에 뜬다 (마커마다 따로 적은 값은 안 씀)
+    private float CueLead(PatternMarker marker) => (float)_musicData.BeatSeconds;
 
     // KJS StartGame의 패턴 하나 부분
     private void StartPattern(PatternMarker marker, float duration)
@@ -158,7 +163,7 @@ public class MusicPlayer : MonoBehaviour
         }
 
         var note = new Note { Asset = marker.Pattern, Pattern = pattern, Sequence = sequence };
-        sequence.AppendInterval(_lateWindow + PoseResultGrace);   // 늦게 맞춘 것까지 받아 주는 시간
+        sequence.AppendInterval(LateWindow + PoseResultGrace);   // 늦게 맞춘 것까지 받아 주는 시간
         sequence.OnComplete(() =>
         {
             if (!_notes.Contains(note)) return;
@@ -176,24 +181,51 @@ public class MusicPlayer : MonoBehaviour
 
         Note best = null;
         float bestDifference = 0f;
+        float otherDifference = float.MaxValue;   // 이 동작을 안 받는 다른 노트 중 제일 가까운 것
+        bool isPunch = (action & Punches) != 0;
+
+        // 인식이 늦게 들어오는 동작은 그만큼 먼저 한 걸로 침
+        float delay = 0f;
+        if (action == PoseAction.Duck) delay = DuckDelay;
+        if ((action & (PoseAction.LeftHook | PoseAction.RightHook)) != 0) delay = HookDelay;
+        if ((action & (PoseAction.LeftUppercut | PoseAction.RightUppercut)) != 0) delay = UppercutDelay;
+
         foreach (var note in _notes)
         {
-            if (!note.Pattern.AcceptsPose(action)) continue;
-            float difference = note.Pattern.DurationSecond - note.Sequence.Elapsed();   // + 일찍 / - 늦게
-            if (difference > _earlyWindow || difference < -_lateWindow) continue;
-            if (best != null && Mathf.Abs(difference) >= Mathf.Abs(bestDifference)) continue;
+            float difference = note.Pattern.DurationSecond - note.Sequence.Elapsed() + delay;   // + 일찍 / - 늦게
+            if (difference > EarlyWindow || difference < -LateWindow) continue;
+            if (!note.Pattern.AcceptsPose(action))
+            {
+                otherDifference = Mathf.Min(otherDifference, Mathf.Abs(difference));
+                continue;
+            }
+            // 받을 수 있는 노트가 여러 개면 먼저 온 노트부터 (잽 두 번 노트에서 늦은 첫 잽이 두 번째 노트를 가져가서 첫 노트가 MISS 났었음)
+            // 단 PERFECT로 딱 맞춘 노트가 있으면 그 노트 (첫 노트를 건너뛰고 둘째를 딱 맞췄는데 첫 노트로 가서 둘째가 MISS 났었음)
+            bool bestIsPerfect = best != null && Mathf.Abs(bestDifference) <= PerfectWindow;
+            bool isPerfect = Mathf.Abs(difference) <= PerfectWindow;
+            if (best != null && bestIsPerfect) continue;
+            if (best != null && !isPerfect && difference >= bestDifference) continue;
             best = note;
             bestDifference = difference;
         }
 
+        // 피하면 팔이 같이 움직여서 펀치가, 펀치하면 머리가 움직여서 피하기가 딸려 나옴
+        // 피하기만: 다른 종류 노트가 훨씬 가까우면 그 노트 하다가 딸려 나온 동작으로 보고 무시
+        // (펀치까지 막았더니 진짜 펀치가 5번 버려졌음. 펀치는 노트 종류로 충분히 걸러짐)
+        if (best != null && !isPunch && otherDifference + SideEffectMargin < Mathf.Abs(bestDifference))
+        {
+            Debug.Log($"[Timing] {action} ignored (side effect of another note)");
+            best = null;
+        }
+
         if (best == null)
         {
-            if ((action & Punches) != 0) PunchWhiffed?.Invoke(action);   // 판정 없이 쏘기만
+            if (isPunch) PunchWhiffed?.Invoke(action);   // 판정 없이 쏘기만
             return;
         }
 
         NoteStop(best);
-        var grade = Mathf.Abs(bestDifference) <= _perfectWindow ? TimingGrade.Perfect : TimingGrade.Good;
+        var grade = Mathf.Abs(bestDifference) <= PerfectWindow ? TimingGrade.Perfect : TimingGrade.Good;
         Judge(best, action, grade, -bestDifference);
     }
 
@@ -215,7 +247,7 @@ public class MusicPlayer : MonoBehaviour
 
     private void Judge(Note note, PoseAction action, TimingGrade grade, double? delta)
     {
-        Debug.Log($"[Pattern] {note.Asset.name} {grade}", this);
+        Debug.Log($"[Pattern] {note.Asset.name} {grade} {(delta.HasValue ? delta.Value.ToString("+0.00;-0.00") + "s" : "")} t={Time.unscaledTime:0.00}", this);
         PatternJudged?.Invoke(note.Asset, action, grade, delta);
     }
 

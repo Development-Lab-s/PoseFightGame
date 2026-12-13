@@ -34,20 +34,14 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene
         {
             if (runner == null) return;
             runner.Catalog.MenuSwiped += Step;
-            runner.Catalog.PoseRecognized += OnPose;
+            runner.Catalog.MenuPunched += Confirm;   // 확실한 잽만 (손만 올려도 넘어가던 것 막음)
         }
 
         private void OnDisable()
         {
             if (runner == null) return;
             runner.Catalog.MenuSwiped -= Step;
-            runner.Catalog.PoseRecognized -= OnPose;
-        }
-
-        // 잽(왼손이든 오른손이든)이면 고르기
-        private void OnPose(PoseAction action)
-        {
-            if (action == PoseAction.LeftPunch || action == PoseAction.RightPunch) Confirm();
+            runner.Catalog.MenuPunched -= Confirm;
         }
 
         private void Start()
@@ -65,13 +59,22 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene
             currentStage?.IsSelectObject(false);
             currentStage = targetStage;
             currentStage?.IsSelectObject(true);
-            if (recordView != null) recordView.Show(StageName(targetStage));
+            if (recordView != null) recordView.Show(StageName(targetStage), currentIndex + 1);
 
             moveDrag.MoveCameraInstance(targetStage.transform.position);
         }
 
         private static string StageName(MapStage stage)
             => stage.GetStageData() != null ? stage.GetStageData().stageName : stage.name;
+
+        // 모든 스테이지 베스트 점수 합 (왼쪽 아래 TOTAL SCORED POINTS)
+        private int TotalScore()
+        {
+            int total = 0;
+            foreach (MapStage stage in mapStages)
+                total += BattleRecords.Load(StageName(stage)).Score;
+            return total;
+        }
 
         private void Update()
         {
