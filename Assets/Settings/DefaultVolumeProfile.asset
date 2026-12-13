@@ -468,6 +468,7 @@ MonoBehaviour:
   - {fileID: -6288072647309666549}
   - {fileID: 7518938298396184218}
   - {fileID: -1410297666881709256}
+  - {fileID: 7733076321131105695}
 --- !u!114 &853819529557874667
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -925,6 +926,52 @@ MonoBehaviour:
   scale:
     m_OverrideState: 1
     m_Value: 1
+--- !u!114 &7733076321131105695
+MonoBehaviour:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d8aeb53a0d438c468cdce98ea771f87, type: 3}
+  m_Name: ToonVolume
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.SUH.Toon.Scripts.ToonVolume
+  active: 1
+  intensity:
+    m_OverrideState: 1
+    m_Value: 0
+  outlineThickness:
+    m_OverrideState: 1
+    m_Value: 1.5
+  outlineColor:
+    m_OverrideState: 1
+    m_Value: {r: 0.06, g: 0.05, b: 0.09, a: 1}
+  outlineOpacity:
+    m_OverrideState: 1
+    m_Value: 1
+  depthThreshold:
+    m_OverrideState: 1
+    m_Value: 0.06
+  normalThreshold:
+    m_OverrideState: 1
+    m_Value: 0.5
+  outlineFadeDistance:
+    m_OverrideState: 1
+    m_Value: 40
+  colorSteps:
+    m_OverrideState: 1
+    m_Value: 0
+  posterizeBlend:
+    m_OverrideState: 1
+    m_Value: 0.5
+  saturation:
+    m_OverrideState: 1
+    m_Value: 1
+  legacyPosterize:
+    m_OverrideState: 1
+    m_Value: 0
 --- !u!114 &9001657382290151224
 MonoBehaviour:
   m_ObjectHideFlags: 3
