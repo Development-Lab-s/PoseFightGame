@@ -361,7 +361,7 @@ MonoBehaviour:
   - album: {fileID: 851864770806983009, guid: 8322a84f792ab3545bb35e00c826db7b, type: 3}
     audio: {fileID: 0}
   - album: {fileID: 9006795898607837823, guid: 7b3c5c4fb2000844cb3a3d7cb8289604, type: 3}
-    audio: {fileID: 0}
+    audio: {fileID: 8300000, guid: 5db49c45b5d37854ea31e2a357fb3554, type: 3}
   view: {fileID: 802166367}
   hud: {fileID: 1766243367}
   music: {fileID: 1766243366}

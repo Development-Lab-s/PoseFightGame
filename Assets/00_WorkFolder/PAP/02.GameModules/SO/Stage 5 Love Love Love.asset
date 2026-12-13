@@ -13,4 +13,6 @@ MonoBehaviour:
   m_Name: Stage 5 Love Love Love
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._01.Scripts.SelectScene.Stage.StageDataSO
   stageName: Love Love Love
-  music: {fileID: 11400000, guid: dce8568643bd4610a5709813cf9d8f23, type: 2}
+  music: {fileID: 11400000, guid: 04a2ec6369854820bfe062e2b946e3e7, type: 2}
+  previewClip: {fileID: 8300000, guid: 5db49c45b5d37854ea31e2a357fb3554, type: 3}
+  previewStart: 0.42
