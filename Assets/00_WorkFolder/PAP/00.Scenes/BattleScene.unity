@@ -11095,7 +11095,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da7821603c179ca4ba03b6237c8e9949, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MusicPlayer
-  _musicData: {fileID: 11400000, guid: 04a2ec6369854820bfe062e2b946e3e7, type: 2}
+  _musicData: {fileID: 11400000, guid: e19ad133e93a413291def328b7427ed1, type: 2}
   _playOnStart: 0
   _poseRunner: {fileID: 1064799468}
   _views: {fileID: 381049745}
@@ -11108,7 +11108,7 @@ PlayableDirector:
   m_GameObject: {fileID: 761610271}
   m_Enabled: 1
   serializedVersion: 3
-  m_PlayableAsset: {fileID: 11400000, guid: 72018777c4f7fba47a9d50a07dc7dfe2, type: 2}
+  m_PlayableAsset: {fileID: 11400000, guid: 1b21ee86b3fa4e9dab48279734dada12, type: 2}
   m_InitialState: 0
   m_WrapMode: 1
   m_DirectorUpdateMode: 0
@@ -11121,6 +11121,8 @@ PlayableDirector:
   - key: {fileID: -2658254511345500420, guid: 9a4b7c2bd98457f43b1e67c284551f6d, type: 2}
     value: {fileID: 761610274}
   - key: {fileID: -2658254511345500420, guid: 72018777c4f7fba47a9d50a07dc7dfe2, type: 2}
+    value: {fileID: 761610274}
+  - key: {fileID: -2658254511345500420, guid: 1b21ee86b3fa4e9dab48279734dada12, type: 2}
     value: {fileID: 761610274}
   m_ExposedReferences:
     m_References: []
