@@ -2,9 +2,6 @@ using UnityEngine;
 
 namespace _00_WorkFolder.SUH.ArenaShow.Scripts
 {
-    /// <summary>
-    /// Subtle first-person VR guard breathing bob for the player's boxing gloves.
-    /// </summary>
     public sealed class PlayerVrGlovesBob : MonoBehaviour
     {
         [SerializeField] private Transform leftGlove;

@@ -35,7 +35,6 @@ namespace _00_WorkFolder.KJS._00.Scripts.Patterns
         public int perfectCombo;
         public int currentCombo;
         
-        
         [SerializeReference] private List<AbstractPattern> patterns;
         
         #region LifeCycle

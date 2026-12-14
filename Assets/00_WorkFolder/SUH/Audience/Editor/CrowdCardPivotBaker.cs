@@ -2,14 +2,6 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-/// <summary>
-/// Writes each crowd card's pivot and original facing into UV2 of the card meshes, so the
-/// PoseFight/CrowdCard shader can turn every card toward the camera around its own vertical axis.
-/// UV2 = (pivot.x, pivot.y, pivot.z, facing angle around Y in radians), all in the mesh's object space.
-/// Every card is 4 consecutive vertices. Facing is the quad's horizontal normal, flipped toward the ring.
-/// Also sets the atlas importer so the cut-out silhouettes keep their coverage in distant mips.
-/// Re-run "Tools/Audience/Bake Crowd Card Pivots" whenever the Stand_N_Cards meshes are regenerated.
-/// </summary>
 public static class CrowdCardPivotBaker
 {
     const string CardsDir = "Assets/00_WorkFolder/SUH/Audience/Cards/";
@@ -37,7 +29,7 @@ public static class CrowdCardPivotBaker
     {
         foreach (var mf in Object.FindObjectsByType<MeshFilter>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             if (mf.sharedMesh == mesh) return mf.transform;
-        return null; // not in the open scene: assume object space == world space
+        return null;
     }
 
     static int BakeMesh(Mesh mesh, Transform t)

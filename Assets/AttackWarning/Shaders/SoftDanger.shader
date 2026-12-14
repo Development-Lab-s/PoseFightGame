@@ -67,7 +67,6 @@ Shader "PoseFight/UI/SoftDanger"
             {
                 float2 p = input.uv;
                 float x = abs(p.x - .5);
-                // Distances to the base and the two equal sides of the triangle.
                 float triangleDistance = max(.15 - p.y, dot(float2(x, p.y - .85), float2(.877, .48)));
                 float outline = Coverage(triangleDistance - .022);
                 float rim = Coverage(triangleDistance);

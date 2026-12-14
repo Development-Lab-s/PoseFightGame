@@ -6,9 +6,6 @@ using System.Drawing.Imaging;
 using System.IO;
 using System.Runtime.InteropServices;
 
-// Generates the comic VFX textures.
-// Textures meant for the dissolve shader store an "erosion" value in alpha:
-// 0 = empty, small = disappears first, 1 = disappears last.
 public static class ComicGen
 {
     static string Out;
@@ -30,7 +27,6 @@ public static class ComicGen
         Star();
     }
 
-    // Black slanted score box with a dark drop shadow. Plain alpha.
     static void Stamp()
     {
         const int W = 1024, H = 256;
@@ -55,7 +51,6 @@ public static class ComicGen
         img.Save("stamp_box");
     }
 
-    // White lopsided comic burst (uneven spikes) with a thick dark rim; tinted per judgement. Plain alpha.
     static void Star()
     {
         const int S = 128;
@@ -84,7 +79,6 @@ public static class ComicGen
         img.Save("star");
     }
 
-    // ------------------------------------------------------------------ noise
     static float Hash(int x, int y, int s)
     {
         unchecked
@@ -116,7 +110,6 @@ public static class ComicGen
         return v / .9375f;
     }
 
-    // ------------------------------------------------------------------ pixel buffer
     class Img
     {
         public int W, H;
@@ -142,7 +135,6 @@ public static class ComicGen
             bmp.Dispose();
         }
 
-        // Fill colour of transparent pixels from the nearest opaque neighbour so bilinear filtering has no dark fringe.
         public void Bleed()
         {
             var filled = new bool[W * H];
@@ -172,7 +164,6 @@ public static class ComicGen
         }
     }
 
-    // GDI+ coverage mask (antialiased), returned as 0..1 per pixel.
     static float[] Mask(int w, int h, Action<Graphics> draw)
     {
         var bmp = new Bitmap(w, h, PixelFormat.Format32bppArgb);
@@ -195,8 +186,6 @@ public static class ComicGen
         return m;
     }
 
-    // ------------------------------------------------------------------ blobs (smoke / fire)
-    // Each lobe: x, y, r in pixels. depth = r - distance (positive inside), union = max.
     static float LobeDepth(List<float[]> lobes, float x, float y, out int which)
     {
         float best = -1e9f; which = -1;
@@ -310,7 +299,6 @@ public static class ComicGen
         img.Save("fire_" + variant);
     }
 
-    // Curling flame arc, head on the right. Erodes from the tail.
     static void Swoosh()
     {
         const int W = 1024, H = 512;
@@ -342,7 +330,6 @@ public static class ComicGen
         img.Save("swoosh");
     }
 
-    // Four-point twinkle: cream body, yellow outline, soft glow. Plain alpha (no dissolve).
     static void Sparkle()
     {
         const int S = 256;
@@ -378,7 +365,6 @@ public static class ComicGen
         return Color.FromArgb((int)Lerp(a.R, b.R, t), (int)Lerp(a.G, b.G, t), (int)Lerp(a.B, b.B, t));
     }
 
-    // Thin lens streak, plain alpha.
     static void Ray()
     {
         const int W = 512, H = 64;
@@ -398,7 +384,6 @@ public static class ComicGen
         img.Save("ray");
     }
 
-    // ------------------------------------------------------------------ brush strokes
     static PointF[] Spline(PointF[] pts, int perSeg)
     {
         var res = new List<PointF>();
@@ -417,7 +402,6 @@ public static class ComicGen
         return res.ToArray();
     }
 
-    // Tapered brush polygon. width(t) from the profile; jitter roughens the edge.
     static PointF[] Brush(PointF[] centre, Func<float, float> width, Random rng, float jitter)
     {
         int n = centre.Length;
@@ -438,7 +422,6 @@ public static class ComicGen
         return poly.ToArray();
     }
 
-    // Blunt angled start, sharp tip.
     static float Nail(float t) { return t < .12f ? Lerp(.7f, 1f, t / .12f) : (float)Math.Pow(1 - (t - .12f) / .88f, .75); }
     static float Lens(float t) { return (float)Math.Pow(Math.Sin(Math.PI * t), .6); }
 
@@ -490,7 +473,6 @@ public static class ComicGen
         img.Save("ink_" + variant);
     }
 
-    // Black splinter, tip at the top. Erodes from the tip.
     static void Shard(int variant)
     {
         const int W = 256, H = 512;
@@ -501,7 +483,6 @@ public static class ComicGen
             float baseW = 130 + variant * 30;
             float bend = (float)((rng.NextDouble() - .5) * 60);
             int steps = 5;
-            // left edge up to the tip, then right edge down, with jagged notches
             for (int i = 0; i <= steps; i++)
             {
                 float t = (float)i / steps;
@@ -553,8 +534,6 @@ public static class ComicGen
         img.Save("fleck");
     }
 
-    // ------------------------------------------------------------------ onomatopoeia
-    // Glyph strokes in a unit box (y down). Each stroke: centre points; flag 'tick' for short dakuten marks.
     class Stroke { public PointF[] P; public float W; public bool Lens; public Stroke(float w, bool lens, params float[] xy) { W = w; Lens = lens; P = new PointF[xy.Length / 2]; for (int i = 0; i < P.Length; i++) P[i] = new PointF(xy[i * 2], xy[i * 2 + 1]); } }
 
     static Stroke[] Dakuten()
@@ -614,7 +593,6 @@ public static class ComicGen
     {
         var purple = new Palette { Top = Color.FromArgb(206, 120, 255), Bottom = Color.FromArgb(88, 28, 214), Ink = Color.FromArgb(14, 6, 24), Streak = Color.FromArgb(70, 40, 200) };
         var red = new Palette { Top = Color.FromArgb(255, 150, 96), Bottom = Color.FromArgb(206, 18, 44), Ink = Color.FromArgb(20, 6, 10), Streak = Color.FromArgb(150, 10, 30) };
-        // strike words follow the judgement colours: BAD gray-blue, GOOD yellow, PERFECT hot pink
         var bad = new Palette { Top = Color.FromArgb(214, 224, 238), Bottom = Color.FromArgb(104, 118, 146), Ink = Color.FromArgb(10, 12, 20), Streak = Color.FromArgb(84, 98, 126) };
         var good = new Palette { Top = Color.FromArgb(255, 244, 130), Bottom = Color.FromArgb(255, 158, 0), Ink = Color.FromArgb(26, 12, 4), Streak = Color.FromArgb(232, 128, 0) };
         var perfect = new Palette { Top = Color.FromArgb(255, 150, 206), Bottom = Color.FromArgb(232, 18, 124), Ink = Color.FromArgb(24, 4, 14), Streak = Color.FromArgb(200, 10, 110) };
@@ -629,13 +607,11 @@ public static class ComicGen
     {
         const int W = 1024, H = 512;
         var rng = new Random(seed * 101);
-        // Lay glyphs out left to right with a forward lean and a little baseline wave.
         var polys = new List<PointF[]>();
         var streaks = new List<PointF[]>();
         var splinters = new List<PointF[]>();
         float total = 0;
         foreach (float s in scales) total += s * .86f;
-        // letters sit right of centre; the motion tail sweeps in from the left edge underneath them
         float unit = Math.Min((W * .7f) / total, H * .62f);
         float x0 = (W - total * unit) * .5f + W * .08f;
         const float lean = .32f;
@@ -658,7 +634,6 @@ public static class ComicGen
                 var centre = Spline(pts, 14);
                 float bw = st.W * gs * 1.45f;
                 polys.Add(Brush(centre, t => bw * Nail(t), rng, bw * .06f));
-                // speed streaks trailing from the stroke's blunt start
                 PointF a = centre[0], b = centre[Math.Min(4, centre.Length - 1)];
                 float dx = a.X - b.X, dy = a.Y - b.Y, len = (float)Math.Sqrt(dx * dx + dy * dy);
                 if (len > 1e-3f && rng.NextDouble() < .7)
@@ -676,8 +651,6 @@ public static class ComicGen
             }
             x0 += gs * .86f;
         }
-        // motion tail: one long brush stroke under the letters - hair-thin at the left edge, swelling under the word,
-        // then flicking up past the last letter to a point. It shares the letters' fill and outline.
         var tail = Spline(new[]
         {
             new PointF(W * .01f, H * (.9f + (float)rng.NextDouble() * .03f)), new PointF(W * .22f, H * .86f),
@@ -686,7 +659,6 @@ public static class ComicGen
         }, 20);
         float tailW = H * .11f;
         polys.Add(Brush(tail, t => tailW * (float)Math.Pow(Math.Sin(Math.PI * Math.Pow(t, .8)), .9) * (.25f + .75f * Clamp01(t * 2.2f)), rng, tailW * .05f));
-        // dry-brush hairs fraying off the tail's thin end, pointing back where the word came from
         for (int k = 0; k < 9; k++)
         {
             int at = 2 + rng.Next(tail.Length / 3);
@@ -702,7 +674,6 @@ public static class ComicGen
             streaks.Add(Brush(Spline(line, 6), t => sw * (1 - t), rng, 0));
         }
 
-        // black splinters bursting around the word
         for (int k = 0; k < 9; k++)
         {
             double ang = rng.NextDouble() * Math.PI * 2;
@@ -736,7 +707,6 @@ public static class ComicGen
                 if (ink <= 0 && streak <= 0) continue;
                 float gy = Clamp01((y - H * .2f) / (H * .6f)) * .8f + Clamp01((W - x) / (float)W) * .2f;
                 Color body = Mix(pal.Top, pal.Bottom, gy);
-                // halftone dots darken the lower half a touch
                 float cell = 9f, hx = (x % cell) - cell * .5f, hy = (y % cell) - cell * .5f;
                 if (hx * hx + hy * hy < cell * cell * .09f * gy) body = Mix(body, pal.Bottom, .45f);
                 Color col = Mix(pal.Ink, body, fill);

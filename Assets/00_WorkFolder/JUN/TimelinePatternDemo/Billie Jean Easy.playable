@@ -1,0 +1,2085 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-9141473740599939574
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 83.5198
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-9014404060461643440
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 12.599
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-9010399489416331066
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 40.8646
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-9001402723468051011
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 79.4085
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-8951346695942755911
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 76.325
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-8832323593185488405
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 39.3228
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-8726052515628823615
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 45.2329
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-8687873350099609445
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 52.6847
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-8442470319487122452
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 24.6761
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-8411815855511527388
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 33.1558
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-8409768209803236075
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 1.2928
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-8238557267779008350
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 4.3763
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-8040669022653669223
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 62.9631
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-7755544031473441794
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 75.2971
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-7705276979870419403
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 36.2393
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-7639877898031864193
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 113.3271
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-7390497474144630597
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 23.9053
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-7023172556758619229
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 15.6826
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-7016775187418334199
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 93.7982
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-6795664854328382830
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 81.4641
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-6652701961069548645
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 67.0744
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-6607673984775817143
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 110.2436
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-6547312292639202609
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 7.4599
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-6167494611903415331
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 71.1858
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-5855494807683371466
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 38.295
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-5333184757585680742
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 57.8239
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-4828772811111933120
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 91.7425
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-4824545596270837120
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 62.1922
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-3772595619040445938
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 26.7318
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-3283731672224266563
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 50.629
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-3030110145570339118
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 5.4042
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-3006815185427833014
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 3.3485
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-2891504880037467545
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 101.25
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-2640402964455142281
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 86.3464
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-2596316737123923991
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 42.4063
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-2492447738820545513
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 99.9652
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-2310535010150126290
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 56.796
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-2218009466639355198
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 8.4877
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-2152881567902836123
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 104.0766
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-2140621136546458193
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 49.0873
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-2023109376352907269
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 85.5755
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-1794503282520285628
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 98.9374
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-1202697900416758067
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 43.1772
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-749648942143999363
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 112.2993
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-697665354574039550
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 40.0937
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-576374040852300064
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 28.7875
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-510383996913134348
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 111.5284
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &-284700788893391919
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 73.2414
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfda56da833e2384a9677cd3c976a436, type: 3}
+  m_Name: Billie Jean Easy
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.TimelineAsset
+  m_Version: 0
+  m_Tracks:
+  - {fileID: 8959608642698414303}
+  m_FixedDuration: 0
+  m_EditorSettings:
+    m_Framerate: 60
+    m_ScenePreview: 1
+  m_DurationMode: 0
+  m_MarkerTrack: {fileID: 512603621018659531}
+--- !u!114 &187131605903624127
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 65.5327
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &436288295400244007
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 31.1001
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &481960050922001578
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 10.5434
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &512603621018659531
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a16748d9461eae46a725db9776d5390, type: 3}
+  m_Name: Markers
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.MarkerTrack
+  m_Version: 3
+  m_AnimClip: {fileID: 0}
+  m_Locked: 0
+  m_Muted: 0
+  m_CustomPlayableFullTypename: 
+  m_Curves: {fileID: 0}
+  m_Parent: {fileID: 11400000}
+  m_Children: []
+  m_Clips: []
+  m_Markers:
+    m_Objects:
+    - {fileID: -8409768209803236075}
+    - {fileID: 8430048290874406074}
+    - {fileID: -3006815185427833014}
+    - {fileID: -8238557267779008350}
+    - {fileID: -3030110145570339118}
+    - {fileID: 7859297868286597882}
+    - {fileID: -6547312292639202609}
+    - {fileID: -2218009466639355198}
+    - {fileID: 2683384987254243956}
+    - {fileID: 481960050922001578}
+    - {fileID: 5590260012982435213}
+    - {fileID: -9014404060461643440}
+    - {fileID: 2509973280623222065}
+    - {fileID: 2120285559866226200}
+    - {fileID: -7023172556758619229}
+    - {fileID: 6446186472124137364}
+    - {fileID: 4029119396073518392}
+    - {fileID: 3510048826183848921}
+    - {fileID: 4890804231136472356}
+    - {fileID: 6514063872951733870}
+    - {fileID: 4894589943039741043}
+    - {fileID: 2255442454778579243}
+    - {fileID: -7390497474144630597}
+    - {fileID: -8442470319487122452}
+    - {fileID: 4773703116205455853}
+    - {fileID: -3772595619040445938}
+    - {fileID: 4839488041935088452}
+    - {fileID: -576374040852300064}
+    - {fileID: 8818504356483306150}
+    - {fileID: 436288295400244007}
+    - {fileID: 4398244966848430182}
+    - {fileID: -8411815855511527388}
+    - {fileID: 8584969145350046558}
+    - {fileID: 8768301736040473178}
+    - {fileID: -7705276979870419403}
+    - {fileID: 2343609061443045564}
+    - {fileID: -5855494807683371466}
+    - {fileID: -8832323593185488405}
+    - {fileID: -697665354574039550}
+    - {fileID: -9010399489416331066}
+    - {fileID: -2596316737123923991}
+    - {fileID: -1202697900416758067}
+    - {fileID: 7521862958031406758}
+    - {fileID: -8726052515628823615}
+    - {fileID: 6296165532802903207}
+    - {fileID: 5243624054484946146}
+    - {fileID: 5554655653630873070}
+    - {fileID: -2140621136546458193}
+    - {fileID: -3283731672224266563}
+    - {fileID: 4545821896928827644}
+    - {fileID: -8687873350099609445}
+    - {fileID: 5887801655603221525}
+    - {fileID: 4547448654805472582}
+    - {fileID: 5706875619413039223}
+    - {fileID: -2310535010150126290}
+    - {fileID: -5333184757585680742}
+    - {fileID: 6013883806566329492}
+    - {fileID: 8033599707243948159}
+    - {fileID: 7015083254654159308}
+    - {fileID: -4824545596270837120}
+    - {fileID: -8040669022653669223}
+    - {fileID: 4358201639804682593}
+    - {fileID: 2857533269012888641}
+    - {fileID: 187131605903624127}
+    - {fileID: -6652701961069548645}
+    - {fileID: 1309858334110002651}
+    - {fileID: 8996532078958773284}
+    - {fileID: 4950056052414657598}
+    - {fileID: -6167494611903415331}
+    - {fileID: 2464659920126102949}
+    - {fileID: -284700788893391919}
+    - {fileID: 7244136695039288676}
+    - {fileID: -7755544031473441794}
+    - {fileID: -8951346695942755911}
+    - {fileID: 691920078644168439}
+    - {fileID: 8551229572175352742}
+    - {fileID: -9001402723468051011}
+    - {fileID: -6795664854328382830}
+    - {fileID: -9141473740599939574}
+    - {fileID: 3512515231163485056}
+    - {fileID: -2023109376352907269}
+    - {fileID: -2640402964455142281}
+    - {fileID: 7322473253775921999}
+    - {fileID: 6881375143921475680}
+    - {fileID: 6808247003732139271}
+    - {fileID: -4828772811111933120}
+    - {fileID: 8002177170835588009}
+    - {fileID: -7016775187418334199}
+    - {fileID: 4335659595601351185}
+    - {fileID: 4709832880328822837}
+    - {fileID: 2043672198460523815}
+    - {fileID: 7122714325442099443}
+    - {fileID: -1794503282520285628}
+    - {fileID: -2492447738820545513}
+    - {fileID: -2891504880037467545}
+    - {fileID: 1757169104877101027}
+    - {fileID: 8500993835588336403}
+    - {fileID: -2152881567902836123}
+    - {fileID: 3667358232262015103}
+    - {fileID: 927940455512640227}
+    - {fileID: 1928667878832056146}
+    - {fileID: 1214727850170019795}
+    - {fileID: 856741385733920012}
+    - {fileID: -6607673984775817143}
+    - {fileID: -510383996913134348}
+    - {fileID: -749648942143999363}
+    - {fileID: -7639877898031864193}
+--- !u!114 &691920078644168439
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 77.3528
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &856741385733920012
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 108.9588
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &927940455512640227
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 106.1322
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &1214727850170019795
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 108.1879
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &1309858334110002651
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 67.8453
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &1757169104877101027
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 102.0209
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &1928667878832056146
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 107.1601
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &2043672198460523815
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 96.8817
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &2120285559866226200
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 14.6547
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &2255442454778579243
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 22.6205
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &2343609061443045564
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 37.2671
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &2464659920126102949
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 72.4706
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &2509973280623222065
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 13.6269
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &2683384987254243956
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 9.5155
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &2857533269012888641
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 64.5048
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &3510048826183848921
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 18.7661
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &3512515231163485056
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 84.5477
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &3667358232262015103
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 105.1044
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &4029119396073518392
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 17.7382
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &4335659595601351185
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 94.5691
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &4358201639804682593
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 63.734
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &4398244966848430182
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 31.871
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &4545821896928827644
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 51.3999
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &4547448654805472582
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 54.7404
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &4709832880328822837
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 95.8539
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &4773703116205455853
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 25.9609
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &4839488041935088452
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 28.0166
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &4890804231136472356
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 19.7939
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &4894589943039741043
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 21.8496
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &4950056052414657598
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 69.901
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &5243624054484946146
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 47.5455
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &5554655653630873070
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 48.3164
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &5590260012982435213
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 11.5712
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &5706875619413039223
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 55.7682
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &5887801655603221525
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 53.4556
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &6013883806566329492
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 58.8517
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &6296165532802903207
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 46.5177
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &6446186472124137364
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 16.7104
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &6514063872951733870
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 20.8217
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &6808247003732139271
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 90.4577
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &6881375143921475680
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 89.6868
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &6949118899723434080
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f10dd60657c6004587f237a7e90f8e4, type: 3}
+  m_Name: AudioPlayableAsset
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioPlayableAsset
+  m_Clip: {fileID: 8300000, guid: b471b28849fb1fe4791e5f0401dba00d, type: 3}
+  m_Loop: 0
+  m_bufferingTime: 0.1
+  m_ClipProperties:
+    volume: 1
+--- !u!114 &7015083254654159308
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 60.9074
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &7122714325442099443
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 97.9095
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &7244136695039288676
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 74.5262
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &7322473253775921999
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 87.6312
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &7521862958031406758
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 44.462
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &7859297868286597882
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 6.432
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8002177170835588009
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 92.7704
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8033599707243948159
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 59.8796
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8430048290874406074
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 2.3207
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8500993835588336403
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 103.3057
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8551229572175352742
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 78.1237
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8584969145350046558
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 34.1836
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8768301736040473178
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 35.2115
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8818504356483306150
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 30.0723
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8959608642698414303
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b22792c3b570444eb18cb78c2af3a74, type: 3}
+  m_Name: Music
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioTrack
+  m_Version: 3
+  m_AnimClip: {fileID: 0}
+  m_Locked: 0
+  m_Muted: 0
+  m_CustomPlayableFullTypename: 
+  m_Curves: {fileID: 0}
+  m_Parent: {fileID: 11400000}
+  m_Children: []
+  m_Clips:
+  - m_Version: 1
+    m_Start: 0
+    m_ClipIn: 0
+    m_Asset: {fileID: 6949118899723434080}
+    m_Duration: 115.4
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: 8959608642698414303}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: Billie Jean
+  m_Markers:
+    m_Objects: []
+  m_TrackProperties:
+    volume: 1
+    stereoPan: 0
+    spatialBlend: 0
+--- !u!114 &8996532078958773284
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 69.1301
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: -1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0

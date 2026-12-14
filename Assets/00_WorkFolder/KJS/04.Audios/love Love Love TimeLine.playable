@@ -1,0 +1,4785 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-2658254511345500420
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b22792c3b570444eb18cb78c2af3a74, type: 3}
+  m_Name: Audio Track
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioTrack
+  m_Version: 3
+  m_AnimClip: {fileID: 0}
+  m_Locked: 0
+  m_Muted: 0
+  m_CustomPlayableFullTypename: 
+  m_Curves: {fileID: 0}
+  m_Parent: {fileID: 11400000}
+  m_Children: []
+  m_Clips:
+  - m_Version: 1
+    m_Start: 0
+    m_ClipIn: 0
+    m_Asset: {fileID: -1684249952550209047}
+    m_Duration: 230.754
+    m_TimeScale: 1
+    m_ParentTrack: {fileID: -2658254511345500420}
+    m_EaseInDuration: 0
+    m_EaseOutDuration: 0
+    m_BlendInDuration: -1
+    m_BlendOutDuration: -1
+    m_MixInCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_MixOutCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_BlendInCurveMode: 0
+    m_BlendOutCurveMode: 0
+    m_ExposedParameterNames: []
+    m_AnimationCurves: {fileID: 0}
+    m_Recordable: 0
+    m_PostExtrapolationMode: 0
+    m_PreExtrapolationMode: 0
+    m_PostExtrapolationTime: 0
+    m_PreExtrapolationTime: 0
+    m_DisplayName: Love Love Love
+  m_Markers:
+    m_Objects: []
+  m_TrackProperties:
+    volume: 1
+    stereoPan: 0
+    spatialBlend: 0
+--- !u!114 &-1684249952550209047
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f10dd60657c6004587f237a7e90f8e4, type: 3}
+  m_Name: AudioPlayableAsset
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.AudioPlayableAsset
+  m_Clip: {fileID: 8300000, guid: 5db49c45b5d37854ea31e2a357fb3554, type: 3}
+  m_Loop: 0
+  m_bufferingTime: 0.1
+  m_ClipProperties:
+    volume: 1
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfda56da833e2384a9677cd3c976a436, type: 3}
+  m_Name: love Love Love TimeLine
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.TimelineAsset
+  m_Version: 0
+  m_Tracks:
+  - {fileID: -2658254511345500420}
+  m_FixedDuration: 0
+  m_EditorSettings:
+    m_Framerate: 60
+    m_ScenePreview: 1
+  m_DurationMode: 0
+  m_MarkerTrack: {fileID: 512603621018659531}
+--- !u!114 &512603621018659531
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a16748d9461eae46a725db9776d5390, type: 3}
+  m_Name: Markers
+  m_EditorClassIdentifier: Unity.Timeline::UnityEngine.Timeline.MarkerTrack
+  m_Version: 3
+  m_AnimClip: {fileID: 0}
+  m_Locked: 0
+  m_Muted: 0
+  m_CustomPlayableFullTypename: 
+  m_Curves: {fileID: 0}
+  m_Parent: {fileID: 11400000}
+  m_Children: []
+  m_Clips: []
+  m_Markers:
+    m_Objects:
+    - {fileID: 8300000000000000249}
+    - {fileID: 8300000000000000001}
+    - {fileID: 8300000000000000250}
+    - {fileID: 8300000000000000002}
+    - {fileID: 8300000000000000003}
+    - {fileID: 8300000000000000251}
+    - {fileID: 8300000000000000004}
+    - {fileID: 8300000000000000252}
+    - {fileID: 8300000000000000005}
+    - {fileID: 8300000000000000006}
+    - {fileID: 8300000000000000007}
+    - {fileID: 8300000000000000253}
+    - {fileID: 8300000000000000008}
+    - {fileID: 8300000000000000254}
+    - {fileID: 8300000000000000009}
+    - {fileID: 8300000000000000010}
+    - {fileID: 8300000000000000255}
+    - {fileID: 8300000000000000011}
+    - {fileID: 8300000000000000256}
+    - {fileID: 8300000000000000012}
+    - {fileID: 8300000000000000013}
+    - {fileID: 8300000000000000257}
+    - {fileID: 8300000000000000014}
+    - {fileID: 8300000000000000015}
+    - {fileID: 8300000000000000016}
+    - {fileID: 8300000000000000017}
+    - {fileID: 8300000000000000018}
+    - {fileID: 8300000000000000019}
+    - {fileID: 8300000000000000020}
+    - {fileID: 8300000000000000021}
+    - {fileID: 8300000000000000022}
+    - {fileID: 8300000000000000023}
+    - {fileID: 8300000000000000024}
+    - {fileID: 8300000000000000025}
+    - {fileID: 8300000000000000026}
+    - {fileID: 8300000000000000027}
+    - {fileID: 8300000000000000028}
+    - {fileID: 8300000000000000029}
+    - {fileID: 8300000000000000030}
+    - {fileID: 8300000000000000031}
+    - {fileID: 8300000000000000032}
+    - {fileID: 8300000000000000033}
+    - {fileID: 8300000000000000034}
+    - {fileID: 8300000000000000035}
+    - {fileID: 8300000000000000036}
+    - {fileID: 8300000000000000037}
+    - {fileID: 8300000000000000038}
+    - {fileID: 8300000000000000039}
+    - {fileID: 8300000000000000040}
+    - {fileID: 8300000000000000041}
+    - {fileID: 8300000000000000042}
+    - {fileID: 8300000000000000043}
+    - {fileID: 8300000000000000044}
+    - {fileID: 8300000000000000045}
+    - {fileID: 8300000000000000046}
+    - {fileID: 8300000000000000047}
+    - {fileID: 8300000000000000048}
+    - {fileID: 8300000000000000049}
+    - {fileID: 8300000000000000050}
+    - {fileID: 8300000000000000051}
+    - {fileID: 8300000000000000052}
+    - {fileID: 8300000000000000053}
+    - {fileID: 8300000000000000054}
+    - {fileID: 8300000000000000055}
+    - {fileID: 8300000000000000056}
+    - {fileID: 8300000000000000057}
+    - {fileID: 8300000000000000058}
+    - {fileID: 8300000000000000059}
+    - {fileID: 8300000000000000060}
+    - {fileID: 8300000000000000061}
+    - {fileID: 8300000000000000062}
+    - {fileID: 8300000000000000063}
+    - {fileID: 8300000000000000064}
+    - {fileID: 8300000000000000065}
+    - {fileID: 8300000000000000066}
+    - {fileID: 8300000000000000067}
+    - {fileID: 8300000000000000068}
+    - {fileID: 8300000000000000069}
+    - {fileID: 8300000000000000070}
+    - {fileID: 8300000000000000071}
+    - {fileID: 8300000000000000072}
+    - {fileID: 8300000000000000073}
+    - {fileID: 8300000000000000074}
+    - {fileID: 8300000000000000075}
+    - {fileID: 8300000000000000076}
+    - {fileID: 8300000000000000077}
+    - {fileID: 8300000000000000078}
+    - {fileID: 8300000000000000079}
+    - {fileID: 8300000000000000080}
+    - {fileID: 8300000000000000081}
+    - {fileID: 8300000000000000082}
+    - {fileID: 8300000000000000083}
+    - {fileID: 8300000000000000084}
+    - {fileID: 8300000000000000085}
+    - {fileID: 8300000000000000086}
+    - {fileID: 8300000000000000087}
+    - {fileID: 8300000000000000088}
+    - {fileID: 8300000000000000089}
+    - {fileID: 8300000000000000090}
+    - {fileID: 8300000000000000091}
+    - {fileID: 8300000000000000092}
+    - {fileID: 8300000000000000093}
+    - {fileID: 8300000000000000094}
+    - {fileID: 8300000000000000095}
+    - {fileID: 8300000000000000096}
+    - {fileID: 8300000000000000097}
+    - {fileID: 8300000000000000098}
+    - {fileID: 8300000000000000099}
+    - {fileID: 8300000000000000100}
+    - {fileID: 8300000000000000101}
+    - {fileID: 8300000000000000102}
+    - {fileID: 8300000000000000103}
+    - {fileID: 8300000000000000104}
+    - {fileID: 8300000000000000105}
+    - {fileID: 8300000000000000106}
+    - {fileID: 8300000000000000107}
+    - {fileID: 8300000000000000108}
+    - {fileID: 8300000000000000109}
+    - {fileID: 8300000000000000110}
+    - {fileID: 8300000000000000111}
+    - {fileID: 8300000000000000112}
+    - {fileID: 8300000000000000113}
+    - {fileID: 8300000000000000114}
+    - {fileID: 8300000000000000115}
+    - {fileID: 8300000000000000116}
+    - {fileID: 8300000000000000117}
+    - {fileID: 8300000000000000118}
+    - {fileID: 8300000000000000119}
+    - {fileID: 8300000000000000120}
+    - {fileID: 8300000000000000121}
+    - {fileID: 8300000000000000122}
+    - {fileID: 8300000000000000123}
+    - {fileID: 8300000000000000124}
+    - {fileID: 8300000000000000125}
+    - {fileID: 8300000000000000126}
+    - {fileID: 8300000000000000127}
+    - {fileID: 8300000000000000128}
+    - {fileID: 8300000000000000129}
+    - {fileID: 8300000000000000130}
+    - {fileID: 8300000000000000131}
+    - {fileID: 8300000000000000132}
+    - {fileID: 8300000000000000133}
+    - {fileID: 8300000000000000134}
+    - {fileID: 8300000000000000135}
+    - {fileID: 8300000000000000136}
+    - {fileID: 8300000000000000137}
+    - {fileID: 8300000000000000138}
+    - {fileID: 8300000000000000139}
+    - {fileID: 8300000000000000140}
+    - {fileID: 8300000000000000141}
+    - {fileID: 8300000000000000142}
+    - {fileID: 8300000000000000143}
+    - {fileID: 8300000000000000144}
+    - {fileID: 8300000000000000145}
+    - {fileID: 8300000000000000146}
+    - {fileID: 8300000000000000147}
+    - {fileID: 8300000000000000148}
+    - {fileID: 8300000000000000149}
+    - {fileID: 8300000000000000150}
+    - {fileID: 8300000000000000151}
+    - {fileID: 8300000000000000152}
+    - {fileID: 8300000000000000153}
+    - {fileID: 8300000000000000154}
+    - {fileID: 8300000000000000155}
+    - {fileID: 8300000000000000156}
+    - {fileID: 8300000000000000157}
+    - {fileID: 8300000000000000158}
+    - {fileID: 8300000000000000159}
+    - {fileID: 8300000000000000160}
+    - {fileID: 8300000000000000161}
+    - {fileID: 8300000000000000162}
+    - {fileID: 8300000000000000163}
+    - {fileID: 8300000000000000164}
+    - {fileID: 8300000000000000165}
+    - {fileID: 8300000000000000166}
+    - {fileID: 8300000000000000167}
+    - {fileID: 8300000000000000168}
+    - {fileID: 8300000000000000169}
+    - {fileID: 8300000000000000170}
+    - {fileID: 8300000000000000171}
+    - {fileID: 8300000000000000172}
+    - {fileID: 8300000000000000173}
+    - {fileID: 8300000000000000174}
+    - {fileID: 8300000000000000175}
+    - {fileID: 8300000000000000176}
+    - {fileID: 8300000000000000177}
+    - {fileID: 8300000000000000178}
+    - {fileID: 8300000000000000179}
+    - {fileID: 8300000000000000180}
+    - {fileID: 8300000000000000181}
+    - {fileID: 8300000000000000182}
+    - {fileID: 8300000000000000183}
+    - {fileID: 8300000000000000184}
+    - {fileID: 8300000000000000185}
+    - {fileID: 8300000000000000186}
+    - {fileID: 8300000000000000187}
+    - {fileID: 8300000000000000188}
+    - {fileID: 8300000000000000189}
+    - {fileID: 8300000000000000190}
+    - {fileID: 8300000000000000191}
+    - {fileID: 8300000000000000192}
+    - {fileID: 8300000000000000193}
+    - {fileID: 8300000000000000194}
+    - {fileID: 8300000000000000195}
+    - {fileID: 8300000000000000196}
+    - {fileID: 8300000000000000197}
+    - {fileID: 8300000000000000198}
+    - {fileID: 8300000000000000199}
+    - {fileID: 8300000000000000200}
+    - {fileID: 8300000000000000201}
+    - {fileID: 8300000000000000202}
+    - {fileID: 8300000000000000203}
+    - {fileID: 8300000000000000204}
+    - {fileID: 8300000000000000205}
+    - {fileID: 8300000000000000206}
+    - {fileID: 8300000000000000207}
+    - {fileID: 8300000000000000208}
+    - {fileID: 8300000000000000209}
+    - {fileID: 8300000000000000210}
+    - {fileID: 8300000000000000211}
+    - {fileID: 8300000000000000212}
+    - {fileID: 8300000000000000213}
+    - {fileID: 8300000000000000214}
+    - {fileID: 8300000000000000215}
+    - {fileID: 8300000000000000216}
+    - {fileID: 8300000000000000217}
+    - {fileID: 8300000000000000218}
+    - {fileID: 8300000000000000219}
+    - {fileID: 8300000000000000220}
+    - {fileID: 8300000000000000221}
+    - {fileID: 8300000000000000222}
+    - {fileID: 8300000000000000223}
+    - {fileID: 8300000000000000224}
+    - {fileID: 8300000000000000225}
+    - {fileID: 8300000000000000226}
+    - {fileID: 8300000000000000227}
+    - {fileID: 8300000000000000228}
+    - {fileID: 8300000000000000229}
+    - {fileID: 8300000000000000230}
+    - {fileID: 8300000000000000231}
+    - {fileID: 8300000000000000232}
+    - {fileID: 8300000000000000233}
+    - {fileID: 8300000000000000234}
+    - {fileID: 8300000000000000235}
+    - {fileID: 8300000000000000236}
+    - {fileID: 8300000000000000237}
+    - {fileID: 8300000000000000238}
+    - {fileID: 8300000000000000239}
+    - {fileID: 8300000000000000240}
+    - {fileID: 8300000000000000241}
+    - {fileID: 8300000000000000242}
+    - {fileID: 8300000000000000243}
+    - {fileID: 8300000000000000244}
+    - {fileID: 8300000000000000245}
+    - {fileID: 8300000000000000246}
+    - {fileID: 8300000000000000247}
+    - {fileID: 8300000000000000248}
+--- !u!114 &8300000000000000249
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 2.1984
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 3.135
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000250
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 3.6034
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 4.5401
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 5.9451
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000251
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 6.8818
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000004
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 7.3501
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000252
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 8.2868
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000005
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 8.7543
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000006
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Duck
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 9.6893
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000007
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 10.6243
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000253
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 11.5593
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000008
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 12.0268
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000254
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 12.4943
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000009
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 13.4293
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000010
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 14.3638
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000255
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 15.2903
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000011
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 15.7536
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000256
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 16.2169
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000012
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Duck
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 17.1435
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000013
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 18.0793
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000257
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 18.548
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000014
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 19.0167
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000015
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 19.954
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000016
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 20.4227
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000017
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 20.8913
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000018
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 21.8286
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000019
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 22.766
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000020
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 23.7033
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000021
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 26.365
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000022
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 26.637
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000023
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 26.991
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000024
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 27.4526
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000025
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 27.9213
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000026
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 28.3899
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000027
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 29.3272
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000028
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 30.2646
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000029
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 31.2019
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000030
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 33.865
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000031
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 34.137
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000032
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 34.491
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000033
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 34.938
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000034
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 35.868
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000035
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 36.798
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000036
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 37.728
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000037
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 38.658
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000038
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 39.5909
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000039
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Duck
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 40.5281
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000040
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 41.4654
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000041
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 42.4026
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000042
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 43.3398
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000043
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 44.2771
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000044
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 45.2143
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000045
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 46.1515
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000046
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 47.0888
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000047
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 48.026
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000048
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 48.9632
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000049
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 49.9004
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000050
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 50.8377
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000051
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Duck
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 51.7749
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000052
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 52.7121
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000053
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 53.6494
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000054
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 54.5866
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000055
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 55.5238
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000056
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 56.4611
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000057
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 57.3983
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000058
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 58.3355
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000059
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 59.2728
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000060
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 60.21
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000061
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 61.147
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000062
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 62.0841
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000063
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Duck
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 63.0211
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000064
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 63.9581
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000065
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 64.4266
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000066
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 65.3637
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000067
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 66.3007
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000068
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 66.7692
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000069
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 67.2377
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000070
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 68.1748
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000071
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 69.1118
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000072
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 70.0488
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000073
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Duck
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 70.9859
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000074
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 71.9229
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000075
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 72.8599
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000076
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 73.797
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000077
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 74.2655
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000078
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 74.734
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000079
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 75.671
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000080
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 76.608
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000081
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 77.5451
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000082
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Duck
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 78.4821
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000083
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 79.4191
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000084
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 80.3562
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000085
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 81.2932
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000086
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 82.2302
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000087
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 82.6987
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000088
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 83.1673
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000089
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 84.1043
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000090
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 86.2997
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000091
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 86.5717
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000092
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 86.9257
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000093
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 87.853
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000094
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 88.7902
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000095
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 89.7274
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000096
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 90.196
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000097
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 90.6646
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000098
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 91.6018
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000099
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 93.7996
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000100
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 94.0716
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000101
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 94.4256
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000102
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 95.3387
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000103
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 96.7367
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000104
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 98.1348
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000105
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 99.5342
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000106
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 100.4696
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000107
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 101.405
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000108
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 102.3404
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000109
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 103.2758
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000110
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 104.2112
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000111
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Duck
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 105.1467
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000112
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 106.0821
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000113
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 107.0175
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000114
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 107.9529
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000115
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 108.886
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000116
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 109.8186
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000117
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 110.7511
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000118
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 111.6836
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000119
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 112.6162
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000120
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 113.5487
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000121
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 114.4812
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000122
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 115.4137
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000123
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Duck
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 116.3463
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000124
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 117.2788
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000125
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 118.211
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000126
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 119.1408
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000127
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 120.0707
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000128
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 121.0006
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000129
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 121.9304
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000130
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 122.8603
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000131
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 123.7902
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000132
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 124.72
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000133
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 125.6538
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000134
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 126.5896
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000135
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Duck
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 127.5253
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000136
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 127.9932
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000137
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 128.9289
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000138
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 129.8647
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000139
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 130.3325
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000140
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 130.8004
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000141
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 131.7362
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000142
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 132.6719
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000143
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 133.6087
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000144
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Duck
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 134.5462
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000145
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 135.4837
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000146
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 136.4212
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000147
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 137.3587
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000148
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 137.8275
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000149
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 138.2962
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000150
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 139.2337
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000151
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 140.1712
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000152
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 141.1087
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000153
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Duck
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 142.0462
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000154
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 142.9837
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000155
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 143.9212
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000156
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 144.8587
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000157
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 145.7962
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000158
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 146.265
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000159
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 146.7337
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000160
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 147.6712
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000161
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 149.8668
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000162
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 150.1388
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000163
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 150.4928
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000164
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 151.4212
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000165
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 152.3587
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000166
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 153.296
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000167
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 153.7642
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000168
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 154.2325
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000169
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 155.1691
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000170
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 157.3668
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000171
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 157.6388
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000172
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 157.9928
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000173
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 162.6616
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000174
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 163.1299
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000175
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 163.5982
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000176
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 164.5347
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000177
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 165.003
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000178
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 165.4714
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000179
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 166.4081
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000180
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 167.3449
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000181
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 168.2816
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000182
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Duck
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 169.2184
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000183
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 170.1551
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000184
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 170.6235
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000185
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 171.0919
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000186
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 172.0286
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000187
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 172.497
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000188
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 172.9654
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000189
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 173.9021
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000190
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 174.8389
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000191
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 175.7756
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000192
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Duck
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 176.7124
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000193
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 177.6491
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000194
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 178.5859
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000195
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 179.5226
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000196
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 179.991
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000197
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 180.4596
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000198
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 181.3968
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000199
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 182.334
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000200
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 183.2713
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000201
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Duck
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 184.2085
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000202
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 185.1457
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000203
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 186.0829
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000204
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 187.0201
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000205
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 187.4888
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000206
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 187.9574
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000207
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 188.8946
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000208
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 189.8318
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000209
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 190.7681
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000210
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Duck
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 191.7042
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000211
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 192.1722
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000212
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 193.5764
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000213
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 194.9805
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000214
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 195.9166
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000215
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 196.8527
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000216
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 197.3207
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000217
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 197.7888
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000218
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 200.4526
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000219
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 200.7246
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000220
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 201.0786
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000221
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 201.5385
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000222
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 202.476
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000223
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 203.4135
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000224
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 204.351
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000225
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 204.8197
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000226
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 205.2885
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000227
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 207.9526
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000228
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 208.2246
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000229
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 208.5786
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000230
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 209.0385
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000231
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 209.976
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000232
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 210.9135
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000233
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 211.851
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000234
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 212.3197
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000235
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 212.7885
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000236
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 213.726
+  _pattern: {fileID: 11400000, guid: eae9899c7a3ac5f408ca8d5570234ce8, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000237
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 214.6635
+  _pattern: {fileID: 11400000, guid: 1ccb8cd3668a61149a6fe6efdf62ab06, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000238
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 215.601
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000239
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Duck
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 216.5385
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000240
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 217.476
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000241
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 218.4135
+  _pattern: {fileID: 11400000, guid: 3307bb6626c44434a968f77558f68f15, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000242
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 219.351
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000243
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Hook
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 219.8197
+  _pattern: {fileID: 11400000, guid: d2b4ecf3375158b4495d62d22c08487f, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000244
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 220.2885
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000245
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Right Slip
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 221.226
+  _pattern: {fileID: 11400000, guid: 3199dae371e082b42aa5e8eb6f3b13a2, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000246
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Left Uppercut
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 222.1635
+  _pattern: {fileID: 11400000, guid: aacd143fe3d04eb3adca8114c539cefc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000247
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Punch
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 223.101
+  _pattern: {fileID: 11400000, guid: bf1eb5aad61dfd346842cc6896918a3e, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0
+--- !u!114 &8300000000000000248
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14c126775088ff747aaf00c890913bab, type: 3}
+  m_Name: Duck
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.JUN.Script.Music.PatternMarker
+  m_Time: 224.0385
+  _pattern: {fileID: 11400000, guid: fa8d5452508e45f42a61aa63468ea2bc, type: 2}
+  _cueLeadBeats: 1
+  _minimumCueLeadSeconds: -1
+  _cueStartAdvanceSeconds: 0

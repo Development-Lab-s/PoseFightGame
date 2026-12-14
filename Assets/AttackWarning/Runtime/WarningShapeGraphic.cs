@@ -3,7 +3,6 @@ using UnityEngine.UI;
 
 namespace PoseFightGame.Feedbacks
 {
-    /// <summary>Resolution-independent warning shapes; no textures or font glyphs required for the icon.</summary>
     [AddComponentMenu("Pose Fight/Warning Shape")]
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class WarningShapeGraphic : MaskableGraphic
@@ -43,7 +42,6 @@ namespace PoseFightGame.Feedbacks
                 Vector2 a = new Vector2(r.center.x, r.yMax);
                 Vector2 b = new Vector2(r.xMax, r.yMin);
                 Vector2 c = new Vector2(r.xMin, r.yMin);
-                // Inset each edge by a consistent fraction, preserving a clean triangular opening.
                 float inset = Mathf.Clamp(thickness / Mathf.Min(r.width, r.height) * 3f, 0.02f, 0.45f);
                 Vector2 center = new Vector2(r.center.x, r.yMin + r.height / 3f);
                 Vector2 ia = Vector2.Lerp(a, center, inset);

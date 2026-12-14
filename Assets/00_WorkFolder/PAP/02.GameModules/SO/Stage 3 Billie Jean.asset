@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d35633f3fe29554da9d5539ec8fc264, type: 3}
+  m_Name: Stage 3 Billie Jean
+  m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._01.Scripts.SelectScene.Stage.StageDataSO
+  stageName: Billie Jean
+  music: {fileID: 11400000, guid: 2d7a79e6dc2940ee8cc27574e9914fc1, type: 2}
+  previewClip: {fileID: 8300000, guid: b471b28849fb1fe4791e5f0401dba00d, type: 3}
+  previewStart: 1.22

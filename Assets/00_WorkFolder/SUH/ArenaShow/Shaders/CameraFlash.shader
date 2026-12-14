@@ -1,8 +1,3 @@
-// PoseFight Camera Flash (URP 17 / Unity 6)
-// 관중석 카메라 플래시용 파티클 셰이더. Additive, 파티클 버텍스 컬러(알파 = 밝기)를 곱한다.
-// 관중 카드(손 든 실루엣)가 깊이를 써서 뒷줄 플래시가 다 가려지므로,
-// 일반 깊이 테스트 대신 씬 깊이와 비교해 "허용 거리" 안쪽이면 앞사람 너머로도 보이게 한다 (벽 너머는 가려짐).
-// CrowdCameraFlashes 가 만드는 ParticleSystem 에서 사용. URP 에셋의 Depth Texture 가 켜져 있어야 함.
 Shader "PoseFight/Camera Flash"
 {
     Properties
@@ -73,7 +68,6 @@ Shader "PoseFight/Camera Flash"
             Varyings Vert(Attributes input)
             {
                 Varyings o;
-                // 파티클은 월드 공간 빌보드로 들어온다. 카메라 쪽으로 살짝 당김
                 float3 positionWS = TransformObjectToWorld(input.positionOS.xyz);
                 float3 toCam = GetCameraPositionWS() - positionWS;
                 float dist = max(length(toCam), 1e-3);
@@ -89,7 +83,6 @@ Shader "PoseFight/Camera Flash"
             {
                 float2 screenUV = GetNormalizedScreenSpaceUV(input.positionCS);
                 float sceneEye = LinearEyeDepth(SampleSceneDepth(screenUV), _ZBufferParams);
-                // 가리는 물체가 플래시보다 _DepthTolerance 이상 앞에 있으면 가려짐
                 half visible = saturate((sceneEye - input.eyeDepth + _DepthTolerance) / _DepthSoftness);
 
                 half4 tex = SAMPLE_TEXTURE2D(_MainTex, sampler_MainTex, input.uv);

@@ -1,55 +1,77 @@
 using MoreMountains.Feedbacks;
 using Mori.PoseDetection;
 using UnityEngine;
-using UnityEngine.InputSystem;
+using UnityEngine.Serialization;
 
 namespace _00_WorkFolder.PAP._01.Scripts.ComicFX
 {
-    // Picks the MMF_Player for the judgement and plays it. Everything the effect does - the swirl ring, the word
-    // wrapped round the enemy, smoke / fire / shards, speed lines, camera shake, flash, the stamp - is authored
-    // as feedbacks in those MMF_Players (see "Comic Feedbacks" in BattleScene).
-    // PosePatternBattle calls these per judgement - Strike: the player lands a punch. Hit: the enemy lands a punch.
     public sealed class ComicImpactFX : MonoBehaviour
     {
-        [SerializeField] private RgbSplitDirector rgbSplit;
-        [SerializeField] private MMF_Player[] strikeFeedbacks; // bad, good, perfect
-        [SerializeField] private MMF_Player hitFeedback;
-        [SerializeField] private MMF_Player[] dodgeFeedbacks; // duck, slip left, slip right
+        [SerializeField] private MMF_Player perfect;
+        [SerializeField] private MMF_Player good;
+        [SerializeField] private MMF_Player miss;
+        [SerializeField, FormerlySerializedAs("hitFeedback")] private MMF_Player hit;
+        [SerializeField] private MMF_Player duck;
+        [SerializeField] private MMF_Player slipLeft;
+        [SerializeField] private MMF_Player slipRight;
 
-        private const int WeakAmount = 1;
-        private const int PerfectAmount = 7;
+        [Header("Hit Point")]
+        [SerializeField] private Transform leftGlove;
+        [SerializeField] private Transform rightGlove;
+        [SerializeField] private Transform chest;
+        [SerializeField] private Transform hitPoint;
 
-        private int _testStep;
+        private const float MaxFromChest = 1.2f;
+        private const float PeakMemory = 0.3f;
+        private const PoseAction LeftHand = PoseAction.LeftPunch | PoseAction.LeftHook | PoseAction.LeftUppercut;
 
-        private void Update()
+        private Vector3 _leftPeak, _rightPeak;
+        private float _leftPeakTime = -1f, _rightPeakTime = -1f;
+
+        private void LateUpdate()
         {
-            Keyboard keyboard = Keyboard.current;
-            if (keyboard == null) return;
-            if (keyboard.fKey.wasPressedThisFrame)
-                PlayStrike(new[] { 1, 3, 7 }[_testStep++ % 3]);
-            if (keyboard.hKey.wasPressedThisFrame)
-                PlayHit();
-            if (keyboard.jKey.wasPressedThisFrame)
-                PlayDodge(new[] { PoseAction.Duck, PoseAction.LeftSlip, PoseAction.RightSlip }[_testStep++ % 3]);
+            Remember(leftGlove, ref _leftPeak, ref _leftPeakTime);
+            Remember(rightGlove, ref _rightPeak, ref _rightPeakTime);
         }
 
-        public void PlayStrike(int amount)
+        private static void Remember(Transform glove, ref Vector3 peak, ref float peakTime)
         {
-            int grade = amount >= PerfectAmount ? 2 : amount > WeakAmount ? 1 : 0;
-            strikeFeedbacks[grade].PlayFeedbacks();
-            rgbSplit.Punch(amount);
+            Vector3 now = glove.localPosition;
+            bool tooOld = Time.unscaledTime - peakTime > PeakMemory;
+            if (tooOld || now.z >= peak.z)
+            {
+                peak = now;
+                peakTime = Time.unscaledTime;
+            }
         }
 
-        public void PlayHit()
+        public void PlayStrike(bool isPerfect, PoseAction punch)
         {
-            hitFeedback.PlayFeedbacks();
-            rgbSplit.Hit();
+            bool left = (punch & LeftHand) != 0;
+            Transform glove = left ? leftGlove : rightGlove;
+            MoveHitPoint(glove.parent.TransformPoint(left ? _leftPeak : _rightPeak));
+            if (isPerfect) perfect.PlayFeedbacks();
+            else good.PlayFeedbacks();
         }
+
+        private void MoveHitPoint(Vector3 glove)
+        {
+            Transform eye = Camera.main.transform;
+            Plane body = new Plane(-eye.forward, chest.position);
+            Ray ray = new Ray(eye.position, glove - eye.position);
+            Vector3 point = body.Raycast(ray, out float distance) ? ray.GetPoint(distance) : chest.position;
+            hitPoint.position = chest.position + Vector3.ClampMagnitude(point - chest.position, MaxFromChest);
+        }
+
+        public void PlayMiss() => miss.PlayFeedbacks();
+
+        public void PlayHit() => hit.PlayFeedbacks();
 
         public void PlayDodge(PoseAction dodge)
         {
-            int index = dodge == PoseAction.LeftSlip ? 1 : dodge == PoseAction.RightSlip ? 2 : 0;
-            dodgeFeedbacks[index].PlayFeedbacks();
+            if (dodge == PoseAction.LeftSlip) slipLeft.PlayFeedbacks();
+            else if (dodge == PoseAction.RightSlip) slipRight.PlayFeedbacks();
+            else duck.PlayFeedbacks();
         }
     }
 }

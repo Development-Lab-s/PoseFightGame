@@ -1,5 +1,3 @@
-// Additive unlit glow for the audio visualizer bars. HDR colour (> bloom threshold) makes them bloom.
-// Vertex colour = per-bar brightness from the music.
 Shader "PAP/AudioVisualizerGlow"
 {
     Properties

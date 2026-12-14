@@ -18,7 +18,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
 
         private Animator _animator;
         private EnemyAnimationTrigger _enemyAnimation;
-        private bool _patternAttack;   // 포즈 패턴 공격은 판정(MusicPlayer)이 데미지를 정한다
+        private bool _patternAttack;
 
         private void OnDisable()
         {

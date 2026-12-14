@@ -1,7 +1,3 @@
-// PoseFight Fog Particle (URP 17 / Unity 6)
-// Texture-free particle shader: procedural wispy puff (fog / haze) or round glow dot (dust).
-// Output is premultiplied: fog uses Blend One OneMinusSrcAlpha, dust uses Blend One One (_Additive = 1).
-// Optional per-particle seed: add the StableRandom.x custom vertex stream (lands in TEXCOORD0.z).
 Shader "PoseFight/Fog Particle"
 {
     Properties
@@ -64,7 +60,7 @@ Shader "PoseFight/Fog Particle"
             {
                 float4 positionOS : POSITION;
                 half4  color      : COLOR;
-                float3 uv         : TEXCOORD0; // xy = quad uv, z = optional stable random
+                float3 uv         : TEXCOORD0;
                 UNITY_VERTEX_INPUT_INSTANCE_ID
             };
 
@@ -117,7 +113,7 @@ Shader "PoseFight/Fog Particle"
                 half camFade = saturate((input.eyeDepth - _ProjectionParams.y) / max(_CameraFade, 1e-3));
 
                 half alpha = saturate(shape * input.color.a * _Color.a * soft * camFade);
-                half3 rgb = input.color.rgb * _Color.rgb * alpha; // premultiplied
+                half3 rgb = input.color.rgb * _Color.rgb * alpha;
 
                 half fogCoord = InitializeInputDataFog(float4(input.positionWS, 1.0), input.fogFactor);
                 rgb = MixFogColor(rgb, unity_FogColor.rgb * alpha * (1.0 - _Additive), fogCoord);

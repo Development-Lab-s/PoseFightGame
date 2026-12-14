@@ -50,7 +50,6 @@ Shader "PoseFight/UI/WarningSweep"
             fixed4 frag(v2f i) : SV_Target
             {
                 float2 p = i.uv;
-                // A single diagonal cut at the front, with a narrow fade into the tail.
                 float front = p.x - .013 * (1 - p.y);
                 float tail = saturate(1 - p.x);
                 float halfHeight = lerp(.07, .43, tail);

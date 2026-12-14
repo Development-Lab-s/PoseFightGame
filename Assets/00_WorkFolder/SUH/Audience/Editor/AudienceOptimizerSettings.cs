@@ -7,10 +7,6 @@ using UnityEngine;
 
 namespace PoseFight.Audience.EditorTools
 {
-    /// <summary>
-    /// Settings shared by the Audience Optimizer tools (Tools/Audience/Audience Optimizer).
-    /// Stored at Audience/Editor/AudienceOptimizerSettings.asset so the team gets the same result.
-    /// </summary>
     public class AudienceOptimizerSettings : ScriptableObject
     {
         public const string Root = "Assets/00_WorkFolder/SUH/Audience/";
@@ -127,7 +123,6 @@ namespace PoseFight.Audience.EditorTools
             AssetDatabase.ImportAsset(FrameFile);
         }
 
-        /// <summary>"Human.rigify|Audience_Sit_Cheer" / "Sit_Cheer" -> "Sit_Cheer".</summary>
         public static string NormalizeClipName(string clip)
         {
             int bar = clip.LastIndexOf('|');

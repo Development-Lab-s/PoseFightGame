@@ -9,16 +9,6 @@ using UnityEngine.Rendering;
 
 namespace PoseFight.ArenaShow.EditorTools
 {
-    /// <summary>
-    /// 입장(워크아웃) 통로 양옆의 관중 카드(2D 이미지)를 실제 3D 관중으로 바꾼다.
-    /// - 대상: 씬의 모든 입장 게이트(남쪽 선수 / 북쪽 보스) → 링으로 내려오는 계단 통로 중심에서 좌우 HalfWidth(m) 안의 카드 좌석.
-    ///   게이트 정면 벽 안/뒤에 숨은 좌석은 그대로 둔다.
-    /// - 카드 원본 메시(Stand_N_Cards.asset)는 건드리지 않고, 그 좌석 카드만 뺀 복사본
-    ///   (Stand_N_Cards_WalkoutCut.asset)을 씬의 CrowdCards 에 연결한다.
-    /// - 3D 관중(AudienceSeated)은 AudiencePlacement/RealSeats/WalkoutAisle 아래에 기존 RealSeats 와 같은 규칙으로 앉힌다.
-    ///   (RealSeats 아래라서 Tools/Audience/Audience Optimizer 의 Populate Seats 로 같이 랜덤 변형이 됨)
-    /// 다시 실행하면 먼저 되돌린 뒤 새로 만든다. 되돌리기: Walkout Crowd: Restore Cards.
-    /// </summary>
     public static class WalkoutCrowdSwap
     {
         const string CardsDir = "Assets/00_WorkFolder/SUH/Audience/Cards/";
@@ -29,19 +19,14 @@ namespace PoseFight.ArenaShow.EditorTools
         const string GroupName = "WalkoutAisle";
         const string CutSuffix = "_WalkoutCut";
 
-        /// <summary>통로 중심선에서 좌우 몇 m 안의 좌석을 3D 로 바꿀지.</summary>
         const float HalfWidth = 7.5f;
 
-        /// <summary>통로 중심선에서 이 거리(m) 안은 걷는 길. 좌석이 있어도 3D 관중을 세우지 않는다 (카메라 코앞을 막음).</summary>
         const float AisleClear = 2f;
 
-        // 통로 중심선 (xz): 입장 게이트 → 링 중심. 씬에 WalkoutGate 가 있으면 그 위치를 쓴다.
         static readonly Vector3 DefaultGatePos = new Vector3(0f, 14.9f, -84f);
-        // 게이트 정면 구조물 (ArenaShowBuilder.BuildGate: 반폭 4.4, 앞면 로컬 z +1.3) + 여유
         const float GateFacadeHalfWidth = 4.4f + 0.6f;
         const float GateFacadeFront = 1.3f + 0.6f;
 
-        // 좌석(SeatAnchors) → 3D 관중 배치 (기존 RealSeats 308명 실측과 동일)
         const float MemberForward = 0.275f;
         const float MemberDrop = 0.700f;
 
@@ -70,7 +55,6 @@ namespace PoseFight.ArenaShow.EditorTools
 
             Restore(false);
 
-            // 기존 3D 관중 하나를 견본으로 (합쳐진 메시/머티리얼, 숨긴 파츠를 그대로 따라함)
             AudienceMember template = realRoot.GetComponentInChildren<AudienceMember>(true);
 
             List<Aisle> aisles = FindAisles();
@@ -94,15 +78,12 @@ namespace PoseFight.ArenaShow.EditorTools
                     continue;
                 }
 
-                // 카드 하나 = 정점 4개. 카드마다 가장 가까운 좌석을 찾아 통로 범위인지 본다.
                 Vector3[] verts = src.vertices;
                 var removed = new HashSet<int>();
                 int cards = src.vertexCount / 4;
                 for (int c = 0; c < cards; c++)
                 {
                     Vector4 p = pivots[c * 4];
-                    // 게이트 구조물 자리(정면 벽 속·바로 앞, 통로 안/옆)의 카드는 3D 로 바꾸지 않고 지우기만 한다.
-                    // 카드는 폭 3m 남짓 + 카메라 쪽으로 돌아가서(빌보드) 벽 근처 카드가 입구 안에 겹쳐 보인다.
                     float cardHalfW = 0.5f * Vector3.Distance(verts[c * 4], verts[c * 4 + 1]);
                     if (InsideGateStructure(mf.transform.TransformPoint(new Vector3(p.x, p.y, p.z)), cardHalfW, aisles))
                     {
@@ -148,7 +129,6 @@ namespace PoseFight.ArenaShow.EditorTools
                 if (template != null) MatchLook(go, template.gameObject);
             }
 
-            // 통로 관중도 다른 좌석처럼 랜덤 관중 변형으로 (같은 Seed 라 다른 좌석 배치는 그대로)
             var audienceSettings = PoseFight.Audience.EditorTools.AudienceOptimizerSettings.Load();
             if (audienceSettings.audienceModels.Exists(m => PoseFight.Audience.EditorTools.AudienceOptimizerSettings.LoadVariantPrefab(m) != null))
                 PoseFight.Audience.EditorTools.AudienceSeatPopulator.Populate(audienceSettings);
@@ -159,15 +139,12 @@ namespace PoseFight.ArenaShow.EditorTools
             Debug.Log($"[WalkoutCrowdSwap] 입장 통로 {aisles.Count}곳 양옆 카드 {spawn.Count}장을 3D 관중으로 교체 (카드 메시 {cutMeshes}개 수정, 통로 좌우 {HalfWidth}m).");
         }
 
-        // ---------- 입장 통로 (게이트 → 링 중심) ----------
-
         struct Aisle
         {
             public Vector2 from;
             public Matrix4x4 toGateLocal;
         }
 
-        /// <summary>씬의 모든 WalkoutGate (선수 게이트 + 반대편 보스 게이트). 없으면 남쪽 기본 위치.</summary>
         static List<Aisle> FindAisles()
         {
             var list = new List<Aisle>();
@@ -192,16 +169,10 @@ namespace PoseFight.ArenaShow.EditorTools
             return best;
         }
 
-        // ArenaShowBuilder.BuildGate 구조물 (게이트 로컬): 정면 벽 반폭 4.4 · 높이 -1.5~6.6 · 앞면 z +1.3,
-        // 통로 끝 z -1.2 - 6.4.
         const float TunnelBack = -1.2f - 6.4f;
         const float GateTop = 6.6f;
         const float GateBottom = -3f;
 
-        /// <summary>
-        /// 카드 피벗이 게이트 구조물 자리인지: 정면 벽 속이나 바로 앞(GateFacadeFront 까지), 통로 안/옆벽 뒤.
-        /// 이 자리 카드는 벽에 묻히거나, 빌보드로 돌면서 입구 안쪽에 겹쳐 보인다 (지워도 밖에서는 티 안 남).
-        /// </summary>
         static bool InsideGateStructure(Vector3 pivotWorld, float halfW, List<Aisle> aisles)
         {
             foreach (Aisle a in aisles)
@@ -215,7 +186,6 @@ namespace PoseFight.ArenaShow.EditorTools
             return false;
         }
 
-        /// <summary>게이트 정면 벽 안/뒤 (게이트 로컬 +z 가 링 쪽).</summary>
         static bool InsideGateFacade(Vector3 worldPos, List<Aisle> aisles)
         {
             foreach (Aisle a in aisles)
@@ -259,9 +229,6 @@ namespace PoseFight.ArenaShow.EditorTools
             if (log) Debug.Log($"[WalkoutCrowdSwap] 되돌림: 3D 관중 {members}명 삭제, 카드 메시 {meshes}개 원본으로.");
         }
 
-        // ---------- 카드 메시 ----------
-
-        /// <summary>원본은 그대로 두고, 지정한 카드의 삼각형만 뺀 복사본을 에셋으로 저장.</summary>
         static Mesh BuildCutMesh(Mesh src, HashSet<int> removedCards)
         {
             Mesh cut = Object.Instantiate(src);
@@ -285,8 +252,6 @@ namespace PoseFight.ArenaShow.EditorTools
                 EditorUtility.CopySerialized(cut, existing);
                 existing.name = cut.name;
                 Object.DestroyImmediate(cut);
-                // CopySerialized 는 GPU 버퍼를 다시 올리지 않아, 에디터를 다시 켤 때까지 예전 카드 모양으로 그려진다.
-                // 삼각형을 다시 넣어 갱신 표시를 하고 바로 업로드.
                 for (int s = 0; s < existing.subMeshCount; s++) existing.SetTriangles(existing.GetTriangles(s), s, false);
                 existing.UploadMeshData(false);
                 EditorUtility.SetDirty(existing);
@@ -296,9 +261,6 @@ namespace PoseFight.ArenaShow.EditorTools
             return cut;
         }
 
-        // ---------- 3D 관중 ----------
-
-        /// <summary>견본 관중과 같은 모습으로: 합쳐진 Human 메시/머티리얼/바운드, 숨긴 파츠.</summary>
         static void MatchLook(GameObject go, GameObject template)
         {
             var parts = new Dictionary<string, SkinnedMeshRenderer>();
@@ -318,8 +280,6 @@ namespace PoseFight.ArenaShow.EditorTools
                 smr.updateWhenOffscreen = false;
             }
         }
-
-        // ---------- 좌석 ----------
 
         static Dictionary<string, List<Seat>> LoadSeats(string text)
         {

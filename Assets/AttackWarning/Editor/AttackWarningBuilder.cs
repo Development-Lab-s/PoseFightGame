@@ -114,7 +114,6 @@ namespace PoseFightGame.Feedbacks.Editor
             material.shader = shader;
             material.SetColor("_Color", new Color(.82f, .22f, .15f, .48f));
             EditorUtility.SetDirty(material);
-            // This image is drawn after the central symbol, so the streak actually sweeps over it.
             RectTransform sweep = Rect("Central warning sweep", visual, new Vector2(2600, 40), new Vector2(2700, 105));
             Image image = sweep.gameObject.AddComponent<Image>();
             image.material = material;
@@ -130,16 +129,13 @@ namespace PoseFightGame.Feedbacks.Editor
             });
         }
 
-        // Batch entry point. Existing scene objects and existing MMF punch feedback are preserved.
         [MenuItem("Pose Fight/Attack Warning/Install In Battle Scene")]
         public static void BuildAndInstall()
         {
             CreatePrefab();
-            // Preserve current scene edits when BattleScene is already open.
             var scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
             if (scene.path != BattleScenePath)
                 scene = EditorSceneManager.OpenScene(BattleScenePath, OpenSceneMode.Single);
-            // Keep the earlier manually authored banner for reference, but avoid two warning UIs.
             foreach (var root in scene.GetRootGameObjects())
                 if (root.name == "Warning Canvas") root.SetActive(false);
             var warning = Object.FindFirstObjectByType<AttackWarning>();

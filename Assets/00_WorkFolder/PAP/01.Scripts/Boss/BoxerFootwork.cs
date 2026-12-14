@@ -34,7 +34,6 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
         private const float WeaveDip = 0.15f;
         private const float WeaveLean = 14f;
 
-
         private const float WindUpDistance = 0.15f;
         private const float WindUpTime = 0.2f;
         private const float LungeDistance = 0.6f;
@@ -168,7 +167,6 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
                                  * _bodyHomeRotation;
         }
 
-
         public void WindUp()
         {
             _isAttacking = true;
@@ -200,7 +198,6 @@ namespace _00_WorkFolder.PAP._01.Scripts.Boss
                 .SetLink(gameObject);
             return _attackTween;
         }
-
 
         private static float BeatWave() => 0.5f + 0.5f * Mathf.Cos(Time.time * 2f * Mathf.PI / Beat);
 

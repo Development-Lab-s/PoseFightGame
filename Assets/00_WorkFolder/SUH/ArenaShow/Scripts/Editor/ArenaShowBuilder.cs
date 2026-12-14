@@ -11,10 +11,6 @@ using UnityEngine.Rendering;
 
 namespace PoseFight.ArenaShow.EditorTools
 {
-    /// <summary>
-    /// 열린 씬(characterScene_toon)에 경기 시작 연출을 만들어 넣는다.
-    /// PoseFight > Arena Show > Build (다시 실행하면 ArenaShow 오브젝트를 새로 만든다 → 마커 수정 내용은 초기화됨).
-    /// </summary>
     public static class ArenaShowBuilder
     {
         const string Root = "Assets/00_WorkFolder/SUH/ArenaShow";
@@ -28,13 +24,12 @@ namespace PoseFight.ArenaShow.EditorTools
         const string OverlayPrefab = Root + "/Prefabs/ShowOverlay.prefab";
         const string SoDir = "Assets/00_WorkFolder/SUH/_SO";
 
-        // 아레나 기준 위치 (boxing-arena 모델 실측). 아레나는 z 축 대칭.
-        static readonly Vector3 GatePos = new Vector3(0f, 14.9f, -84f);      // 남쪽 관중석 계단 꼭대기 통로 (선수 입장)
-        static readonly Vector3 BossGatePos = new Vector3(0f, 14.9f, 84f);   // 반대편 북쪽 통로 (보스 입장)
-        static readonly Vector3 BossFocus = new Vector3(-1.7f, 4.7f, -5.7f);   // 보스 가슴 (링 안 자리, 1.8배 보스 기준)
-        const float BossLookHeight = 2.7f;                                     // 보스 발 → 가슴 높이 (1.8배 보스, 머리 ~3.4m)
-        static readonly Vector3 CageDoor = new Vector3(2.85f, 4.1f, -6.9f);   // 철장 문
-        static readonly Vector3 BossGateLook = new Vector3(0f, 16.8f, 84f);   // 보스 게이트 입구 정면
+        static readonly Vector3 GatePos = new Vector3(0f, 14.9f, -84f);
+        static readonly Vector3 BossGatePos = new Vector3(0f, 14.9f, 84f);
+        static readonly Vector3 BossFocus = new Vector3(-1.7f, 4.7f, -5.7f);
+        const float BossLookHeight = 2.7f;
+        static readonly Vector3 CageDoor = new Vector3(2.85f, 4.1f, -6.9f);
+        static readonly Vector3 BossGateLook = new Vector3(0f, 16.8f, 84f);
 
         static readonly Color PlayerLed = new Color(0.35f, 0.6f, 1f);
         static readonly Color BossLed = new Color(1f, 0.2f, 0.14f);
@@ -90,16 +85,13 @@ namespace PoseFight.ArenaShow.EditorTools
             _playerEye = heights.PlayerEye;
             Set(director, "targetCamera", cam);
 
-            // 오버레이
             var overlayGo = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(OverlayPrefab), root.transform);
             overlayGo.name = "Overlay";
             Set(director, "overlay", overlayGo.GetComponent<ShowOverlay>());
 
-            // 관중 플래시
             var flashGo = new GameObject("CrowdFlashes");
             flashGo.transform.SetParent(root.transform, false);
             var flashes = flashGo.AddComponent<CrowdCameraFlashes>();
-            // 지나가는 선수/보스 근처 관중이 일어나 응원 (컷신 동안만)
             var reactGo = new GameObject("CrowdWalkoutReaction");
             reactGo.transform.SetParent(root.transform, false);
             var reaction = reactGo.AddComponent<CrowdWalkoutReaction>();
@@ -114,7 +106,6 @@ namespace PoseFight.ArenaShow.EditorTools
             BuildFlashParticles(flashGo.transform, flashMat);
             Set(director, "crowdFlashes", flashes);
 
-            // 팔로우 스포트
             var spotGo = new GameObject("FollowSpot");
             spotGo.transform.SetParent(root.transform, false);
             var spot = spotGo.AddComponent<Light>();
@@ -128,13 +119,11 @@ namespace PoseFight.ArenaShow.EditorTools
             spot.enabled = false;
             Set(director, "followSpot", spot);
 
-            // 입장 게이트: 남쪽 = 선수(파랑), 반대편 북쪽 = 보스(빨강)
             WalkoutGate gate = BuildGate(root.transform, "WalkoutGate", GatePos, 0f, wallMat, ledMat, signMat,
                 PlayerLed, new Color(1f, 0.93f, 0.82f), new Color(0.75f, 0.88f, 1f));
             WalkoutGate bossGate = BuildGate(root.transform, "BossGate", BossGatePos, 180f, wallMat, bossLedMat, signMat,
                 BossLed, new Color(1f, 0.62f, 0.5f), new Color(1f, 0.55f, 0.5f));
 
-            // 연결할 씬 오브젝트
             ShowClipPlayer door = SetupDoor();
             BuildCageStairs(wallMat);
             ShowAnimatorCue boss = SetupBoss();
@@ -149,10 +138,8 @@ namespace PoseFight.ArenaShow.EditorTools
 
             BuildShots(director, root.transform, cam, gate, bossGate, door, boss, walker, sweep);
 
-            // 시작하면 보스는 숨김 (북쪽 게이트에서 등장). 끝나거나 스킵되면 샷 이벤트 대상(IShowResettable)이 알아서 정리된다.
             if (walker != null) UnityEventTools.AddVoidPersistentListener(director.ShowStarted, walker.Hide);
 
-            // 기존 인트로(Timeline)는 꺼둔다 (둘 다 켜져 있으면 카메라를 서로 움직임)
             GameObject oldIntro = GameObject.Find("ArenaIntro");
             if (oldIntro != null)
             {
@@ -165,8 +152,6 @@ namespace PoseFight.ArenaShow.EditorTools
             Selection.activeGameObject = root;
             Debug.Log($"[ArenaShowBuilder] 연출 생성 완료: 샷 {director.Shots.Count}개, 총 {director.TotalDuration:F1}초");
         }
-
-        // ---------------- 샷 ----------------
 
         static void BuildShots(ArenaShowDirector d, Transform root, Camera cam, WalkoutGate gate, WalkoutGate bossGate,
             ShowClipPlayer door, ShowAnimatorCue boss, ShowWalker walker, CrowdSweepLights sweep)
@@ -183,7 +168,6 @@ namespace PoseFight.ArenaShow.EditorTools
             var shots = new List<ShowShot>();
             AnimationCurve linear = AnimationCurve.Linear(0, 0, 1, 1);
 
-            // 1. 아레나 오프닝 (레퍼런스 0~7초): 검은 화면 → 높은 와이드샷에서 링 쪽으로 내려오며 전진
             {
                 Transform g = Group(shotsRoot, "01_ArenaOpen");
                 var s = Shot("Arena Open", 7f, ShotTransition.Cut, 0f);
@@ -198,17 +182,14 @@ namespace PoseFight.ArenaShow.EditorTools
                 s.fov = new Vector2(52f, 42f);
                 s.handheld = 0.08f;
                 s.flashRate = 120f;
-                // 보스는 자기 입장 전까지 링에 보이면 안 됨 (8번 샷 Walk 에서 다시 나타남)
                 if (walker != null) Cue(s, 0f, e => UnityEventTools.AddVoidPersistentListener(e, walker.Hide));
                 shots.Add(s);
             }
 
-            // 2~7. 선수 시점: 통로부터 케이지 안까지 끊김 없이 이어서 걷는다 (샷끼리 시작/끝 위치가 같음)
             float eye = _playerEye;
             float lift = eye - 1.75f;
             Vector3 tunnelEnd = new Vector3(0f, GatePos.y + eye, -85.6f);
 
-            // 2. 입장 통로: 어두운 통로, LED, 스트로브
             {
                 Transform g = Group(shotsRoot, "02_Tunnel");
                 var s = Shot("Walkout Tunnel", 4.5f, ShotTransition.DipToBlack, 0.8f);
@@ -225,7 +206,6 @@ namespace PoseFight.ArenaShow.EditorTools
                 shots.Add(s);
             }
 
-            // 3. 빛 속으로 등장: 섬광 + 플래시 폭발, 계단을 내려가기 시작
             {
                 Transform g = Group(shotsRoot, "03_StepOut");
                 var s = Shot("Step Out", 5f, ShotTransition.WhiteFlash, 0.7f);
@@ -244,7 +224,6 @@ namespace PoseFight.ArenaShow.EditorTools
                 shots.Add(s);
             }
 
-            // 4. 관중 반응: 계단을 내려가며 왼쪽, 오른쪽 관중을 둘러보고 다시 링을 봄
             {
                 Transform g = Group(shotsRoot, "04_CrowdReaction");
                 var s = Shot("Crowd Reaction", 5f, ShotTransition.Cut, 0f);
@@ -264,7 +243,6 @@ namespace PoseFight.ArenaShow.EditorTools
                 shots.Add(s);
             }
 
-            // 5. 계단 끝까지 내려가며 선수 소개 자막 (중간에 관중을 한 번씩 돌아봄)
             Vector3 aisleEnd = new Vector3(0.3f, 0.11f + eye, -16.4f);
             {
                 Transform g = Group(shotsRoot, "05_Descend");
@@ -290,12 +268,11 @@ namespace PoseFight.ArenaShow.EditorTools
                 {
                     show = true, delay = 1.0f, hold = 4.2f,
                     label = "도전자", title = "플레이어", subtitle = "랭킹 데뷔전",
-                    accent = new Color(212f / 255f, 22f / 255f, 28f / 255f) // 스코어보드 레드 코너
+                    accent = new Color(212f / 255f, 22f / 255f, 28f / 255f)
                 };
                 shots.Add(s);
             }
 
-            // 6. 계단 앞까지 걸으며 왼쪽 관중 → 천장 조명 → 오른쪽 관중을 둘러보고 문을 봄 → 철장 문이 열림 (보스가 들어올 때까지 열어 둠)
             Vector3 doorLook = new Vector3(2.86f, 3.7f + lift, -6.9f);
             Vector3 stairFoot = Stair(12.6f, 0.11f + eye);
             {
@@ -319,7 +296,6 @@ namespace PoseFight.ArenaShow.EditorTools
                 shots.Add(s);
             }
 
-            // 7. 발밑 계단을 보며 올라감 → 고개를 들어 문을 지나 안으로 → 바로 암전 후 보스 게이트 (다음 샷 DipToBlack)
             {
                 Transform g = Group(shotsRoot, "07_IntoTheCage");
                 var s = Shot("Into The Cage", 5.5f, ShotTransition.Cut, 0f);
@@ -332,7 +308,6 @@ namespace PoseFight.ArenaShow.EditorTools
                     Mk(g, "P4", OnStairs(8.6f, eye), new Vector3(2.0f, 3.9f + lift, -4f)),
                     Mk(g, "P5", OnStairs(6.6f, eye), new Vector3(0.3f, 3.8f + lift, -2.5f)),
                 };
-                // 앞 샷 걷는 속도로 이어받아 케이지 안에서 천천히 멈춰 섬
                 s.ease = new AnimationCurve(new Keyframe(0f, 0f, 1f, 1f), new Keyframe(1f, 1f, 0f, 0f));
                 s.fov = new Vector2(54f, 52f);
                 Walk(s, 0.05f, 1.9f, 0.25f);
@@ -340,7 +315,6 @@ namespace PoseFight.ArenaShow.EditorTools
                 shots.Add(s);
             }
 
-            // 7-1. 케이지 안: 몇 걸음 들어가며 왼쪽 관중 → 천장 조명 → 보스가 나올 북쪽 게이트 순으로 둘러봄 → 암전 후 보스 게이트
             Vector3 cageSpot = new Vector3(1.6f, 2.23f + eye, -4.4f);
             {
                 Transform g = Group(shotsRoot, "07b_CageLook");
@@ -360,11 +334,8 @@ namespace PoseFight.ArenaShow.EditorTools
                 shots.Add(s);
             }
 
-            // ---------------- 보스 입장 (반대편 북쪽 게이트) ----------------
-
             Transform bossLook = walker != null ? walker.LookTarget : null;
 
-            // 8. 보스 게이트: 조명이 꺼졌다 빨간 게이트가 켜지고, 역광 속 실루엣이 걸어 나옴 (계단 중간에서 올려다봄)
             {
                 Transform g = Group(shotsRoot, "08_BossGate");
                 var s = Shot("Boss Gate", 5.5f, ShotTransition.DipToBlack, 1.2f);
@@ -385,8 +356,6 @@ namespace PoseFight.ArenaShow.EditorTools
                 shots.Add(s);
             }
 
-            // 9. 보스 워크아웃: 앞에서 뒷걸음질 치며 따라가는 로우앵글 + 이름 자막
-            //    (보스가 1.8배라 키 ~3.7m: 카메라를 ~6m 앞에 두고 전신이 들어오게)
             {
                 Transform g = Group(shotsRoot, "09_BossWalkout");
                 var s = Shot("Boss Walkout", 6.5f, ShotTransition.WhiteFlash, 0.5f);
@@ -411,12 +380,11 @@ namespace PoseFight.ArenaShow.EditorTools
                 {
                     show = true, delay = 1.0f, hold = 4.4f,
                     label = "챔피언", title = "보스", subtitle = "12전 12승 무패",
-                    accent = new Color(6f / 255f, 6f / 255f, 6f / 255f) // 스코어보드 블랙 코너
+                    accent = new Color(6f / 255f, 6f / 255f, 6f / 255f)
                 };
                 shots.Add(s);
             }
 
-            // 9-1. 북쪽 링 옆 바닥에서 통로를 정면으로 올려다보는 초망원: 계단 위 보스와 양옆 관중이 압축돼 보임 (보스는 9번 걷기를 이어감)
             {
                 Transform g = Group(shotsRoot, "09b_BossLongLens");
                 var s = Shot("Boss Long Lens", 3.5f, ShotTransition.Cut, 0f);
@@ -435,7 +403,6 @@ namespace PoseFight.ArenaShow.EditorTools
                 shots.Add(s);
             }
 
-            // 9-2. 링 옆 바닥에서 올려다본 조명 리그: 스윕 조명이 지나감 (보스는 화면 밖)
             {
                 Transform g = Group(shotsRoot, "09c_LightsUp");
                 var s = Shot("Lights Up", 3f, ShotTransition.Cut, 0f);
@@ -451,7 +418,6 @@ namespace PoseFight.ArenaShow.EditorTools
                 shots.Add(s);
             }
 
-            // 10. 링 옆 망원: 플래시 속에서 계단을 내려오는 보스
             {
                 Transform g = Group(shotsRoot, "10_BossDescend");
                 var s = Shot("Boss Descend", 4.5f, ShotTransition.Cut, 0f);
@@ -473,7 +439,6 @@ namespace PoseFight.ArenaShow.EditorTools
                 shots.Add(s);
             }
 
-            // 10-1. 남쪽 관중석 앞: 일어서서 환호하는 관중 (보스가 링을 돌아오는 동안 화면 밖)
             {
                 Transform g = Group(shotsRoot, "10b_CrowdRoar");
                 var s = Shot("Crowd Roar", 3f, ShotTransition.Cut, 0f);
@@ -489,7 +454,6 @@ namespace PoseFight.ArenaShow.EditorTools
                 shots.Add(s);
             }
 
-            // 11. 선수 시점: 보스가 열린 철장 문으로 들어서는 순간까지만 → 바로 암전 후 챔피언 샷 (다음 샷 DipToBlack)
             {
                 Transform g = Group(shotsRoot, "11_BossEntersCage");
                 var s = Shot("Boss Enters Cage", 3.0f, ShotTransition.Cut, 0f);
@@ -498,7 +462,6 @@ namespace PoseFight.ArenaShow.EditorTools
                 s.fov = new Vector2(50f, 46f);
                 s.handheld = 0.15f;
                 Flashes(s, 45f, 0, FlashFocusMode.LookTarget, 20f, 0.6f);
-                // 문은 6번 샷에서 이미 열려 있음. 이 샷부터 미리보기할 때를 위해 열린 상태로 맞춤 (이미 열려 있으면 변화 없음)
                 if (door != null) Cue(s, 0f, e => UnityEventTools.AddVoidPersistentListener(e, door.SnapOpen));
                 if (walker != null) Cue(s, 0f, e => UnityEventTools.AddIntPersistentListener(e, walker.Walk, 3));
                 if (boss != null) Cue(s, 0.02f, e => UnityEventTools.AddStringPersistentListener(e, boss.CrossFade, "WALK_CAGE"));
@@ -507,7 +470,6 @@ namespace PoseFight.ArenaShow.EditorTools
                 shots.Add(s);
             }
 
-            // 12. 링 안의 챔피언: 로우앵글 전신, 잽, 조명 집중 (암전에서 밝아짐)
             {
                 Transform g = Group(shotsRoot, "12_Champion");
                 var s = Shot("Champion", 4.5f, ShotTransition.DipToBlack, 1.2f);
@@ -517,11 +479,9 @@ namespace PoseFight.ArenaShow.EditorTools
                     Mk(g, "P1", new Vector3(0.3f, 3.1f, 0.55f), BossFocus + new Vector3(0f, 0.05f, -0.05f)),
                 };
                 s.fov = new Vector2(44f, 40f);
-                // 앞 샷을 짧게 잘라 문 닫히는 장면이 없으므로 여기서 닫힌 상태로 맞춤
                 if (door != null) Cue(s, 0f, e => UnityEventTools.AddVoidPersistentListener(e, door.SnapClosed));
                 s.handheld = 0.15f;
                 Flashes(s, 60f, 90, FlashFocusMode.None, 22f, 0f);
-                // 걷기가 덜 끝났어도 자리에 세움 (컷이 바뀌는 순간이라 티 안 남)
                 if (walker != null) Cue(s, 0f, e => UnityEventTools.AddIntPersistentListener(e, walker.PlaceAtEnd, 3));
                 if (sweep != null) Cue(s, 0f, e => UnityEventTools.AddFloatPersistentListener(e, sweep.FocusRing, 4.3f));
                 if (boss != null)
@@ -532,7 +492,6 @@ namespace PoseFight.ArenaShow.EditorTools
                 shots.Add(s);
             }
 
-            // 13. 대치 (게임 시점 그대로, 레터박스가 걷히면 경기 시작)
             {
                 Transform g = Group(shotsRoot, "13_FaceOff");
                 var s = Shot("Face Off", 2.4f, ShotTransition.Cut, 0f);
@@ -574,14 +533,8 @@ namespace PoseFight.ArenaShow.EditorTools
             s.events = list.ToArray();
         }
 
-        /// <summary>링 중심에서 철장 문 방향(yaw 157.5°)으로 r 만큼 나간 지점 (높이 y).</summary>
         static Vector3 Stair(float r, float y) => new Vector3(0.38268f * r, y, -0.92388f * r);
 
-        /// <summary>
-        /// 남쪽 계단 통로(x=0) 위 z 지점의 눈높이 위치.
-        /// 통로 바닥은 위쪽에서 양옆 관중석 단보다 한 칸(약 1m) 낮아서, 바닥을 따라가면 내려갈수록 관중 대비 키가 커 보인다.
-        /// 그래서 바닥 대신 양옆 관중 발 높이를 이은 선(실측 회귀 y = -4.21 - 0.246z)을 따라간다.
-        /// </summary>
         static Vector3 Aisle(float z)
         {
             float floor = Mathf.Clamp(-4.21f - 0.246f * z, 0.11f, 14.9f);
@@ -590,14 +543,12 @@ namespace PoseFight.ArenaShow.EditorTools
 
         static float _playerEye = 1.95f;
 
-        /// <summary>철장 문 계단(CageStairs) 위 r 지점에 선 눈높이 위치. 계단 7칸, 칸 높이 0.265, 디딤 0.3.</summary>
         static Vector3 OnStairs(float r, float eye)
         {
             float floor = r >= 11.4f ? 0.11f : r < 9.3f ? 2.23f : 0.11f + (7 - Mathf.FloorToInt((r - 9.3f) / 0.3f)) * 0.265f;
             return Stair(r, floor + eye);
         }
 
-        /// <summary>반대편(북쪽) 계단 통로(x=0) 위 z 지점에서 바닥 + eye 높이 위치.</summary>
         static Vector3 AisleN(float z, float eye)
         {
             float floor = z >= 82f ? 14.9f : Mathf.Max(0.11f, 14.9f - 0.229f * (82f - z));
@@ -606,7 +557,6 @@ namespace PoseFight.ArenaShow.EditorTools
 
         static float _bossFootOffset = 0.13f;
 
-        /// <summary>북쪽 통로 z 지점의 보스 발(루트) 위치. 계단 앞 모서리를 잇는 경사 (꼭대기 14.94, 바닥 0.11).</summary>
         static Vector3 BossFoot(float z)
         {
             float floor = z >= 82f ? 14.94f : Mathf.Max(0.11f, 14.94f - 0.2302f * (82f - z));
@@ -642,11 +592,6 @@ namespace PoseFight.ArenaShow.EditorTools
             return t;
         }
 
-        // ---------------- 입장 게이트 ----------------
-
-        /// <summary>
-        /// 관중석 계단 꼭대기 통로 입구. 로컬 +z 가 링 쪽. 남쪽(선수)은 yaw 0, 반대편 북쪽(보스)은 yaw 180.
-        /// </summary>
         static WalkoutGate BuildGate(Transform root, string name, Vector3 pos, float yaw, Material wall, Material led, Material sign,
             Color ledColor, Color backColor, Color strobeColor)
         {
@@ -655,21 +600,17 @@ namespace PoseFight.ArenaShow.EditorTools
             gateGo.transform.SetPositionAndRotation(pos, Quaternion.Euler(0f, yaw, 0f));
             Transform g = gateGo.transform;
 
-            // 통로 입구는 관중석 14열 카드 좌석(x≈±1.8~3.3, z≈-84.5) 사이에 있다.
-            // 정면 벽을 두껍게(z -85.2 ~ -83.2) 만들어 그 좌석 카드를 벽 안에 감춘다.
-            const float halfW = 1.1f, h = 3.9f;          // 통로 안쪽 폭/높이
-            const float front = 1.3f, back = -1.2f;       // 정면 벽 앞/뒤 (게이트 기준 로컬 z)
-            const float depth = 6.4f;                     // 정면 벽 뒤로 통로 길이
-            const float outer = 4.4f, top = 6.6f;         // 정면 구조물 반폭 / 높이
+            const float halfW = 1.1f, h = 3.9f;
+            const float front = 1.3f, back = -1.2f;
+            const float depth = 6.4f;
+            const float outer = 4.4f, top = 6.6f;
             float fz = (front + back) * 0.5f, fd = front - back;
-            float tz = back - depth * 0.5f;               // 통로 중심 z
+            float tz = back - depth * 0.5f;
             float sideW = outer - halfW;
 
-            // 정면(관중석 쪽) 구조물: 입구 양옆 + 위
             Box(g, "Facade_L", new Vector3(-(halfW + sideW * 0.5f), (top - 1.5f) * 0.5f, fz), new Vector3(sideW, top + 1.5f, fd), wall);
             Box(g, "Facade_R", new Vector3(halfW + sideW * 0.5f, (top - 1.5f) * 0.5f, fz), new Vector3(sideW, top + 1.5f, fd), wall);
             Box(g, "Facade_Top", new Vector3(0f, (h + top) * 0.5f, fz), new Vector3(halfW * 2f, top - h, fd), wall);
-            // 통로 안
             Box(g, "Tunnel_L", new Vector3(-(halfW + 0.2f), h * 0.5f - 0.3f, tz), new Vector3(0.4f, h + 0.6f, depth), wall);
             Box(g, "Tunnel_R", new Vector3(halfW + 0.2f, h * 0.5f - 0.3f, tz), new Vector3(0.4f, h + 0.6f, depth), wall);
             Box(g, "Tunnel_Ceiling", new Vector3(0f, h + 0.15f, tz), new Vector3(halfW * 2f + 0.8f, 0.3f, depth), wall);
@@ -691,7 +632,6 @@ namespace PoseFight.ArenaShow.EditorTools
                 Box(g, "LED_Floor_R", new Vector3(halfW - 0.1f, 0.14f, back - 1.5f + 0.1f), new Vector3(0.08f, 0.05f, 3.2f), led, false),
             };
 
-            // 입구 위 로고 사인
             Texture2D wordmark = sign.GetTexture("_MainTex") as Texture2D;
             float aspect = wordmark != null ? wordmark.width / (float)wordmark.height : 4f;
             var signGo = GameObject.CreatePrimitive(PrimitiveType.Quad);
@@ -705,7 +645,6 @@ namespace PoseFight.ArenaShow.EditorTools
             signR.sharedMaterial = sign;
             signR.shadowCastingMode = ShadowCastingMode.Off;
 
-            // 조명: 통로 안쪽 역광 + 스트로브
             Light backLight = NewLight(g, "Backlight", LightType.Spot, new Vector3(0f, h - 0.4f, back - depth + 0.4f), 600f, 18f,
                 backColor);
             backLight.spotAngle = 85f;
@@ -714,7 +653,6 @@ namespace PoseFight.ArenaShow.EditorTools
             Light strobe = NewLight(g, "Strobe", LightType.Point, new Vector3(0f, h - 0.3f, back - 1.5f), 400f, 9f,
                 strobeColor);
 
-            // 통로 연기 (바닥 안개 파티클 복사)
             GameObject floorFog = GameObject.Find("ArenaAtmosphere/Floor Fog");
             if (floorFog != null)
             {
@@ -774,8 +712,6 @@ namespace PoseFight.ArenaShow.EditorTools
             return l;
         }
 
-        // ---------------- 씬 오브젝트 연결 ----------------
-
         static Camera FindCamera()
         {
             GameObject go = GameObject.Find("Main Camera (1)");
@@ -804,7 +740,6 @@ namespace PoseFight.ArenaShow.EditorTools
             return c;
         }
 
-        /// <summary>보스 입장 동선: 북쪽 게이트 → 통로 위/아래 → 철장 문 → 원래 자리. 마커는 ArenaShow/BossWalk 아래.</summary>
         static void BuildCageStairs(Material stepMat)
         {
             const float apothem = 9.3f, floor = 0.11f, top = 2.23f, tread = 0.3f, width = 1.8f;
@@ -848,7 +783,6 @@ namespace PoseFight.ArenaShow.EditorTools
             GameObject boss = bossCue.gameObject;
             Transform bt = boss.transform;
 
-            // 보스 루트가 링 바닥보다 얼마나 떠 있는지 (계단 경로에도 똑같이 적용)
             Physics.SyncTransforms();
             _bossFootOffset = Physics.Raycast(bt.position + Vector3.up, Vector3.down, out RaycastHit hit, 3f)
                 ? Mathf.Clamp(bt.position.y - hit.point.y, -0.2f, 0.4f)
@@ -862,8 +796,7 @@ namespace PoseFight.ArenaShow.EditorTools
             Transform lookTarget = Empty(walkRoot, "BossLookTarget", bt.position + Vector3.up * BossLookHeight);
 
             Quaternion faceRing = Quaternion.Euler(0f, 180f, 0f);
-            float ringY = bt.position.y; // 링/에이프런 바닥 + 오프셋
-            // 철장 문 바깥 에이프런 → 문 → 안쪽 → 보스 자리 (문짝은 열리면 동쪽(x+)으로 나가므로 서쪽으로 붙어 들어옴)
+            float ringY = bt.position.y;
             var cage = new[]
             {
                 new Vector3(2.85f, ringY, -9.2f),
@@ -903,8 +836,6 @@ namespace PoseFight.ArenaShow.EditorTools
             }
             return new ShowWalker.WalkPath { name = name, points = markers, speed = speed };
         }
-
-        // ---------------- 관중 플래시 파티클 ----------------
 
         static void BuildFlashParticles(Transform parent, Material material)
         {
@@ -953,8 +884,6 @@ namespace PoseFight.ArenaShow.EditorTools
             r.sharedMaterial = material;
         }
 
-        // ---------------- 직렬화 필드 ----------------
-
         static void Set(Object target, string field, Object value)
         {
             var so = new SerializedObject(target);
@@ -970,8 +899,6 @@ namespace PoseFight.ArenaShow.EditorTools
             for (int i = 0; i < values.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
             so.ApplyModifiedPropertiesWithoutUndo();
         }
-
-        // ---------------- 에셋 ----------------
 
         static void PrepareTextures()
         {

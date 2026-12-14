@@ -59,7 +59,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.SelectScene
         public void MoveCameraInstance(Vector3 camPos)
         {
             isCanMoveCam = false;
-            currentCam.transform.DOMove(camPos + new Vector3(4,16,-16), 0.75f);
+            currentCam.transform.DOMove(camPos + new Vector3(4,20,-16), 0.75f);
             currentCam.transform.DORotate(new Vector3(43, -14, 0), 0.75f).OnComplete(() => isCanMoveCam = true);
         }
 

@@ -10,6 +10,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         [SerializeField] private ArenaShowDirector cutscene;
         [SerializeField] private RectTransform topBar;
         [SerializeField] private RectTransform bottomBar;
+        [SerializeField] private AudioSource bell;
 
         private const string BattleSceneName = "BattleScene";
         private const float CloseTime = 0.45f;
@@ -30,6 +31,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         {
             if (_isLoading) return;
             _isLoading = true;
+            bell.Play();
 
             DOTween.Sequence()
                 .Append(topBar.DOScaleY(1f, CloseTime).SetEase(Ease.InCubic))

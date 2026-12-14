@@ -1,8 +1,3 @@
-// PoseFight Toon Lit (URP 17 / Unity 6)
-// - Cel-shaded diffuse (main light + Forward+ additional lights) with a tinted shade color
-// - Stepped shadows, stylized specular, rim light, emission
-// - Inverted-hull outline pass (LightMode = SRPDefaultUnlit). Disable per material with
-//   material.SetShaderPassEnabled("SRPDefaultUnlit", false) or set _OutlineWidth to 0.
 Shader "PoseFight/Toon Lit"
 {
     Properties
@@ -111,9 +106,6 @@ Shader "PoseFight/Toon Lit"
         }
         ENDHLSL
 
-        // ------------------------------------------------------------------
-        // Forward toon lighting
-        // ------------------------------------------------------------------
         Pass
         {
             Name "ToonForward"
@@ -183,12 +175,10 @@ Shader "PoseFight/Toon Lit"
                 return output;
             }
 
-            // Cel ramp: two hard-ish bands plus an optional soft mid tone.
             half CelRamp(half ndotl)
             {
                 half lit = smoothstep(_ShadeThreshold - _ShadeSoftness, _ShadeThreshold + _ShadeSoftness, ndotl);
                 half mid = smoothstep(_MidToneThreshold - _ShadeSoftness, _MidToneThreshold + _ShadeSoftness, ndotl);
-                // Lit areas below the mid threshold are slightly darker -> 3-tone look.
                 return lit * lerp(1.0 - _MidToneStrength, 1.0, mid);
             }
 
@@ -253,7 +243,6 @@ Shader "PoseFight/Toon Lit"
                 half3 specColor = 0;
                 half rimMask = 0;
 
-                // Main light
                 Light mainLight = GetMainLight(inputData.shadowCoord, positionWS, inputData.shadowMask);
                 #if defined(_RECEIVE_SHADOWS_OFF)
                     mainLight.shadowAttenuation = 1;
@@ -293,7 +282,6 @@ Shader "PoseFight/Toon Lit"
                     LIGHT_LOOP_END
                 #endif
 
-                // Flattened ambient so shading reads as flat color fields.
                 half3 ambientNormal = normalize(lerp(normalWS, half3(0, 1, 0), _AmbientFlatten));
                 half3 ambient = SampleSH(ambientNormal) * _AmbientStrength;
 
@@ -302,35 +290,28 @@ Shader "PoseFight/Toon Lit"
                     ambient *= aoFactor.indirectAmbientOcclusion;
                 #endif
 
-                // Clamp accumulated light so very bright spots don't wash out textures (flat cel look).
                 half litLum = Luminance(litColor);
                 half clampScale = min(1.0, _MaxLightIntensity / max(litLum, 1e-4));
                 litColor *= clampScale;
                 specColor *= clampScale;
 
-                // Shade side = albedo tinted by shade color, lit side = albedo * light.
                 half3 shadeAlbedo = albedo * _ShadeColor.rgb;
                 half3 color = shadeAlbedo * ambient + albedo * litColor;
 
-                // Stylized specular
                 color += specColor * _SpecularColor.rgb * _SpecularIntensity;
 
-                // Rim light
                 half fresnel = 1.0 - saturate(dot(normalWS, viewDirWS));
                 half rimEdge = 1.0 - _RimWidth;
                 half rim = smoothstep(rimEdge - _RimSoftness, rimEdge + _RimSoftness, fresnel);
                 rim *= lerp(1.0, rimMask, _RimLitOnly);
                 color += rim * _RimColor.rgb * _RimIntensity * lerp(half3(1, 1, 1), albedo, 0.35);
 
-                // Emission (added after fog so it can punch through it; _EmissionFogResist = 0 keeps the old behaviour)
                 half3 emissionTex = SAMPLE_TEXTURE2D(_EmissionMap, sampler_EmissionMap, input.uv).rgb;
-                // Optional mask: only texels brighter than the threshold glow (e.g. a logo on a grey panel).
                 half emissionMask = smoothstep(_EmissionThreshold, _EmissionThreshold + 0.1h, max(emissionTex.r, max(emissionTex.g, emissionTex.b)));
                 emissionTex *= (_EmissionThreshold > 0.0h) ? emissionMask : 1.0h;
                 half3 emission = emissionTex * _EmissionColor.rgb;
 
                 half fogCoord = InitializeInputDataFog(float4(positionWS, 1.0), input.fogFactor);
-                // Fog visibility: 1 = no fog, 0 = fully fogged (returns 1 when fog is disabled).
                 half fogVisibility = MixFogColor(half3(1, 1, 1), half3(0, 0, 0), fogCoord).r;
                 color = MixFog(color, fogCoord);
                 color += emission * lerp(fogVisibility, 1.0h, _EmissionFogResist);
@@ -339,9 +320,6 @@ Shader "PoseFight/Toon Lit"
             ENDHLSL
         }
 
-        // ------------------------------------------------------------------
-        // Inverted hull outline (rendered by URP's SRPDefaultUnlit pass)
-        // ------------------------------------------------------------------
         Pass
         {
             Name "Outline"
@@ -389,7 +367,6 @@ Shader "PoseFight/Toon Lit"
                 float3 normalWS = TransformObjectToWorldNormal(input.normalOS);
                 float4 positionCS = TransformWorldToHClip(positionWS);
 
-                // Extrude in clip space so the outline keeps a constant pixel width.
                 float3 normalCS = mul((float3x3)GetWorldToHClipMatrix(), normalWS);
                 float2 dir = normalCS.xy;
                 float len = max(length(dir), 1e-5);
@@ -401,7 +378,6 @@ Shader "PoseFight/Toon Lit"
                 dir.x *= _ScreenParams.y / _ScreenParams.x;
                 positionCS.xy += dir * widthNdc * positionCS.w;
 
-                // Collapse the hull when width is 0 so nothing is drawn.
                 if (widthNdc <= 0.0) positionCS = float4(0, 0, -1, 1);
 
                 output.positionCS = positionCS;
@@ -425,9 +401,6 @@ Shader "PoseFight/Toon Lit"
             ENDHLSL
         }
 
-        // ------------------------------------------------------------------
-        // Shadow caster (URP's standard implementation)
-        // ------------------------------------------------------------------
         Pass
         {
             Name "ShadowCaster"
@@ -498,9 +471,6 @@ Shader "PoseFight/Toon Lit"
             ENDHLSL
         }
 
-        // ------------------------------------------------------------------
-        // Depth only
-        // ------------------------------------------------------------------
         Pass
         {
             Name "DepthOnly"
@@ -553,9 +523,6 @@ Shader "PoseFight/Toon Lit"
             ENDHLSL
         }
 
-        // ------------------------------------------------------------------
-        // Depth + normals (used by SSAO and the toon post-process outline)
-        // ------------------------------------------------------------------
         Pass
         {
             Name "DepthNormals"

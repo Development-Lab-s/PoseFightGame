@@ -6,12 +6,6 @@ using UnityEngine;
 
 namespace PoseFight.Audience.EditorTools
 {
-    /// <summary>
-    /// Replaces every 3D audience member under AudiencePlacement/RealSeats with a random variant prefab
-    /// (Audience/Variants/*), keeping its seat transform and start animation. Groups listed in
-    /// settings.jurorGroups (Ringside chairs by the ring) get juror variants instead.
-    /// The same seed always gives the same crowd; neighbours never share a variant when there is a choice.
-    /// </summary>
     public static class AudienceSeatPopulator
     {
         public const string RealSeatsRoot = "AudiencePlacement/RealSeats";
@@ -58,7 +52,7 @@ namespace PoseFight.Audience.EditorTools
                     go.SetActive(old.gameObject.activeSelf);
                     var member = go.GetComponent<AudienceMember>();
                     if (member != null) { member.StartAnim = old.StartAnim; member.SeatOffsetApplied = old.SeatOffsetApplied; }
-                    Object.DestroyImmediate(old.gameObject); // no Undo: hundreds of characters overflow the undo stack
+                    Object.DestroyImmediate(old.gameObject);
 
                     string key = pool[pick].name;
                     result.perVariant[key] = result.perVariant.TryGetValue(key, out int n) ? n + 1 : 1;
@@ -74,10 +68,6 @@ namespace PoseFight.Audience.EditorTools
             return result;
         }
 
-        /// <summary>
-        /// Moves every member under RealSeats forward (its own facing) to settings.seatForwardOffset.
-        /// Idempotent: each member remembers what it already got, so changing the value and re-running only moves the difference.
-        /// </summary>
         public static int ApplySeatOffset(AudienceOptimizerSettings s)
         {
             GameObject root = GameObject.Find(RealSeatsRoot);
@@ -110,7 +100,6 @@ namespace PoseFight.Audience.EditorTools
             return list;
         }
 
-        /// <summary>Counts members per prefab source (for the window's info panel).</summary>
         public static Dictionary<string, int> Census()
         {
             var d = new Dictionary<string, int>();

@@ -15,7 +15,6 @@ namespace _00_WorkFolder.RYU.Scripts
         [Header("UI Elements")]
         public Button gameStartBtn;
         
-
         private void Awake()
         {
             if (Instance == null)

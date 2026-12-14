@@ -2,9 +2,6 @@
 using TMPro;
 using UnityEngine;
 
-
-
-
 namespace _00_WorkFolder.KJS._00.Scripts
 {
     public class BestCombo : MonoBehaviour

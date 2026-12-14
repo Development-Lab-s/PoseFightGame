@@ -1,231 +1,106 @@
-// Copyright (c) 2023 homuler. Derived from the MIT-licensed MediaPipe sample.
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using Mediapipe.Tasks.Components.Containers;
-using Mediapipe.Tasks.Core;
-using Mediapipe.Tasks.Vision.PoseLandmarker;
-using Mediapipe.Unity;
-using Mediapipe.Unity.Sample;
+using Unity.InferenceEngine;
 using UnityEngine;
-using UnityEngine.Rendering;
-using TextureFramePool = Mediapipe.Unity.Experimental.TextureFramePool;
 
 namespace Mori.PoseDetection
 {
-  /// <summary>CPUAsync live-stream detection, independent of screen and drawing components.</summary>
-  public class PoseDetectionRunner : BaseRunner
+  public class PoseDetectionRunner : MonoBehaviour
   {
-    private const long ArmLogIntervalMs = 500;
+    [SerializeField] private ModelAsset _model;
 
-    public enum Model { Lite, Full, Heavy }
-    [SerializeField] private Model _model = Model.Full;
-    [SerializeField, Min(1)] private int _numPoses = 1;
-    [SerializeField, Range(0, 1)] private float _minDetectionConfidence = 0.5f;
-    [SerializeField, Range(0, 1)] private float _minPresenceConfidence = 0.5f;
-    [SerializeField, Range(0, 1)] private float _minTrackingConfidence = 0.5f;
-    [SerializeField] private bool _debugPose;
+    const float BoxPadding = 1.25f;
+    const float MinBoxHeight = 0.5f;
+    const float ScaleShrink = 0.3f;
 
-    public event Action<ImageSource> SourceReady;
-    public event Action SourceStopped;
-    /// <summary>Main-thread event. CloneTo your own buffer to retain results beyond this callback.</summary>
-    public event Action<PoseLandmarkerResult, long> ResultReceived;
-    public ImageSource Source { get; private set; }
-    public PoseLandmarkerResult LatestResult => _publishedResult;
-    public long LatestTimestamp { get; private set; } = -1;
+    public PoseFrame Latest { get; } = new PoseFrame();
     public PoseCatalog Catalog { get; } = new PoseCatalog();
+    public WebCamTexture Cam { get; private set; }
 
-    internal double SecondsSinceFrame(long timestamp)
-      => Math.Max(0L, GetCurrentTimestampMillisec() - timestamp) / 1000.0;
+    RtmPoseModel _pose;
+    bool _waiting;
+    Rect _box;
+    long _boxTime;
+    int _searchStep;
 
-    private readonly object _resultLock = new object();
-    private PoseLandmarkerResult _pendingResult;
-    private PoseLandmarkerResult _publishedResult;
-    private long _pendingTimestamp;
-    private bool _hasPendingResult;
-    private bool _acceptResults;
-    private PoseLandmarker _task;
-    private TextureFramePool _frames;
-    private Coroutine _routine;
-    private long _lastSubmittedTimestamp = -1;
-    private long _lastDebugTimestamp = -1;
-
-    public override void Play()
+    void Awake()
     {
-      Stop();
-      base.Play();
-      _lastSubmittedTimestamp = -1;
-      lock (_resultLock) { _acceptResults = true; }
-      _routine = StartCoroutine(Run());
+      Catalog.LoadCalibration();
     }
 
-    public override void Pause()
+    void Start()
     {
-      base.Pause();
-      Source?.Pause();
+      _pose = new RtmPoseModel(_model);
+      Cam = new WebCamTexture(1280, 720, 60);
+      Cam.wrapMode = TextureWrapMode.Clamp;
+      Cam.Play();
     }
 
-    public override void Resume()
+    void OnDestroy()
     {
-      base.Resume();
-      if (Source != null) StartCoroutine(Source.Resume());
+      Cam.Stop();
+      _pose.Dispose();
     }
 
-    public override void Stop()
+    void Update()
     {
-      base.Stop();
-      lock (_resultLock)
+      if (_waiting)
       {
-        _acceptResults = false;
-        _hasPendingResult = false;
-      }
-      if (_routine != null) StopCoroutine(_routine);
-      _routine = null;
-      _task?.Close();
-      _task = null;
-      _frames?.Dispose();
-      _frames = null;
-      var source = Source;
-      Source = null;
-      source?.Stop();
-      _pendingResult = default;
-      _publishedResult = default;
-      LatestTimestamp = -1;
-      _lastDebugTimestamp = -1;
-      Catalog.Reset();
-      if (source != null) SourceStopped?.Invoke();
-    }
+        _waiting = false;
+        _pose.Read(Latest, _box);
+        Latest.Width = Cam.width;
+        Latest.Height = Cam.height;
+        float dt = (_boxTime - Latest.Timestamp) / 1000f;
+        Latest.Timestamp = _boxTime;
 
-    private void OnDisable() => Stop();
+        for (int i = 0; i < BodyJoint.Count; i++)
+          Latest.Points[i].x = Cam.width - Latest.Points[i].x;
 
-    private IEnumerator Run()
-    {
-      var modelPath = _model switch
-      {
-        Model.Lite => "pose_landmarker_lite.bytes",
-        Model.Heavy => "pose_landmarker_heavy.bytes",
-        _ => "pose_landmarker_full.bytes"
-      };
-      yield return AssetLoader.PrepareAssetAsync(modelPath);
-      var options = new PoseLandmarkerOptions(
-        new BaseOptions(BaseOptions.Delegate.CPU, modelAssetPath: modelPath),
-        runningMode: Mediapipe.Tasks.Vision.Core.RunningMode.LIVE_STREAM,
-        numPoses: Mathf.Max(1, _numPoses),
-        minPoseDetectionConfidence: _minDetectionConfidence,
-        minPosePresenceConfidence: _minPresenceConfidence,
-        minTrackingConfidence: _minTrackingConfidence,
-        outputSegmentationMasks: false,
-        resultCallback: OnDetectionOutput);
-      _task = PoseLandmarker.CreateFromOptions(options);
-      Source = ImageSourceProvider.ImageSource;
-      if (Source == null)
-      {
-        Debug.LogError("Pose detection needs an image source.", this);
-        Stop();
-        yield break;
-      }
-      yield return Source.Play();
-      if (!Source.isPrepared)
-      {
-        Debug.LogError("Failed to start the pose image source.", this);
-        Stop();
-        yield break;
-      }
-      _frames = new TextureFramePool(Source.textureWidth, Source.textureHeight, TextureFormat.RGBA32, 10);
-      SourceReady?.Invoke(Source);
-      var transformOptions = Source.GetTransformationOptions();
-      var processingOptions = new Mediapipe.Tasks.Vision.Core.ImageProcessingOptions(rotationDegrees: 0);
-      AsyncGPUReadbackRequest request = default;
-      var waitForReadback = new WaitUntil(() => request.done);
-      var waitForFrame = new WaitForEndOfFrame();
-      var waitWhilePaused = new WaitWhile(() => isPaused);
+        float shoulderScore = (Latest.Scores[BodyJoint.LeftShoulder] + Latest.Scores[BodyJoint.RightShoulder]) / 2f;
+        Latest.HasPerson = shoulderScore >= 0.3f;
 
-      while (true)
-      {
-        if (isPaused) yield return waitWhilePaused;
-        if (!_frames.TryGetTextureFrame(out var frame))
-        {
-          yield return waitForFrame;
-          continue;
-        }
-        var timestamp = Math.Max(GetCurrentTimestampMillisec(), _lastSubmittedTimestamp + 1);
-        request = frame.ReadTextureAsync(Source.GetCurrentTexture(), transformOptions.flipHorizontally, transformOptions.flipVertically);
-        yield return waitForReadback;
-        if (request.hasError)
-        {
-          frame.Release();
-          Debug.LogWarning("Failed to read a camera frame.", this);
-          continue;
-        }
-        using var image = frame.BuildCPUImage();
-        frame.Release();
-        _task.DetectAsync(image, timestamp, processingOptions);
-        _lastSubmittedTimestamp = timestamp;
-      }
-    }
+        if (Latest.HasPerson) Latest.Scale = Mathf.Max(Latest.ShoulderWidth, Latest.Scale - Latest.Scale * ScaleShrink * dt);
+        else Latest.Scale = 0f;
 
-    // MediaPipe calls from a worker thread. Copy before its result buffer is reused.
-    private void OnDetectionOutput(PoseLandmarkerResult result, Mediapipe.Image image, long timestamp)
-    {
-      lock (_resultLock)
-      {
-        if (!_acceptResults) return;
-        result.CloneTo(ref _pendingResult);
-        _pendingTimestamp = timestamp;
-        _hasPendingResult = true;
-      }
-    }
-
-    private void Update()
-    {
-      lock (_resultLock)
-      {
-        if (!_hasPendingResult) return;
-        // Worker and listeners use separate buffers; reuse both without a per-frame allocation.
-        (_pendingResult, _publishedResult) = (_publishedResult, _pendingResult);
-        LatestTimestamp = _pendingTimestamp;
-        _hasPendingResult = false;
+        Catalog.Evaluate(Latest);
       }
 
-      bool mirrored = Source?.isFrontFacing == true;
-      if (Source != null && Source.textureWidth > 0) Catalog.ScreenAspect = Source.textureHeight / (float)Source.textureWidth;
-      Catalog.Evaluate(_publishedResult, LatestTimestamp, mirrored);
-      LogArmPose(_publishedResult, LatestTimestamp, mirrored);
-      ResultReceived?.Invoke(_publishedResult, LatestTimestamp);
+      if (!Cam.didUpdateThisFrame || Cam.width <= 16) return;
+      _box = NextBox();
+      _boxTime = (long)(Time.realtimeSinceStartupAsDouble * 1000);
+      _pose.Run(Cam, _box);
+      _waiting = true;
     }
 
-    [System.Diagnostics.Conditional("UNITY_EDITOR"), System.Diagnostics.Conditional("DEVELOPMENT_BUILD")]
-    private void LogArmPose(PoseLandmarkerResult result, long timestamp, bool mirrored)
+    Rect NextBox()
     {
-      if (!_debugPose || (_lastDebugTimestamp >= 0 && timestamp - _lastDebugTimestamp < ArmLogIntervalMs))
-        return;
+      float aspect = (float)RtmPoseModel.InputWidth / RtmPoseModel.InputHeight;
 
-      var poses = result.poseWorldLandmarks;
-      if (poses == null || poses.Count == 0) return;
+      if (!Latest.HasPerson)
+      {
+        float searchWidth = Cam.height * aspect;
+        _searchStep = (_searchStep + 1) % 3;
+        return new Rect((Cam.width - searchWidth) * _searchStep / 2f, 0f, searchWidth, Cam.height);
+      }
 
-      var joints = poses[0].landmarks;
-      int leftOffset = mirrored ? 1 : 0;
-      var left = DescribeArm(joints, leftOffset);
-      var right = DescribeArm(joints, 1 - leftOffset);
-      if (left == null && right == null) return;
+      Vector2 min = new Vector2(float.MaxValue, float.MaxValue);
+      Vector2 max = new Vector2(float.MinValue, float.MinValue);
+      for (int i = 0; i < BodyJoint.Count; i++)
+      {
+        if (!Latest.IsVisible(i)) continue;
+        Vector2 p = new Vector2(Cam.width - Latest.Points[i].x, Latest.Points[i].y);
+        min = Vector2.Min(min, p);
+        max = Vector2.Max(max, p);
+      }
 
-      _lastDebugTimestamp = timestamp;
-      Debug.Log($"[Pose / Arm Joints] 왼팔 {left ?? "감지 안 됨"} | 오른팔 {right ?? "감지 안 됨"}", this);
-    }
+      float w = (max.x - min.x) * BoxPadding;
+      float h = (max.y - min.y) * BoxPadding;
+      h = Mathf.Max(h, Cam.height * MinBoxHeight);
+      if (w > h * aspect) h = w / aspect;
+      else w = h * aspect;
 
-    private static string DescribeArm(List<Landmark> joints, int offset)
-    {
-      if (!PoseCatalog.TryGetPoint(joints, 11 + offset, out var shoulder) ||
-          !PoseCatalog.TryGetPoint(joints, 13 + offset, out var elbow) ||
-          !PoseCatalog.TryGetPoint(joints, 15 + offset, out var wrist))
-        return null;
-
-      var upperArm = shoulder - elbow;
-      var forearm = wrist - elbow;
-      if (upperArm.sqrMagnitude < 0.000001f || forearm.sqrMagnitude < 0.000001f) return null;
-
-      float angle = Vector3.Angle(upperArm, forearm);
-      return $"어깨={shoulder.ToString("F3")}, 팔꿈치={elbow.ToString("F3")}, 손목={wrist.ToString("F3")}, 각도={angle:F1}°";
+      Vector2 center = (min + max) / 2f;
+      if (w < Cam.width) center.x = Mathf.Clamp(center.x, w / 2f, Cam.width - w / 2f);
+      if (h < Cam.height) center.y = Mathf.Clamp(center.y, h / 2f, Cam.height - h / 2f);
+      return new Rect(center.x - w / 2f, center.y - h / 2f, w, h);
     }
   }
 }

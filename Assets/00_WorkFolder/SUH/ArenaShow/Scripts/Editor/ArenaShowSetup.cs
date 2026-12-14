@@ -22,7 +22,7 @@ namespace PoseFight.ArenaShow.EditorTools
         private const string FlashTexture = ShowRoot + "/Textures/ScreenFlash.png";
         private const string RoundedTexture = "Assets/00_WorkFolder/SUH/BroadcastHUD/Textures/UI_RoundedRect.png";
         private const string FxMaterials = "Assets/00_WorkFolder/SUH/ArenaFX/Materials";
-        private const string SkipText = "길게 눌러 건너뛰기";
+        private const string SkipText = "양팔 들어 건너뛰기";
         private const float BarHeight = 58f;
         private const float SkipRingSize = 44f;
 

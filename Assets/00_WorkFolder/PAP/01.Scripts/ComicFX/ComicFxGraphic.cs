@@ -3,13 +3,10 @@ using UnityEngine.UI;
 
 namespace _00_WorkFolder.PAP._01.Scripts.ComicFX
 {
-    // Base for the procedural comic lines. Drawing lines has no MMF feedback, so this only renders:
-    // an MMF_SetActive turning the object on starts one timed burst around the screen centre (where the enemy is).
-    // Graphic.color tints the lines; a share of them use a light accent of that colour.
     [RequireComponent(typeof(CanvasRenderer))]
     public abstract class ComicFxGraphic : MaskableGraphic
     {
-        protected const float Strength = .7f;   // 0 = sparse, thin lines, 1 = dense, heavy lines
+        protected const float Strength = .7f;
 
         private float _startTime;
         private bool _playing;
@@ -57,8 +54,6 @@ namespace _00_WorkFolder.PAP._01.Scripts.ComicFX
         }
 
         protected abstract void Draw(VertexHelper mesh, Rect rect, float size, float t);
-
-        // ---------- shared drawing helpers ----------
 
         protected static Color32 Fade(Color32 c, float alpha)
         {

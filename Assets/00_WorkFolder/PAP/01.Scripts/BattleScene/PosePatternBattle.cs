@@ -1,15 +1,15 @@
+using System.Collections;
 using System.Linq;
 using _00_WorkFolder.JUN.Script.Music;
+using DG.Tweening;
 using Mori.PoseDetection;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.Timeline;
 
 namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
 {
-    // 포즈 패턴을 배틀에 연결한다.
-    // - 피하기(덕/슬립) 마커: 타격 시점보다 조금 먼저 적 공격 모션 재생, 못 피하면(Miss) 플레이어가 맞음
-    // - 펀치 마커: PERFECT/GOOD이면 적에게 데미지
     public sealed class PosePatternBattle : MonoBehaviour
     {
         [SerializeField] private MusicPlayer music;
@@ -18,10 +18,12 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         [SerializeField] private PoseDetectionRunner runner;
         [SerializeField] private GameObject calibrationPrompt;
         [SerializeField] private ComicFX.ComicImpactFX comic;
+        [SerializeField] private TMP_Text countdownText;
 
-        private const float ImpactLead = 0.4f;  
-        private const int PerfectStrike = 7;   // 타격 이펙트 세기 (ComicImpactFX.PlayStrike: 7 이상 PERFECT, 그 아래 GOOD)
-        private const int GoodStrike = 3;
+        private const float ImpactLead = 0.4f;
+        private const float CountStep = 0.8f;
+        private const float CountPopScale = 1.6f;
+        private const float CountPopTime = 0.25f;
         private const PoseAction Dodges = PoseAction.Duck | PoseAction.LeftSlip | PoseAction.RightSlip;
 
         private PatternMarker[] _attacks = System.Array.Empty<PatternMarker>();
@@ -39,7 +41,23 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
             _started = true;
             _next = 0;
             _lastTime = 0.0;
-            music.Play();
+            StartCoroutine(CountdownThenPlay());
+        }
+
+        private IEnumerator CountdownThenPlay()
+        {
+            while (!runner.Catalog.IsCalibrated) yield return null;
+
+            foreach (string count in new[] { "3", "2", "1", "GO!" })
+            {
+                if (count == "GO!") music.Play();
+                countdownText.text = count;
+                countdownText.gameObject.SetActive(true);
+                countdownText.transform.localScale = Vector3.one * CountPopScale;
+                countdownText.transform.DOScale(1f, CountPopTime).SetEase(Ease.OutBack).SetLink(gameObject);
+                yield return new WaitForSeconds(CountStep);
+            }
+            countdownText.gameObject.SetActive(false);
         }
 
         private void Update()
@@ -87,9 +105,13 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
                 else comic.PlayDodge(action);
                 return;
             }
-            if (grade == MusicPlayer.TimingGrade.Miss) return;
-            comic.PlayStrike(grade == MusicPlayer.TimingGrade.Perfect ? PerfectStrike : GoodStrike);
-        }   // 점수는 BattleScore가 같은 판정 이벤트를 받아서 계산
+            if (grade == MusicPlayer.TimingGrade.Miss)
+            {
+                comic.PlayMiss();
+                return;
+            }
+            comic.PlayStrike(grade == MusicPlayer.TimingGrade.Perfect, action);
+        }
 
         private static bool IsDodge(Pattern pattern) => (pattern.RequiredPoses & Dodges) != 0;
 
