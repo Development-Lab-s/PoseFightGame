@@ -43,7 +43,6 @@ Shader "PoseFight/Album"
 
             half4 Frag(Varyings i) : SV_Target
             {
-                // Vertex alpha marks the print (0), optical surface (0.5) or solid trim (1).
                 half3 n = normalize(i.normal);
                 half3 v = GetWorldSpaceNormalizeViewDir(i.worldPos);
                 half3 r = reflect(-v, n);
@@ -61,7 +60,6 @@ Shader "PoseFight/Album"
             ENDHLSL
         }
 
-        // The arena's outline pass samples both depth and camera normals.
         Pass
         {
             Tags { "LightMode"="DepthNormalsOnly" }

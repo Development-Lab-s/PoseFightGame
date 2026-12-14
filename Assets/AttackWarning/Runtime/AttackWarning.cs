@@ -4,7 +4,6 @@ using UnityEngine.Events;
 
 namespace PoseFightGame.Feedbacks
 {
-    /// <summary>Owns the telegraph. The MMF_Player completion event releases the attack.</summary>
     [DisallowMultipleComponent]
     public sealed class AttackWarning : MonoBehaviour
     {
@@ -21,17 +20,14 @@ namespace PoseFightGame.Feedbacks
 
         private void Awake() => Hide();
 
-        /// <summary>Repeated requests during a warning are ignored, so they cannot stack attacks.</summary>
         public bool TryPlayWarning()
         {
             if (!isActiveAndEnabled || IsWarning || visual == null || warningFeedback == null ||
                 !warningFeedback.gameObject.activeInHierarchy || !warningFeedback.CanPlay)
                 return false;
 
-            // The prefab's curves have a one-second base duration. MMF owns all animation timing.
             warningFeedback.DurationMultiplier = Mathf.Max(0.15f, warningDuration);
             warningFeedback.Initialization();
-            // MMF caches total duration; refresh it when the warning duration changes between attacks.
             warningFeedback.RefreshCache();
             warningFeedback.ResetFeedbacks();
             warningFeedback.ResetAllCooldowns();
@@ -44,7 +40,6 @@ namespace PoseFightGame.Feedbacks
         [ContextMenu("Play Warning")]
         public void PlayWarning() => TryPlayWarning();
 
-        // Connected to MMF_Player > Events > OnComplete in the prefab.
         public void CompleteWarning()
         {
             if (!IsWarning) return;
@@ -63,7 +58,6 @@ namespace PoseFightGame.Feedbacks
             onCancelled.Invoke();
         }
 
-        // Also handles cancellation when the MMF_Player is stopped directly in the Inspector.
         public void HandleFeedbackStopped()
         {
             if (!IsWarning) return;

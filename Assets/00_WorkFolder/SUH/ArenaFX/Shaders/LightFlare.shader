@@ -1,7 +1,3 @@
-// PoseFight Light Flare (URP 17 / Unity 6)
-// Camera-facing additive flare for light fixtures (lens glow / anamorphic streak).
-// Use on a Quad (+/-0.5 verts). The quad always faces the camera; its x/y scale sets the flare size.
-// The object's +Z is the fixture's aim: the flare is brightest when the camera looks into the light.
 Shader "PoseFight/Light Flare"
 {
     Properties

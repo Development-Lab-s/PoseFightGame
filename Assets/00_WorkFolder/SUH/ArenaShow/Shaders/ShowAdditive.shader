@@ -1,5 +1,3 @@
-// PoseFight Show Additive (URP 17 / Unity 6)
-// 입장 게이트 LED 띠 / 로고 사인용 발광 셰이더. 텍스처 × HDR 색, Additive (블룸으로 빛남).
 Shader "PoseFight/Show Additive"
 {
     Properties

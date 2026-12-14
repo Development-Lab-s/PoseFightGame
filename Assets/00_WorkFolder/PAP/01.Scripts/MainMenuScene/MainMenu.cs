@@ -9,19 +9,14 @@ namespace _00_WorkFolder.PAP._01.Scripts.MainMenuScene
     {
         [SerializeField] private PoseDetectionRunner runner;
         [SerializeField] private RectTransform holdBar;
-        [SerializeField] private AudioSource startSound;
-        [SerializeField] private AudioSource calibratedSound;
+        [SerializeField] private AudioSource startSound;   
+        [SerializeField] private AudioSource calibratedSound;  
 
         private const string NextScene = "SelectScene";
-        private const float StartDelay = 0.6f;
-        private const float TooClose = 0.45f;
-        private const string MarqueeWord = "·  ZAP ZAP HOOK  ";
-        private const int MarqueeRepeat = 12;
-        private const float MarqueeSpeed = 60f;
+        private const float StartDelay = 0.6f;   
 
         private bool _started;
         private bool _wasCalibrated;
-        private float _marqueeLoop;
 
         private void OnEnable() => runner.Catalog.MenuPunched += StartGame;
 
@@ -29,7 +24,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.MainMenuScene
 
         private void Start()
         {
-            runner.Catalog.Recalibrate();
+            runner.Catalog.Recalibrate(); 
         }
 
         private void Update()

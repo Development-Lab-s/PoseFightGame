@@ -1,5 +1,3 @@
-// UI shader for the comic VFX: texture alpha holds an erosion map, vertex colour alpha is the "life" of the piece.
-// life 1 = whole shape visible, falling life eats the shape from its lowest erosion values (hard cartoon edges).
 Shader "PAP/UI/ComicDissolve"
 {
     Properties
@@ -40,7 +38,7 @@ Shader "PAP/UI/ComicDissolve"
         Cull Off
         Lighting Off
         ZWrite Off
-        ZTest Always   // drawings on the world canvas show through the enemy and the ring
+        ZTest Always
         Blend SrcAlpha OneMinusSrcAlpha
         ColorMask [_ColorMask]
 

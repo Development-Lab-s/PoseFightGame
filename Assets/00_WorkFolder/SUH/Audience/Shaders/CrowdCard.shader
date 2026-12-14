@@ -1,12 +1,3 @@
-// Flipbook crowd card: each quad plays a baked sprite-sheet animation of a seated audience member.
-// Per-card data from the mesh: UV0 = frame-local uv (0..1), UV1.x = phase (0..1), UV1.y = speed multiplier, UV1.z = variant index,
-// UV2 = card pivot (xyz, object space) + original facing angle (w, radians around Y), vertex color = per-card tint.
-// UV2 is written by "Tools/Audience/Bake Crowd Card Pivots"; without it the cards stay as authored (no billboard).
-// Atlas layout: _Cols x _Rows frames, variant V / clip N occupies frames [(V*_ClipCount + N)*_FramesPerClip, ...).
-// Baked by Tools/Audience/Audience Optimizer.
-//
-// The cards turn around their vertical axis toward the camera (so they don't look like paper from the side)
-// and are lit by the main light, ambient and every additional light (spots / sweep lights), like the 3D audience.
 Shader "PoseFight/CrowdCard"
 {
     Properties
@@ -71,13 +62,11 @@ Shader "PoseFight/CrowdCard"
             return float2((col + uv.x) / _Cols, 1.0 - (row + 1.0 - uv.y) / _Rows);
         }
 
-        // Rotates the card around the vertical axis through its pivot so it faces the camera.
-        // Rotating (instead of rebuilding the quad) keeps each card's size and its mirrored/unmirrored look.
         float3 BillboardOS(float3 positionOS, float4 pivot, out float3 facingOS)
         {
-            float2 n0 = float2(sin(pivot.w), cos(pivot.w)); // original facing (xz)
+            float2 n0 = float2(sin(pivot.w), cos(pivot.w));
             facingOS = float3(n0.x, 0, n0.y);
-            if (all(pivot == 0)) return positionOS; // mesh has no pivot data
+            if (all(pivot == 0)) return positionOS;
 
             float3 camOS = TransformWorldToObject(GetCameraPositionWS());
             float2 d = camOS.xz - pivot.xz;

@@ -1,5 +1,3 @@
-// Full-screen "impact frame": inverts what is behind it, blended by vertex alpha.
-// result = src * (1 - dst) + dst * (1 - a) with src = a  ->  lerp(dst, 1 - dst, a)
 Shader "PAP/UI/ScreenInvert"
 {
     Properties

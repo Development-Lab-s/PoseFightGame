@@ -37,7 +37,6 @@ Shader "PoseFight/Stage Select/Arena Floor Falloff"
 
             half4 Frag(float depth : TEXCOORD0) : SV_Target
             {
-                // Darken the floor itself, behind the selection rings and foreground models.
                 float light = smoothstep(_End, _Start, depth);
                 return half4(0.0004, 0.0005, 0.0018, _Density * (1 - light * light));
             }

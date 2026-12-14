@@ -8,7 +8,6 @@ using UnityEngine;
 
 namespace PoseFightGame.Feedbacks.Editor
 {
-    /// <summary>Exercises the real BattleScene trigger, feedback, health target, and cancellation in Play Mode.</summary>
     [InitializeOnLoad]
     public static class AttackWarningVerification
     {
@@ -124,7 +123,6 @@ namespace PoseFightGame.Feedbacks.Editor
                         Next(2);
                         break;
                     case 2:
-                        // timeScale takes effect on the next player frame; sample once it has settled.
                         if (elapsed < 0.08) { pausedTimer = timer.localScale.x; return; }
                         if (elapsed < 0.35) return;
                         Require(warning.IsWarning && completions == 0 && Field<int>(health, "_health") == initialHealth,
@@ -242,7 +240,6 @@ namespace PoseFightGame.Feedbacks.Editor
                     Next(2);
                     break;
                 case 2:
-                    // Wait for actual player frames; writing a full-resolution screenshot can stall editor time.
                     if (Time.frameCount <= pauseFrame + 1) return;
                     if (!pauseSampled)
                     {
@@ -295,7 +292,6 @@ namespace PoseFightGame.Feedbacks.Editor
                     break;
                 case 7:
                     if (warning.IsWarning) return;
-                    // MMF uses scaled game time. Editor time also includes screenshot writes and render stalls.
                     float gameDuration = Time.time - retimedWarningStart;
                     Require(completions == 3 && gameDuration >= .30f && gameDuration <= .35f + Mathf.Max(.1f, Time.deltaTime),
                         $"Retimed warning: expected one completion at 0.35s, got {completions} total at {gameDuration:F3}s of game time.");

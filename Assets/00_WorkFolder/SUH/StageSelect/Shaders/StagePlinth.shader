@@ -34,7 +34,6 @@ Shader "PoseFight/Stage Select/Pedestal"
                 o.clipPos = TransformObjectToHClip(pos);
                 o.normal = TransformObjectToWorldNormal(normal);
                 o.world = TransformObjectToWorld(pos);
-                // Both metal stands share the same local bounds.
                 o.height = saturate((pos.y + 10.92) / 13.94);
                 return o;
             }

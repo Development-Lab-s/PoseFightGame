@@ -23,7 +23,6 @@ namespace PoseFightGame.Rendering
         public void Configure(Material material, Renderer[] renderers)
         {
             solidToonMaterial = material;
-            // Retain the first material assignments, even after applying the look multiple times.
             if (originals.Length != 0) return;
             originals = new OriginalRenderer[renderers.Length];
             for (int i = 0; i < renderers.Length; i++)
