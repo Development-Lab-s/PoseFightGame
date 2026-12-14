@@ -5,7 +5,6 @@ using UnityEngine;
 
 namespace _00_WorkFolder.JUN.Script.Music
 {
-    // 노트 인스펙터의 큐 리드 칸: 박 단위로 입력(반박 단위로 맞춤, -1은 Pattern 기본값)하고, 실제로 큐가 뜨는 시간을 같이 보여준다.
     [CustomPropertyDrawer(typeof(CueLeadTimeAttribute))]
     internal sealed class CueLeadTimeDrawer : PropertyDrawer
     {

@@ -101,8 +101,6 @@ namespace _00_WorkFolder.SUH.TutorialUI.Scripts
             yield return Finish();
         }
 
-
-
         private IEnumerator CameraSetup()
         {
             while (true)
@@ -184,7 +182,6 @@ namespace _00_WorkFolder.SUH.TutorialUI.Scripts
                 Frame(from + Vector3.up * (.28f * k), actor.position + Vector3.up * 1.12f);
                 yield return null;
             }
-            // Follow the open aisle along the east ropes, then cut across the ropes under black.
             Vector3 start = seat + Vector3.right * .44f;
             Vector3 end = new(3.2f, start.y, 2.15f);
             Vector3 eye = _camera.transform.position;

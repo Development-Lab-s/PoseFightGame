@@ -10,9 +10,6 @@ using UnityEngine.Timeline;
 
 namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
 {
-    // 포즈 패턴을 배틀에 연결한다.
-    // - 피하기(덕/슬립) 마커: 타격 시점보다 조금 먼저 적 공격 모션 재생, 못 피하면(Miss) 플레이어가 맞음
-    // - 펀치 마커: PERFECT/GOOD이면 적에게 데미지
     public sealed class PosePatternBattle : MonoBehaviour
     {
         [SerializeField] private MusicPlayer music;
@@ -21,11 +18,11 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         [SerializeField] private PoseDetectionRunner runner;
         [SerializeField] private GameObject calibrationPrompt;
         [SerializeField] private ComicFX.ComicImpactFX comic;
-        [SerializeField] private TMP_Text countdownText;   // 3, 2, 1, GO!
+        [SerializeField] private TMP_Text countdownText;
 
         private const float ImpactLead = 0.4f;
-        private const float CountStep = 0.8f;      // 숫자 하나 보여주는 시간
-        private const float CountPopScale = 1.6f;  // 숫자가 크게 나왔다가 줄어듦
+        private const float CountStep = 0.8f;
+        private const float CountPopScale = 1.6f;
         private const float CountPopTime = 0.25f;
         private const PoseAction Dodges = PoseAction.Duck | PoseAction.LeftSlip | PoseAction.RightSlip;
 
@@ -47,8 +44,6 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
             StartCoroutine(CountdownThenPlay());
         }
 
-        // 3 → 2 → 1 → GO! 와 함께 음악 시작.
-        // 보정은 메인 메뉴에서 저장해 둠. 메인 메뉴를 안 거치고 바로 켰을 때만 주먹 들기를 기다림
         private IEnumerator CountdownThenPlay()
         {
             while (!runner.Catalog.IsCalibrated) yield return null;
@@ -116,7 +111,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
                 return;
             }
             comic.PlayStrike(grade == MusicPlayer.TimingGrade.Perfect, action);
-        }   // 점수는 BattleScore가 같은 판정 이벤트를 받아서 계산
+        }
 
         private static bool IsDodge(Pattern pattern) => (pattern.RequiredPoses & Dodges) != 0;
 

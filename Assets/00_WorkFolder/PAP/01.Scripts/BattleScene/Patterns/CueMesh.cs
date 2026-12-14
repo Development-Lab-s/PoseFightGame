@@ -3,13 +3,10 @@ using UnityEngine.UI;
 
 namespace _00_WorkFolder.PAP._01.Scripts.BattleScene.Patterns
 {
-    // 큐 그래픽(ComicCueArrow, ComicCueRing)이 쓰는 도형 그리기 도우미.
-    // 만화 느낌의 검은 테두리는 "검은 도형을 조금 크게 먼저 그리고, 그 위에 색 도형"으로 만든다.
     public static class CueMesh
     {
         private const int CircleSegments = 48;
 
-        // 두께 width인 직선
         public static void Line(VertexHelper mesh, Vector2 from, Vector2 to, float width, Color color)
         {
             Vector2 side = Vector2.Perpendicular((to - from).normalized) * (width * 0.5f);
@@ -31,7 +28,6 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene.Patterns
             mesh.AddTriangle(first, first + 1, first + 2);
         }
 
-        // 꽉 찬 원
         public static void Disc(VertexHelper mesh, Vector2 center, float radius, Color color)
         {
             int first = mesh.currentVertCount;
@@ -42,7 +38,6 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene.Patterns
                 mesh.AddTriangle(first, first + 1 + (i + 1) % CircleSegments, first + 1 + i);
         }
 
-        // 가운데가 빈 원 (바깥 반지름 radius, 두께 thickness)
         public static void Ring(VertexHelper mesh, Vector2 center, float radius, float thickness, Color color)
         {
             int first = mesh.currentVertCount;

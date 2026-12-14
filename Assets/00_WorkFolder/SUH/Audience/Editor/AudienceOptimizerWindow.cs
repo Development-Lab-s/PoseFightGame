@@ -4,13 +4,6 @@ using UnityEngine;
 
 namespace PoseFight.Audience.EditorTools
 {
-    /// <summary>
-    /// Tools > Audience > Audience Optimizer
-    /// One place for the crowd pipeline, so it can be re-run without scripting:
-    ///  1. Build Variant Prefabs   - merge each Audience/Juror model into 1 mesh + 1 atlas material (1 draw call each)
-    ///  2. Populate Seats          - random audience variants in the stands, jurors on the ringside chairs
-    ///  3. Bake Crowd Card Atlas   - render every variant through the viewport frame into the back-row flipbook
-    /// </summary>
     public class AudienceOptimizerWindow : EditorWindow
     {
         AudienceOptimizerSettings settings;

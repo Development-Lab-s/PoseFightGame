@@ -3,15 +3,13 @@ using UnityEngine.UI;
 
 namespace Mori.PoseDetection
 {
-  // 웹캠 미리보기 위에 뼈대 선 그리기 (미리보기랑 같은 크기로 겹쳐 둠)
   public class PoseSkeletonDrawer : MaskableGraphic
   {
     [SerializeField] private PoseDetectionRunner _runner;
 
-    const float LineWidth = 8f;     // 미리보기가 작아서 4면 게임 화면에서 1~2픽셀밖에 안 됨
-    const float MinScore = 0.15f;   // 펀치 판정이랑 같은 값. 0.3이면 팔 움직일 때 선이 자꾸 사라짐
+    const float LineWidth = 8f;
+    const float MinScore = 0.15f;
 
-    // 두 개씩 짝지어서 선으로 이음
     static readonly int[] Bones =
     {
       BodyJoint.LeftShoulder, BodyJoint.RightShoulder,
@@ -46,7 +44,6 @@ namespace Mori.PoseDetection
       }
     }
 
-    // 웹캠 픽셀 -> 이 UI 안 위치 (UI는 아래가 0)
     Vector2 ToLocal(PoseFrame frame, int joint)
     {
       Rect r = rectTransform.rect;

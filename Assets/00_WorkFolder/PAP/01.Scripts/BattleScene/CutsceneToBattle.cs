@@ -10,7 +10,7 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
         [SerializeField] private ArenaShowDirector cutscene;
         [SerializeField] private RectTransform topBar;
         [SerializeField] private RectTransform bottomBar;
-        [SerializeField] private AudioSource bell;   // 컷씬이 끝나면 울리는 경기 종
+        [SerializeField] private AudioSource bell;
 
         private const string BattleSceneName = "BattleScene";
         private const float CloseTime = 0.45f;

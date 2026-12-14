@@ -4,16 +4,14 @@ using UnityEngine;
 
 namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
 {
-    // 전투 점수: 판정마다 플러스 점수 / 마이너스 점수를 따로 모은다. 총점 = 플러스 - 마이너스.
-    // 정확도 = PERFECT 1, GOOD 0.5, MISS 0 으로 친 판정 평균 (%)
     public sealed class BattleScore : MonoBehaviour
     {
         [SerializeField] private MusicPlayer music;
 
         private const int PerfectPoints = 100;
         private const int GoodPoints = 50;
-        private const int HitPenalty = 100;        // 못 피해서 맞음
-        private const int PunchMissPenalty = 50;   // 펀치를 놓침
+        private const int HitPenalty = 100;
+        private const int PunchMissPenalty = 50;
         private const PoseAction Dodges = PoseAction.Duck | PoseAction.LeftSlip | PoseAction.RightSlip;
 
         private int _judged;

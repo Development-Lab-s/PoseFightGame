@@ -3,7 +3,6 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 
-// Contact sheet: dissolve textures drawn as the shader would at a given cut (0 = fully visible).
 public static class ComicPreview
 {
     public static void Run(string dir, string outFile, string[] names, float cut)
@@ -43,4 +42,3 @@ public static class ComicPreview
         sheet.Dispose();
     }
 }
-

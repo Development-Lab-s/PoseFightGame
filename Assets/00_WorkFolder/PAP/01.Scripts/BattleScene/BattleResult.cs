@@ -8,33 +8,31 @@ using UnityEngine.Playables;
 
 namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
 {
-    // 노래가 끝나면 결과창(점수 · 플러스/마이너스 · 정확도 · 등급)을 띄우고 기록을 저장한 뒤 선택 화면으로 돌아간다.
-    // 주먹을 지르거나(또는 Enter) 시간이 지나면 넘어간다.
     public sealed class BattleResult : MonoBehaviour
     {
         [SerializeField] private MusicPlayer music;
         [SerializeField] private BattleScore score;
         [SerializeField] private PoseDetectionRunner runner;
-        [SerializeField] private GameObject hud;                // 결과창이 뜨면 숨길 전투 HUD
-        [SerializeField] private GameObject cameraPreview;      // 결과창이 뜨면 숨길 웹캠 화면
+        [SerializeField] private GameObject hud;
+        [SerializeField] private GameObject cameraPreview;
         [SerializeField] private CanvasGroup resultCanvas;
-        [SerializeField] private RectTransform[] popInOrder;    // 차례로 튀어나올 프레임들
+        [SerializeField] private RectTransform[] popInOrder;
         [SerializeField] private TMP_Text scoreText;
         [SerializeField] private TMP_Text plusText;
         [SerializeField] private TMP_Text minusText;
         [SerializeField] private TMP_Text accuracyText;
         [SerializeField] private TMP_Text gradeText;
-        [SerializeField] private GameObject newBest;            // "NEW BEST!"
+        [SerializeField] private GameObject newBest;
 
         private const string SelectSceneName = "SelectScene";
-        private const float EndTolerance = 0.25f;     // 노래 끝에서 이 시간 남았으면 끝난 것
+        private const float EndTolerance = 0.25f;
         private const float FadeTime = 0.4f;
         private const float PopTime = 0.3f;
-        private const float CountTime = 1.2f;        // 점수가 0부터 올라가는 시간
-        private const float GradeStampScale = 3f;    // 등급이 이 크기에서 쾅 찍힌다
+        private const float CountTime = 1.2f;
+        private const float GradeStampScale = 3f;
         private const float GradeStampTime = 0.3f;
-        private const float SkipAfter = 2.5f;        // 이 시간이 지나야 주먹으로 넘길 수 있음
-        private const float AutoReturn = 10f;        // 가만히 있어도 이 시간 뒤엔 선택 화면으로
+        private const float SkipAfter = 2.5f;
+        private const float AutoReturn = 10f;
 
         private PlayableDirector _director;
         private bool _shown;
@@ -61,13 +59,11 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
             if ((enter && elapsed >= SkipAfter) || elapsed >= AutoReturn) Leave();
         }
 
-        // 노래가 끝에 닿으면 바로 결과창
         private void CheckSongEnd()
         {
             if (_director.time >= _director.duration - EndTolerance) Show();
         }
 
-        // 확실한 잽으로 넘어가기
         private void OnPunch()
         {
             if (_shown && Time.unscaledTime - _shownAt >= SkipAfter) Leave();
@@ -93,7 +89,6 @@ namespace _00_WorkFolder.PAP._01.Scripts.BattleScene
             gradeText.transform.localScale = Vector3.zero;
             newBest.SetActive(false);
 
-            // 페이드 → 프레임 하나씩 튀어나옴 → 점수 올라감 → 등급 쾅 → (베스트면) NEW BEST!
             Sequence show = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
             show.Append(resultCanvas.DOFade(1f, FadeTime));
             foreach (RectTransform frame in popInOrder)

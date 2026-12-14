@@ -27,7 +27,6 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
                 float zoom = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(0.5f, 0.92f, t));
                 openCase.SampleAnimation(gameObject, Mathf.InverseLerp(0.1f, 1f, t) * openCase.length);
 
-                // Frame the entire hinge swing, then track the moving hub during ejection.
                 Vector3 focus = Vector3.Lerp(transform.position, disc.position, zoom);
                 float distance = Mathf.Lerp(11.5f, DiscDistance, zoom) * transform.lossyScale.x;
                 view.SetPositionAndRotation(
@@ -54,7 +53,6 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
 
         private void SampleDive(Camera camera, float t)
         {
-            // Align to the disc normal without inheriting its spin. Keep the hole on the optical axis.
             float align = Mathf.SmoothStep(0f, 1f, t * 2f);
             Quaternion face = Quaternion.LookRotation(disc.forward, transform.up);
             Quaternion rotation = Quaternion.Slerp(transform.rotation, face, align)
@@ -65,7 +63,6 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
                 disc.position - rotation * Vector3.forward * (distance * scale), rotation);
             camera.fieldOfView = Mathf.Lerp(DiscFov, 52f, t * t);
 
-            // Once the disc covers all four corners, keep the tray out of the opening.
             float halfHeight = distance * Mathf.Tan(camera.fieldOfView * Mathf.Deg2Rad * 0.5f);
             if (halfHeight * Mathf.Sqrt(1f + camera.aspect * camera.aspect) < 1.9f)
             {

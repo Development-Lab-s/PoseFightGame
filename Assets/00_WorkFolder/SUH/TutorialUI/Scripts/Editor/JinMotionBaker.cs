@@ -5,8 +5,6 @@ using UnityEngine;
 
 namespace _00_WorkFolder.SUH.TutorialUI.Scripts.Editor
 {
-    // CC_Base clips have independently animated twist tracks and joint positions.
-    // Transfer their directions onto Jin's A-pose, retaining Jin's limb lengths.
     internal sealed class JinMotionBaker
     {
         private const string Suh = "Assets/00_WorkFolder/SUH/";
@@ -123,7 +121,6 @@ namespace _00_WorkFolder.SUH.TutorialUI.Scripts.Editor
             Vector3 right = Source("R_UpperarmTwist01_011");
             bool walk = name == "Walk";
             float avoid = Mathf.SmoothStep(0, 1, phase / .4f) * (1 - Mathf.SmoothStep(0, 1, (phase - .55f) / .45f));
-            // The demonstration faces the viewer, so screen left is Jin's positive X.
             float side = name == "SlipLeft" ? avoid : name == "SlipRight" ? -avoid : 0;
             float duck = name == "Duck" ? avoid : 0;
             float lean = Mathf.Atan2(-(right.z - left.z), right.x - left.x) * Mathf.Rad2Deg;

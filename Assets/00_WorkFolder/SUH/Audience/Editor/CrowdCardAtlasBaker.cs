@@ -8,14 +8,6 @@ using UnityEngine.Rendering;
 
 namespace PoseFight.Audience.EditorTools
 {
-    /// <summary>
-    /// Bakes the crowd-card flipbook: each audience variant is rendered through a fixed orthographic
-    /// "viewport frame" (settings.frameCenter / frameSide, character space) for every chosen sitting clip,
-    /// into Audience/Cards/CrowdAtlas.png. Layout: variant-major, then clip, then frame.
-    /// Every card in the Stand_N_Cards meshes gets a variant index (UV1.z) so the back rows show the same
-    /// mix of characters as the 3D rows. The card quads are sized from the same frame, so a frame change
-    /// must go through FitFrame (which also resizes the quads).
-    /// </summary>
     public static class CrowdCardAtlasBaker
     {
         const string AtlasPath = AudienceOptimizerSettings.CardsDir + "CrowdAtlas.png";
@@ -23,8 +15,6 @@ namespace PoseFight.Audience.EditorTools
         const string CardsRoot = "AudiencePlacement/CrowdCards";
         const int BakeLayer = 31;
         static readonly Vector3 BakeOrigin = new Vector3(0f, -500f, 0f);
-
-        // ------------------------------------------------------------------ bake
 
         public static bool Bake(AudienceOptimizerSettings s)
         {
@@ -54,7 +44,7 @@ namespace PoseFight.Audience.EditorTools
                             AnimationClip clip = actor.Clip(clips[c].ToString());
                             if (clip == null) { Debug.LogWarning("[CrowdCardAtlasBaker] " + variants[v].name + " has no " + clips[c]); continue; }
                             if (v == 0) lengths[c] = clip.length;
-                            actor.Pose(clip, 0f); // warm-up: the first sample after de-optimizing can come out unskinned
+                            actor.Pose(clip, 0f);
                             for (int f = 0; f < fpc; f++)
                             {
                                 if (EditorUtility.DisplayCancelableProgressBar("Crowd Card Atlas", variants[v].name + " " + clips[c] + " " + f,
@@ -117,7 +107,6 @@ namespace PoseFight.Audience.EditorTools
             return list;
         }
 
-        /// <summary>UV1.z = variant per card, from a hash of (stand, card index, seed) so the walkout-cut copies match.</summary>
         static int AssignVariants(int variantCount, int seed)
         {
             int cards = 0;
@@ -155,13 +144,6 @@ namespace PoseFight.Audience.EditorTools
             return x;
         }
 
-        // ------------------------------------------------------------------ frame fit
-
-        /// <summary>
-        /// Recomputes the viewport frame from every variant x clip, resizes all card quads to it
-        /// (Stand_N_Cards and walkout-cut copies), re-bakes card pivots and writes CrowdAtlasFrame.txt.
-        /// Bake the atlas afterwards.
-        /// </summary>
         public static bool FitFrame(AudienceOptimizerSettings s, float padding = 1.08f)
         {
             var variants = LoadVariants(s);
@@ -209,7 +191,6 @@ namespace PoseFight.Audience.EditorTools
             return true;
         }
 
-        // Card corner c (0,0),(1,0),(1,1),(0,1): vertex = pos + rot * (cX - (c.x-.5)side, cY + (c.y-.5)side, cZ) * S
         static readonly Vector2[] Corner = { new Vector2(0, 0), new Vector2(1, 0), new Vector2(1, 1), new Vector2(0, 1) };
 
         static Vector3 Local(Vector3 c, float side, Vector2 k, float S) =>
@@ -244,11 +225,8 @@ namespace PoseFight.Audience.EditorTools
             return n;
         }
 
-        // ------------------------------------------------------------------ helpers
-
         static void Dilate(Color32[] px, int W, int H, int passes)
         {
-            // Spread colour into transparent pixels so mips don't get dark halos (alpha stays 0).
             var filled = new bool[px.Length];
             for (int i = 0; i < px.Length; i++) filled[i] = px[i].a > 0;
             var next = new List<int>();
@@ -280,7 +258,6 @@ namespace PoseFight.Audience.EditorTools
             }
         }
 
-        /// <summary>Temporary bake camera + light, restoring scene lighting when disposed.</summary>
         class BakeRig : System.IDisposable
         {
             readonly GameObject camGo, lightGo;
@@ -331,7 +308,6 @@ namespace PoseFight.Audience.EditorTools
 
             public Actor Spawn(GameObject prefab) => new Actor(prefab);
 
-            /// <summary>Renders, then 2x2 box-downsamples into the atlas cell (colour averaged over covered pixels only).</summary>
             public void RenderInto(Color32[] atlas, int W, int ox, int oy, int cell)
             {
                 cam.Render();
@@ -369,7 +345,6 @@ namespace PoseFight.Audience.EditorTools
             }
         }
 
-        /// <summary>A variant posed off-screen. Skinned parts are drawn through baked proxy meshes (cam.Render doesn't skin in edit mode).</summary>
         class Actor : System.IDisposable
         {
             readonly GameObject go;
@@ -421,8 +396,6 @@ namespace PoseFight.Audience.EditorTools
                 clip.SampleAnimation(go, time);
                 for (int i = 0; i < smrs.Count; i++)
                 {
-                    // useScale false = baked in world units without the renderer's own scale (Blender exports put it at 100),
-                    // so the proxy only takes position + rotation.
                     smrs[i].BakeMesh(meshes[i], false);
                     var t = smrs[i].transform;
                     proxies[i].transform.SetPositionAndRotation(t.position, t.rotation);

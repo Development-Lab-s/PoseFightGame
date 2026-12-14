@@ -3,14 +3,12 @@ using UnityEngine.UI;
 
 namespace _00_WorkFolder.PAP._01.Scripts.BattleScene.Patterns
 {
-    // 잽 큐 링 (검은 테두리 + 색). 가운데 과녁 링과 줄어드는 링 둘 다 이걸 쓴다.
-    // 타이밍이 되면 가운데에 점이 찍힌다.
     [RequireComponent(typeof(CanvasRenderer))]
     public sealed class ComicCueRing : MaskableGraphic
     {
-        private const float Thickness = 10f;   // 링 두께 (픽셀)
-        private const float InkWidth = 4f;     // 검은 테두리 두께
-        private const float DotSize = 0.4f;    // 타이밍 점 크기 (반지름 비율)
+        private const float Thickness = 10f;
+        private const float InkWidth = 4f;
+        private const float DotSize = 0.4f;
 
         private bool _onBeat;
 

@@ -52,7 +52,6 @@ namespace _00_WorkFolder.SUH.TutorialUI.Scripts
             _idle.SampleAnimation(_body, 0);
         }
 
-        // A separate camera shows the player's move even when the opponent is attacking.
         public void PrepareDemo(TutorialUIPreview ui)
         {
             _texture = new RenderTexture(480, 560, 24) { name = "Jin demonstration", antiAliasing = 2 };
@@ -127,7 +126,6 @@ namespace _00_WorkFolder.SUH.TutorialUI.Scripts
                 _idle.SampleAnimation(_body, Time.unscaledTime % _idle.length);
                 return;
             }
-            // Peak extension in the source clips is at about 40%. Align it with NOW.
             float normalized = Mathf.Clamp01((PoseDemoFigure.Phase(elapsed) - PoseDemoFigure.Beat) * 1.45f + .4f);
             _action.SampleAnimation(_example, normalized * _action.length);
             _counter.SampleAnimation(_body, normalized * _counter.length);

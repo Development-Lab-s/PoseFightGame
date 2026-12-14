@@ -8,13 +8,6 @@ using UnityEngine.Rendering;
 
 namespace PoseFight.Audience.EditorTools
 {
-    /// <summary>
-    /// Builds one ready-to-place prefab per character model (Audience_N / Juror):
-    /// every visible skinned part (body, suit, hair, shoes, eyes) is merged into one skinned mesh with one
-    /// atlased material (1 draw call instead of 5-6), teeth and the Blender seat preview are hidden,
-    /// and the Animator gets an override of AudienceSeated.controller pointing at this model's own clips.
-    /// Output: Audience/Variants/&lt;Model&gt;/&lt;Model&gt;.prefab (+ mesh, atlas, material, override controller).
-    /// </summary>
     public static class AudienceVariantBuilder
     {
         const string MainPart = "Human";
@@ -31,10 +24,6 @@ namespace PoseFight.Audience.EditorTools
             public RectInt rect;
         }
 
-        /// <summary>
-        /// Blender FBX clips import with Loop Time OFF (Unity default), so the crowd freezes after one cycle.
-        /// Turns Loop Time on for every clip of the model, like the original Audience.fbx. Returns true if reimported.
-        /// </summary>
         public static bool EnsureLoopingClips(GameObject model)
         {
             var imp = model != null ? AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(model)) as ModelImporter : null;
@@ -59,7 +48,6 @@ namespace PoseFight.Audience.EditorTools
                     foreach (var m in s.audienceModels)
                     {
                         var imp = m != null ? AssetImporter.GetAtPath(AssetDatabase.GetAssetPath(m)) as ModelImporter : null;
-                        // Optimize needs an avatar; the Blender exports come in as "No Avatar".
                         if (imp == null || (imp.optimizeGameObjects && imp.avatarSetup != ModelImporterAvatarSetup.NoAvatar)) continue;
                         if (imp.avatarSetup == ModelImporterAvatarSetup.NoAvatar) imp.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
                         imp.optimizeGameObjects = true;
@@ -123,7 +111,6 @@ namespace PoseFight.Audience.EditorTools
                     parts.Add(p);
                 }
                 if (parts.Count == 0) { Debug.LogError("[AudienceVariantBuilder] " + name + " has no parts to merge."); return null; }
-                // Main part first so its bones/bindposes are the base of the merged mesh.
                 parts.Sort((a, b) => a == b ? 0 : a.smr == main ? -1 : b.smr == main ? 1 : b.size.CompareTo(a.size));
 
                 Vector2Int atlasSize = Pack(parts);
@@ -137,7 +124,6 @@ namespace PoseFight.Audience.EditorTools
                 var mat = BuildMaterial(parts[0].mat, dir + name + "_Combined.mat", basePath, hasNormal ? normalPath : null);
                 var ctrl = BuildOverride(model, dir + name + "_Animator.overrideController");
 
-                // ---- Apply to the instance ----
                 Bounds union = default; bool hasB = false;
                 foreach (var p in parts) { if (!hasB) { union = p.smr.localBounds; hasB = true; } else union.Encapsulate(p.smr.localBounds); }
 
@@ -190,9 +176,6 @@ namespace PoseFight.Audience.EditorTools
             return null;
         }
 
-        // ---------- Atlas ----------
-
-        /// <summary>Shelf packing of power-of-two squares (biggest first) into the narrowest width that fits.</summary>
         static Vector2Int Pack(List<Part> parts)
         {
             var order = new List<Part>(parts);
@@ -203,7 +186,7 @@ namespace PoseFight.Audience.EditorTools
             {
                 int h = Layout(order, w, false);
                 long area = (long)w * h;
-                if (h > 8192 || (h > 2 * w && w < 8192) || area >= bestArea) continue; // ties keep the narrower (squarer) layout
+                if (h > 8192 || (h > 2 * w && w < 8192) || area >= bestArea) continue;
                 bestArea = area; bestW = w; bestH = h;
             }
             Layout(order, bestW, true);
@@ -238,7 +221,7 @@ namespace PoseFight.Audience.EditorTools
                 if (src == null)
                 {
                     if (normal) continue;
-                    var c = p.tint; // untextured part: flat colour
+                    var c = p.tint;
                     var block = new Color[r.width * r.height];
                     for (int i = 0; i < block.Length; i++) block[i] = c;
                     atlas.SetPixels(r.x, r.y, r.width, r.height, block);
@@ -274,7 +257,6 @@ namespace PoseFight.Audience.EditorTools
             imp.SaveAndReimport();
         }
 
-        /// <summary>Normal maps are read from the source file so the importer's normal packing doesn't matter.</summary>
         static Texture2D LoadRaw(Texture tex, bool linear)
         {
             if (tex == null) return null;
@@ -286,8 +268,6 @@ namespace PoseFight.Audience.EditorTools
             t.wrapMode = TextureWrapMode.Clamp;
             return t;
         }
-
-        // ---------- Mesh ----------
 
         static Mesh BuildMesh(List<Part> parts, SkinnedMeshRenderer main, Vector2Int atlas, string path, int lods, out Transform[] outBones)
         {
@@ -307,7 +287,6 @@ namespace PoseFight.Audience.EditorTools
                 Matrix4x4[] pb = m.bindposes;
                 Transform[] partBones = p.smr.bones;
 
-                // Bone index remap (part -> merged). Identical skeletons map 1:1.
                 var map = new int[pb.Length];
                 Matrix4x4 toMain = Matrix4x4.identity; bool needXform = false, gotXform = false;
                 for (int j = 0; j < pb.Length; j++)
@@ -326,7 +305,6 @@ namespace PoseFight.Audience.EditorTools
                     map[j] = k;
                     if (!gotXform && k < bindposes.Count)
                     {
-                        // Same bone, different bindpose = the part's vertices live in another space: move them into main's.
                         toMain = bindposes[k].inverse * pb[j];
                         needXform = !Approximately(toMain, Matrix4x4.identity);
                         gotXform = true;
@@ -392,7 +370,6 @@ namespace PoseFight.Audience.EditorTools
             return true;
         }
 
-        // Source meshes may carry generated Mesh LODs; only take the full-detail triangles.
         static int[] ReadLod0(Mesh m, int submesh)
         {
             var all = m.GetIndices(submesh, true);
@@ -407,7 +384,6 @@ namespace PoseFight.Audience.EditorTools
             return r;
         }
 
-        // An optimized (bone-less) hierarchy binds bones through these hashes, so the merged mesh needs them too.
         static void CopyBoneNameHashes(Mesh from, Mesh to)
         {
             var a = new SerializedObject(from); var b = new SerializedObject(to);
@@ -418,8 +394,6 @@ namespace PoseFight.Audience.EditorTools
             b.FindProperty("m_RootBoneNameHash").longValue = a.FindProperty("m_RootBoneNameHash").longValue;
             b.ApplyModifiedPropertiesWithoutUndo();
         }
-
-        // ---------- Material / animator ----------
 
         static Material BuildMaterial(Material template, string path, string basePath, string normalPath)
         {

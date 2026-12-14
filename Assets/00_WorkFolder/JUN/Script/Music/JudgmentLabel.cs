@@ -4,8 +4,6 @@ using UnityEngine;
 
 namespace _00_WorkFolder.JUN.Script.Music
 {
-    // 판정마다 화면 가운데에 성공(HIT) / 실패(MISS)만 잠깐 띄운다. 타격 이펙트를 꺼 둔 상태에서 판정 확인용.
-    // 글자를 따로 안 넣으면 실행할 때 화면 위에 직접 만든다.
     public sealed class JudgmentLabel : MonoBehaviour
     {
         [SerializeField] private MusicPlayer _music;

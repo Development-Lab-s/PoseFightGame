@@ -8,8 +8,6 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
-// 작업용 임시 도구 (끝나면 지움): 플레이 안 하고 UI를 PNG로 찍는다
-// 스크래치 폴더에 snap_request.txt (battle / result / select 줄)를 만들면 찍어서 snap_*.png 저장
 [InitializeOnLoad]
 static class UiSnapshot
 {
@@ -104,7 +102,6 @@ static class UiSnapshot
             Transform canvas = Find(scene, "Main Menu Canvas");
             var none = new List<Action>();
             ((RectTransform)canvas.Find("Play Bar/Hold Track/Hold Bar")).anchorMax = new Vector2(0.6f, 1f);
-            // 웹캠 대신 스크래치 폴더 사진 (가드 자세 복서)
             var fake = new Texture2D(2, 2);
             fake.LoadImage(File.ReadAllBytes(Path.Combine(Dir, "idle.png")));
             canvas.Find("Art/Camera").GetComponent<UnityEngine.UI.RawImage>().texture = fake;
@@ -144,15 +141,13 @@ static class UiSnapshot
             foreach (Camera c in root.GetComponentsInChildren<Camera>())
                 if (main == null || c.CompareTag("MainCamera")) main = c;
         main.scene = scene;
-        Transform gloves = main.transform.Find("First Person Gloves");   // 화면 가까이 있어서 사진을 가림
+        Transform gloves = main.transform.Find("First Person Gloves");
         if (gloves != null) gloves.gameObject.SetActive(false);
 
-        // 1) 배경만
         var background = new RenderTexture(Width, Height, 24, RenderTextureFormat.ARGB32);
         main.targetTexture = background;
         main.Render();
 
-        // 2) UI만 (투명 배경, 후처리 끔)
         var ui = new RenderTexture(Width, Height, 24, RenderTextureFormat.ARGB32);
         main.GetUniversalAdditionalCameraData().renderPostProcessing = false;
         main.clearFlags = CameraClearFlags.SolidColor;

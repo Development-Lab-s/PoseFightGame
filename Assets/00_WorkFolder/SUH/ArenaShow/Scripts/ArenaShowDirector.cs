@@ -41,7 +41,7 @@ namespace _00_WorkFolder.SUH.ArenaShow.Scripts
         public event Action Finished;
 
         public bool IsPlaying { get; private set; }
-        public bool HoldSkip { get; set; }   // 양팔 들기 같은 다른 입력으로 건너뛰기 게이지 채우기
+        public bool HoldSkip { get; set; }
         public int CurrentShot { get; private set; } = -1;
         public ShowShot ActiveShot { get; private set; }
         public Vector3 CameraPosition => targetCamera.transform.position;

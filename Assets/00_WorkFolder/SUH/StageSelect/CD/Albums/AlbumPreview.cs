@@ -4,7 +4,6 @@ using UnityEngine.InputSystem;
 
 namespace _00_WorkFolder.SUH.StageSelect.Scripts
 {
-    // Standalone model review. No stage selection, scoring or scene transitions.
     public sealed class AlbumPreview : MonoBehaviour
     {
         [System.Serializable]

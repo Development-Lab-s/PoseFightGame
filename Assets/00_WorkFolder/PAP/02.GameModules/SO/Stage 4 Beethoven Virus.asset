@@ -13,4 +13,6 @@ MonoBehaviour:
   m_Name: Stage 4 Beethoven Virus
   m_EditorClassIdentifier: Assembly-CSharp::_00_WorkFolder.PAP._01.Scripts.SelectScene.Stage.StageDataSO
   stageName: Beethoven Virus
-  music: {fileID: 11400000, guid: dce8568643bd4610a5709813cf9d8f23, type: 2}
+  music: {fileID: 11400000, guid: e19ad133e93a413291def328b7427ed1, type: 2}
+  previewClip: {fileID: 8300000, guid: ef58be66cea94ecc911e0fe1490b0a98, type: 3}
+  previewStart: 0

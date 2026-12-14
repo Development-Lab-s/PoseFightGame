@@ -1,8 +1,6 @@
 using System;
 using System.IO;
 
-// Synthesises an original 120 BPM electro-funk battle loop (8 bars, seamless) as a 16-bit mono WAV.
-// Kick / clap / hats / saw bass / chord stabs / arpeggio - gives the audio visualizer lows, mids and highs.
 public static class BattleLoopGen
 {
     const int Rate = 44100;
@@ -18,7 +16,6 @@ public static class BattleLoopGen
         N = (int)(Rate * Beat * 4 * BarsTotal);
         buf = new double[N];
 
-        // Am - F - C - G (two rounds); bass roots in Hz, chord tones in Hz
         double[] roots = { 55.00, 43.65, 65.41, 49.00 };
         double[][] chords =
         {
@@ -27,7 +24,6 @@ public static class BattleLoopGen
             new[] { 196.00, 261.63, 329.63 },
             new[] { 196.00, 246.94, 293.66 },
         };
-        // 16th-step bass pattern: 1 = root, 2 = octave, 0 = rest
         int[] bassPattern = { 1, 0, 1, 2, 0, 1, 0, 2, 1, 0, 1, 0, 2, 1, 2, 0 };
         int[] arpOrder = { 0, 1, 2, 1, 0, 2, 1, 2 };
 
@@ -42,9 +38,9 @@ public static class BattleLoopGen
                 bool beat = s % 4 == 0;
                 if (beat) Kick(t);
                 if (s == 4 || s == 12) Clap(t);
-                if (s % 4 == 2) Hat(t, .32, .07);           // open-ish offbeat hat
-                else if (s % 2 == 1) Hat(t, .12, .025);     // ghost 16ths
-                if (bar == BarsTotal - 1 && s >= 12) Clap(t + step * .5); // little fill into the loop
+                if (s % 4 == 2) Hat(t, .32, .07);
+                else if (s % 2 == 1) Hat(t, .12, .025);
+                if (bar == BarsTotal - 1 && s >= 12) Clap(t + step * .5);
 
                 int b = bassPattern[s];
                 if (b > 0) Bass(t, roots[c] * (b == 2 ? 2 : 1), step * .9);
@@ -54,7 +50,6 @@ public static class BattleLoopGen
             }
         }
 
-        // master: normalise + soft clip
         double peak = 0;
         for (int i = 0; i < N; i++) peak = Math.Max(peak, Math.Abs(buf[i]));
         using (var w = new BinaryWriter(File.Create(path)))
@@ -72,7 +67,6 @@ public static class BattleLoopGen
         }
     }
 
-    // writes wrap around so the loop is seamless
     static void Add(double t, double v) { int i = (int)(t * Rate); buf[((i % N) + N) % N] += v; }
 
     static void Kick(double t0)
@@ -96,7 +90,7 @@ public static class BattleLoopGen
         {
             double t = (double)i / Rate;
             double n = rng.NextDouble() * 2 - 1;
-            double hp = n - prev; prev = n;                  // crude high-pass
+            double hp = n - prev; prev = n;
             double env = Math.Exp(-t * 18) * (t < .012 ? .6 + .4 * Math.Sin(t * 900) : 1);
             double tone = Math.Sin(2 * Math.PI * 190 * t) * Math.Exp(-t * 30) * .4;
             Add(t0 + t, (hp * .45 + tone) * env * .55);
@@ -110,7 +104,7 @@ public static class BattleLoopGen
         {
             double t = (double)i / Rate;
             double n = rng.NextDouble() * 2 - 1;
-            double hp = n - 2 * prev + prev2; prev2 = prev; prev = n;   // second-order high-pass
+            double hp = n - 2 * prev + prev2; prev2 = prev; prev = n;
             Add(t0 + t, hp * Math.Exp(-t / len * 2.2) * amp * .35);
         }
     }
@@ -123,10 +117,10 @@ public static class BattleLoopGen
             double t = (double)i / Rate;
             double saw = 2 * ((f * t) % 1.0) - 1;
             double sub = Math.Sin(2 * Math.PI * f * t);
-            double cutoff = .04 + .25 * Math.Exp(-t * 22);           // plucky filter
+            double cutoff = .04 + .25 * Math.Exp(-t * 22);
             lp += (saw - lp) * cutoff;
             double env = Math.Min(1, t * 400) * (t < len ? 1 : Math.Exp(-(t - len) * 80));
-            double duck = Math.Min(1, .35 + ((t0 + t) % Beat) / Beat * 1.6); // sidechain to the kick
+            double duck = Math.Min(1, .35 + ((t0 + t) % Beat) / Beat * 1.6);
             Add(t0 + t, (lp * .55 + sub * .5) * env * duck * .55);
         }
     }

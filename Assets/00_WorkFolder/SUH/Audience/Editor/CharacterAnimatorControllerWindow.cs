@@ -6,13 +6,6 @@ using UnityEngine;
 
 namespace PoseFight.Audience.EditorTools
 {
-    /// <summary>
-    /// Tools > Character Animator Controller
-    /// Switches audience / jurors between their animation states (Sit_Cheer, Sit_Boo, Sit_BossHit, Cheer, Boo, BossHit).
-    ///  - Play mode : changes them live (AudienceMember.PlayOnly) and the back-row crowd cards follow.
-    ///  - Edit mode : sets each member's Start Anim (saved in the scene, undoable); "Preview" plays it in the Scene view.
-    /// Targets can be everyone, only audience, only jurors, the selection, and filtered by seat group and percentage.
-    /// </summary>
     public class CharacterAnimatorControllerWindow : EditorWindow
     {
         enum Target { Everyone, AudienceOnly, JurorsOnly, Selection }
@@ -58,8 +51,6 @@ namespace PoseFight.Audience.EditorTools
             if (c == PlayModeStateChange.ExitingEditMode) StopPreview();
             Repaint();
         }
-
-        // ------------------------------------------------------------------ GUI
 
         void OnGUI()
         {
@@ -141,8 +132,6 @@ namespace PoseFight.Audience.EditorTools
                 if (counts.TryGetValue(a, out int n)) EditorGUILayout.LabelField("  " + a, n.ToString());
         }
 
-        // ------------------------------------------------------------------ targets / apply
-
         bool IsJuror(AudienceMember m)
         {
             if (m.name.StartsWith("Juror")) return true;
@@ -174,7 +163,6 @@ namespace PoseFight.Audience.EditorTools
             return list;
         }
 
-        /// <param name="anim">null = random state per member.</param>
         void Apply(List<AudienceMember> targets, AudienceMember.Anim? anim)
         {
             var rng = new System.Random(mixSeed * 7919 + 17);
@@ -202,8 +190,6 @@ namespace PoseFight.Audience.EditorTools
             SceneView.RepaintAll();
         }
 
-        // ------------------------------------------------------------------ edit-mode preview
-
         void StartPreview()
         {
             if (Application.isPlaying) return;
@@ -216,7 +202,6 @@ namespace PoseFight.Audience.EditorTools
             {
                 var an = m.Animator;
                 if (an == null || an.hasTransformHierarchy) continue;
-                // Optimized rigs have no bone transforms to sample: drive the Animator itself.
                 an.Rebind();
                 an.Play(m.StartAnim.ToString(), 0, Offset(m));
                 an.Update(0f);

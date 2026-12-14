@@ -3,15 +3,13 @@ using UnityEngine;
 
 namespace Mori.PoseDetection
 {
-  // 선택 화면용. 팔을 옆으로 크게 휘두르면 -1(왼쪽) / 1(오른쪽)
-  // 0.35초 전 손목이랑 지금 손목을 비교
   public class SwipeDetector
   {
     const float Window = 0.35f;
-    const float SwipeDistance = 0.9f;   // 어깨너비 기준
-    const float Flatness = 1.5f;        // 옆으로 움직인 게 위아래보다 이 배 이상
+    const float SwipeDistance = 0.9f;
+    const float Flatness = 1.5f;
     const float Cooldown = 0.5f;
-    const float BackCooldown = 1f;      // 휘두른 팔 되돌리는 건 무시하려고 반대 방향은 더 기다림
+    const float BackCooldown = 1f;
 
     Queue<(float time, Vector2 left, Vector2 right)> _history = new Queue<(float, Vector2, Vector2)>();
     float _readyTime, _backReadyTime;

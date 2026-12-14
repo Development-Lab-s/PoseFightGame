@@ -4,28 +4,16 @@ using UnityEngine;
 
 namespace PoseFight.ArenaShow.EditorTools
 {
-    /// <summary>
-    /// 보스 입장 걷기 중 옆 관중을 밀치는 클립(Armature_Boss_Walk_Shove)을 굽는다.
-    /// - 하체·몸통: 걷기 클립 2보(2.33초) 그대로.
-    /// - 팔(쇄골 아래 + 장갑 + 손가락 보조 본): Cross 의 뻗은 팔을 "어깨 + 진행 방향" 기준으로 옮겨 붙인다.
-    ///   (Cross 는 몸을 숙인 채 뻗어서, 척추 기준으로 옮기면 서 있는 몸에서는 팔이 아래로 처진다)
-    /// - 상체 전체를 허리 기준으로 Yaw 만큼 옆으로 돌리고, 팔은 Pitch 만큼 아래로 눌러 관중 가슴 높이를 민다.
-    /// 리그가 평평하게 풀려 있어서(장갑·손가락·머리 보조 본이 Armature 바로 아래) 본 이름으로 부위를 나눈다.
-    /// </summary>
     public static class BossShoveClipBaker
     {
         const string ClipDir = "Assets/00_WorkFolder/SUH/_Animations/BossCharacter/Clips/";
         const string OutName = "Armature_Boss_Walk_Shove";
         const string BossName = "CharacterBoxer";
 
-        /// <summary>상체를 옆으로 돌리는 각도 (+ = 보스 오른쪽).</summary>
         const float Yaw = 70f;
-        /// <summary>뻗은 팔을 아래로 누르는 각도.</summary>
         const float Pitch = 35f;
-        /// <summary>Cross 에서 팔이 다 뻗은 시점(초).</summary>
         const float CrossReach = 0.40f;
 
-        // 클립 시간(초): 팔이 올라오기 시작 → 다 밀침 → 유지 → 원래 걷기로
         const float InStart = 0.40f, InEnd = 0.85f, OutStart = 1.35f, OutEnd = 1.90f;
         const float ReachStart = 0.50f, ReachEnd = 0.95f;
 
@@ -82,7 +70,6 @@ namespace PoseFight.ArenaShow.EditorTools
             {
                 float t = f / 30f;
 
-                // 팔 뻗기 자세 (어깨 중심 + 진행 방향 기준 상대값)
                 cross.SampleAnimation(rig, Mathf.Lerp(0.05f, CrossReach, Smooth(ReachStart, ReachEnd, t)));
                 Frame(clavL, clavR, out Vector3 shoulderB, out Quaternion headingB);
                 for (int i = 0; i < n; i++)
@@ -91,7 +78,6 @@ namespace PoseFight.ArenaShow.EditorTools
                     reachRot[i] = Quaternion.Inverse(headingB) * bones[i].rotation;
                 }
 
-                // 걷기 자세
                 walk.SampleAnimation(rig, t % walk.length);
                 for (int i = 0; i < n; i++)
                 {
@@ -151,7 +137,6 @@ namespace PoseFight.ArenaShow.EditorTools
             return Part.Upper;
         }
 
-        /// <summary>양 어깨 가운데 + 수평 진행 방향(어깨선에 수직).</summary>
         static void Frame(Transform clavL, Transform clavR, out Vector3 center, out Quaternion heading)
         {
             center = (clavL.position + clavR.position) * 0.5f;

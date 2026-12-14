@@ -9,8 +9,6 @@ using UnityEngine.SceneManagement;
 
 namespace _00_WorkFolder.SUH.TutorialUI.Scripts.Editor
 {
-    // PoseDetectionRunner starts capture in Start and assumes Start ran in OnDestroy.
-    // Leave the menu runner asleep from the outset. Never edit the source menu scene.
     [InitializeOnLoad]
     internal sealed class TutorialFirstVisit : IProcessSceneWithReport
     {

@@ -22,7 +22,6 @@ namespace _00_WorkFolder.JUN.Script.Music
             double nearestHalfBeat = Math.Round(halfBeats, MidpointRounding.AwayFromZero);
             double snappedTime = _firstBeatOffset + nearestHalfBeat * halfBeatSeconds;
 
-            // Timeline markers start at zero, so use the next grid point if needed.
             if (snappedTime < 0.0) snappedTime += halfBeatSeconds;
             return snappedTime;
         }

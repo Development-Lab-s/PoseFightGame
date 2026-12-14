@@ -45,7 +45,6 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
 
         public void OnPointerClick(PointerEventData eventData) => selection.Select(this);
 
-        // Move around the arena without turning the cover away from the camera.
         public void Place(Vector3 position, float focus)
         {
             transform.localPosition = position;

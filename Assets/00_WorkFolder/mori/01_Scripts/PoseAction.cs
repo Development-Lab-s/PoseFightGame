@@ -2,7 +2,6 @@ using System;
 
 namespace Mori.PoseDetection
 {
-  // 패턴 에셋에 숫자로 저장돼 있어서 값 바꾸면 안 됨
   [Flags]
   public enum PoseAction
   {

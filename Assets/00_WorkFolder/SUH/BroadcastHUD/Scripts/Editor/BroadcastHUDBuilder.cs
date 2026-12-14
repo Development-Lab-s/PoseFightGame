@@ -8,11 +8,6 @@ using UnityEngine.UI;
 
 namespace PoseFight.BroadcastHUD.Editor
 {
-    /// <summary>
-    /// Builds the UFC-broadcast style HUD (scoreboard + DevLab SPORTS corner bug) into the active scene
-    /// and saves it as a prefab. Re-running replaces the previous instance.
-    /// Measurements are taken from a 2000px-wide broadcast frame and scaled to a 1920x1080 canvas.
-    /// </summary>
     public static class BroadcastHUDBuilder
     {
         private const string Root = "Assets/00_WorkFolder/SUH/BroadcastHUD";
@@ -22,7 +17,6 @@ namespace PoseFight.BroadcastHUD.Editor
         private const string BugPath = TexDir + "/DevLab_SportsBug.png";
         private const string WordmarkPath = TexDir + "/DevLab_Wordmark_White.png";
 
-        // Board geometry (canvas px @1920x1080, before the runtime scoreboardScale)
         private const float BoardW = 1036f, BoardH = 55f;
         private const float TabW = 356f, TabH = 32f, TabGap = 8f;
         private const float Radius = 4f;
@@ -55,7 +49,6 @@ namespace PoseFight.BroadcastHUD.Editor
             var existing = GameObject.Find("BroadcastHUD");
             if (existing) Undo.DestroyObjectImmediate(existing);
 
-            // ---- Canvas ----
             var canvasGo = new GameObject("BroadcastHUD", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
             canvasGo.layer = LayerMask.NameToLayer("UI");
             var canvas = canvasGo.GetComponent<Canvas>();
@@ -67,28 +60,23 @@ namespace PoseFight.BroadcastHUD.Editor
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
             scaler.matchWidthOrHeight = 0.5f;
 
-            // ---- Corner bug (DevLab SPORTS) ----
             var logo = NewImage("DevLabSportsBug", canvasGo.transform, bug, Color.white);
             logo.preserveAspect = true;
             logo.color = new Color(1f, 1f, 1f, 0.92f);
 
-            // ---- Scoreboard ----
             var board = NewRect("Scoreboard", canvasGo.transform);
             board.sizeDelta = new Vector2(BoardW, BoardH + TabGap + TabH);
 
-            // Main bar
             var bar = NewImage("Bar", board, rounded, Color.white);
             Rounded(bar);
             Place(bar.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, 0f), new Vector2(BoardW, BoardH));
             Gradient(bar, BarTop, BarBottom);
 
-            // 1px top highlight that follows the rounded top edge
             var hl = NewImage("TopHighlight", bar.transform, null, Highlight);
             var hlRt = hl.rectTransform;
             hlRt.anchorMin = new Vector2(0f, 1f); hlRt.anchorMax = new Vector2(1f, 1f);
             hlRt.offsetMin = new Vector2(Radius, -1f); hlRt.offsetMax = new Vector2(-Radius, 0f);
 
-            // Left fighter (red corner)
             var leftName = NewText("LeftName", bar.transform, "플레이어", 31f, TextCol);
             Place(leftName.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-358f, 0f), new Vector2(300f, BoardH));
             leftName.overflowMode = TextOverflowModes.Ellipsis;
@@ -97,17 +85,14 @@ namespace PoseFight.BroadcastHUD.Editor
             Place(red.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-194f, 0f), new Vector2(14f, 39f));
             Gradient(red, RedCorner, RedCornerDark);
 
-            // Brand (DevLab wordmark in the "UFC" slot)
             var brand = NewImage("Brand", bar.transform, wordmark, Color.white);
             brand.preserveAspect = true;
             Place(brand.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(-108f, 0f), new Vector2(104f, 29f));
 
-            // Clock
             var clock = NewText("Clock", bar.transform, "5:00", 42f, TextCol);
             Place(clock.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(7f, 1f), new Vector2(120f, BoardH));
             clock.characterSpacing = -2f;
 
-            // | R1 |
             var sep1 = NewImage("Separator L", bar.transform, null, SeparatorCol);
             Place(sep1.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(82f, 0f), new Vector2(3f, 25f));
 
@@ -121,7 +106,6 @@ namespace PoseFight.BroadcastHUD.Editor
             var sep2 = NewImage("Separator R", bar.transform, null, SeparatorCol);
             Place(sep2.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(152f, 0f), new Vector2(3f, 25f));
 
-            // Right fighter (black corner)
             var black = NewImage("BlackCorner", bar.transform, null, BlackCorner);
             Place(black.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(194f, 0f), new Vector2(14f, 39f));
 
@@ -129,7 +113,6 @@ namespace PoseFight.BroadcastHUD.Editor
             Place(rightName.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(356f, 0f), new Vector2(300f, BoardH));
             rightName.overflowMode = TextOverflowModes.Ellipsis;
 
-            // Subtitle tab (weight class)
             var tab = NewImage("SubtitleTab", board, rounded, Color.white);
             Rounded(tab);
             Place(tab.rectTransform, new Vector2(0.5f, 1f), new Vector2(0f, -(BoardH + TabGap)), new Vector2(TabW, TabH));
@@ -139,7 +122,6 @@ namespace PoseFight.BroadcastHUD.Editor
             var subtitle = NewText("SubtitleText", tab.transform, "헤비급", 21f, TextCol);
             Stretch(subtitle.rectTransform);
 
-            // ---- Controller ----
             var sb = canvasGo.AddComponent<BroadcastScoreboard>();
             var so = new SerializedObject(sb);
             so.FindProperty("scoreboardRoot").objectReferenceValue = board;
@@ -150,17 +132,14 @@ namespace PoseFight.BroadcastHUD.Editor
             so.FindProperty("roundText").objectReferenceValue = roundText;
             so.FindProperty("subtitleText").objectReferenceValue = subtitle;
             so.ApplyModifiedPropertiesWithoutUndo();
-            sb.enabled = false; sb.enabled = true; // re-run layout with the references set
+            sb.enabled = false; sb.enabled = true;
 
-            // ---- Prefab + scene ----
             Directory.CreateDirectory(Path.GetDirectoryName(PrefabPath)!);
             PrefabUtility.SaveAsPrefabAssetAndConnect(canvasGo, PrefabPath, InteractionMode.AutomatedAction);
             Undo.RegisterCreatedObjectUndo(canvasGo, "Add Broadcast HUD");
             Selection.activeGameObject = canvasGo;
             EditorSceneManager.MarkSceneDirty(canvasGo.scene);
         }
-
-        // ---------- helpers ----------
 
         private static Color C(int r, int g, int b, float a = 1f) => new Color(r / 255f, g / 255f, b / 255f, a);
 
@@ -199,7 +178,6 @@ namespace PoseFight.BroadcastHUD.Editor
         {
             img.type = Image.Type.Sliced;
             img.fillCenter = true;
-            // Sprite has an 8px corner radius; multiplier 2 => 4 canvas px.
             img.pixelsPerUnitMultiplier = 8f / Radius;
         }
 
@@ -226,7 +204,6 @@ namespace PoseFight.BroadcastHUD.Editor
         {
             if (!File.Exists(RoundedPath))
             {
-                // 32x32 white rounded rect, 8px radius, anti-aliased edge.
                 const int s = 32; const float r = 8f;
                 var tex = new Texture2D(s, s, TextureFormat.RGBA32, false);
                 for (int y = 0; y < s; y++)

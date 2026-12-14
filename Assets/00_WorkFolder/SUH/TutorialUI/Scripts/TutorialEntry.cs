@@ -10,6 +10,8 @@ namespace _00_WorkFolder.SUH.TutorialUI.Scripts
         public const string Menu = "Assets/00_WorkFolder/PAP/00.Scenes/MainMenu.unity";
         public const string ScenePath = "Assets/00_WorkFolder/SUH/_Scenes/TutorialScene.unity";
 
+        private static int _handledScene;
+
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void Register()
         {
@@ -17,9 +19,14 @@ namespace _00_WorkFolder.SUH.TutorialUI.Scripts
             SceneManager.sceneLoaded += StartCourse;
         }
 
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+        private static void CheckFirstScene() => StartCourse(SceneManager.GetActiveScene(), LoadSceneMode.Single);
+
         private static void StartCourse(Scene scene, LoadSceneMode mode)
         {
-            if (scene.path != Menu || mode != LoadSceneMode.Single) return;
+            if (scene.buildIndex != SceneUtility.GetBuildIndexByScenePath(Menu) || mode != LoadSceneMode.Single) return;
+            if (scene.handle == _handledScene) return;
+            _handledScene = scene.handle;
             var roots = scene.GetRootGameObjects();
             if (PlayerPrefs.GetInt(Completed) == 1)
             {

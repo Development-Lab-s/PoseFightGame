@@ -3,9 +3,6 @@ using UnityEngine.UI;
 
 namespace _00_WorkFolder.PAP._01.Scripts.ComicFX
 {
-    // Manga focus lines: thin wedges rushing in from the screen edge toward the impact point.
-    // Ink for a strike and blood red for a hit are two objects with different Graphic.color.
-    // The layout stays the same for the whole burst so the MMF spin / grow on the RectTransform reads as rotation.
     public sealed class ComicSpeedLines : ComicFxGraphic
     {
         private const float Life = .4f;
@@ -32,7 +29,6 @@ namespace _00_WorkFolder.PAP._01.Scripts.ComicFX
                 Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
                 Vector2 stretched = new Vector2(dir.x * WideStretch, dir.y);
                 float inner = clear * Mathf.Lerp(1f, 1.9f, (float)(rng.NextDouble() * rng.NextDouble()));
-                // Mostly thin lines with the odd heavy wedge, like inked manga focus lines.
                 float r = (float)rng.NextDouble();
                 float width = size * Mathf.Lerp(.004f, .042f, r * r * r) * Mathf.Lerp(.85f, 1.3f, Strength);
                 Vector2 tip = Focus + stretched * inner;

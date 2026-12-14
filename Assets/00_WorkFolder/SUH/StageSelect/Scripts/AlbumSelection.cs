@@ -51,7 +51,7 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
             if (!_confirmed && choices.Length > 0) SetPreview(choices[_index].StageData);
             if (runner == null) return;
             runner.Catalog.MenuSwiped += Step;
-            runner.Catalog.MenuPunched += Confirm;   // 확실한 잽만 (손 살짝 든 건 무시)
+            runner.Catalog.MenuPunched += Confirm;
         }
 
         private void OnDisable()
@@ -65,7 +65,6 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
 
         private void SetPreview(StageDataSO stage)
         {
-            // Cancel the pending clip swap as well as the fade on rapid swipes.
             _preview.DOKill();
             AudioClip clip = stage != null ? stage.previewClip : null;
             if (_preview.isPlaying && _preview.clip == clip)
@@ -108,7 +107,6 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
             if (keyboard.enterKey.wasPressedThisFrame || keyboard.spaceKey.wasPressedThisFrame) Confirm();
         }
 
-        // 모든 스테이지 베스트 점수 합 (왼쪽 아래 TOTAL SCORED POINTS)
         private int TotalScore()
         {
             int total = 0;
@@ -179,12 +177,10 @@ namespace _00_WorkFolder.SUH.StageSelect.Scripts
         {
             AsyncOperation load = SceneManager.LoadSceneAsync(NextScene);
             load.allowSceneActivation = false;
-            // A quick confirm during rotation must still enter from the front slot.
             if (_turn != null && _turn.IsActive()) yield return _turn.WaitForCompletion();
             foreach (var choice in choices) choice.BeginReveal(choice == selected);
             var album = selected.Album;
             yield return album.Play(viewCamera, hud);
-            // Wait at the full-disc shot so loading never stalls the dive.
             while (load.progress < 0.9f) yield return null;
             yield return album.DiveThroughDisc(viewCamera);
             blackout.color = Color.black;

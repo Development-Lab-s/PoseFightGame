@@ -10,10 +10,6 @@ using UnityEngine.SceneManagement;
 
 namespace PoseFight.Toon.Editor
 {
-    /// <summary>
-    /// One-click toon conversion for the currently open scene.
-    /// Tools > PoseFight > Toon > Apply Toon Look To Open Scene
-    /// </summary>
     public static class ToonSceneSetup
     {
         const string Root = "Assets/00_WorkFolder/SUH/Toon";
@@ -28,8 +24,6 @@ namespace PoseFight.Toon.Editor
         static readonly string[] EmissionTexProps = { "_EmissionMap", "emissiveTexture", "_EmissiveColorMap" };
         static readonly string[] EmissionColorProps = { "_EmissionColor", "emissiveFactor", "_EmissiveColor" };
         static readonly string[] SkipShaderTokens = { "TextMeshPro", "Sprites/", "Particles", "Skybox", "UI/", "PoseFight/" };
-        // Source materials kept as-is (no toon shading). Matched by name prefix.
-        // Banner* = DevLab logos, Material.004/.005 = cage chain-link net. (Cage posts/frame stay toon.)
         static readonly string[] KeepOriginalMaterialPrefixes =
         {
             "Banner", "Material.004", "Material.005",
@@ -93,9 +87,6 @@ namespace PoseFight.Toon.Editor
             AssetDatabase.SaveAssets();
         }
 
-        // ------------------------------------------------------------------
-        // Renderer feature
-        // ------------------------------------------------------------------
         static int InstallRendererFeature(Shader postShader)
         {
             int added = 0;
@@ -140,9 +131,6 @@ namespace PoseFight.Toon.Editor
             return added;
         }
 
-        // ------------------------------------------------------------------
-        // Materials
-        // ------------------------------------------------------------------
         static int ConvertSceneMaterials(Scene scene, Shader toonShader, out int rendererCount)
         {
             var cache = new Dictionary<(Material, bool), Material>();
@@ -165,7 +153,6 @@ namespace PoseFight.Toon.Editor
                         if (src.shader == toonShader) src = ResolveSource(src) ?? src;
                         if (src.shader != toonShader && KeepOriginal(src))
                         {
-                            // Restore the original material if an earlier run converted it.
                             if (mats[i] != src) { mats[i] = src; changed = true; }
                             continue;
                         }
@@ -185,7 +172,6 @@ namespace PoseFight.Toon.Editor
             return cache.Count;
         }
 
-        // Characters = skinned meshes, or meshes (props on bones) under an Animator that drives a skinned mesh.
         static bool IsCharacterRenderer(Renderer r)
         {
             if (r is SkinnedMeshRenderer) return true;
@@ -202,7 +188,6 @@ namespace PoseFight.Toon.Editor
             return false;
         }
 
-        // Source materials drawn as a flat color with toon highlights instead of their texture (cage posts/frame).
         static readonly string[] SolidMetalMaterialPrefixes = { "Edge Wear Peeled Metal" };
 
         static void ApplySolidMetalOverride(Material src, Material toon)
@@ -242,7 +227,6 @@ namespace PoseFight.Toon.Editor
             string fileName = Sanitize(src.name) + suffix + ".mat";
             string path = $"{MaterialFolder}/{fileName}";
 
-            // Disambiguate different source materials that share a name.
             var existing = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (existing != null && existing.GetTag("PoseFightToonSource", false) != SourceId(src))
             {
@@ -292,7 +276,6 @@ namespace PoseFight.Toon.Editor
 
         static void CopySurface(Material src, Material dst)
         {
-            // Base map + tiling
             Texture baseTex = null;
             foreach (string p in BaseTexProps)
             {
@@ -314,7 +297,6 @@ namespace PoseFight.Toon.Editor
             }
             dst.SetTexture("_BaseMap", baseTex);
 
-            // glTF materials can sample a texture from UV1 (TEXCOORD_1).
             float uvChannel = 0f;
             foreach (string p in new[] { "baseColorTexture_texCoord", "emissiveTexture_texCoord" })
                 if (src.HasProperty(p)) { uvChannel = src.GetFloat(p); break; }
@@ -327,7 +309,6 @@ namespace PoseFight.Toon.Editor
             }
             dst.SetColor("_BaseColor", baseColor);
 
-            // Alpha
             bool alphaTest = src.IsKeywordEnabled("_ALPHATEST_ON") ||
                              (src.renderQueue >= (int)RenderQueue.AlphaTest && src.renderQueue < (int)RenderQueue.GeometryLast) ||
                              src.renderQueue >= (int)RenderQueue.Transparent;
@@ -339,7 +320,6 @@ namespace PoseFight.Toon.Editor
             SetKeyword(dst, "_ALPHATEST_ON", alphaTest);
             dst.renderQueue = alphaTest ? (int)RenderQueue.AlphaTest : -1;
 
-            // Cull
             float cull = 2f;
             if (src.HasProperty("_Cull")) cull = src.GetFloat("_Cull");
             else if (src.HasProperty("_CullMode")) cull = src.GetFloat("_CullMode");
@@ -347,7 +327,6 @@ namespace PoseFight.Toon.Editor
                 cull = 0f;
             dst.SetFloat("_Cull", cull);
 
-            // Emission
             Texture emTex = null;
             foreach (string p in EmissionTexProps)
                 if (src.HasProperty(p) && (emTex = src.GetTexture(p)) != null) break;
@@ -375,7 +354,6 @@ namespace PoseFight.Toon.Editor
                 m.SetFloat("_MidToneStrength", 0.12f);
                 m.SetFloat("_SpecularIntensity", 0.35f);
                 m.SetFloat("_SpecularSize", 0.15f);
-                // Cool rim that also shows on the dark side so fighters pop out of the dark arena.
                 m.SetColor("_RimColor", new Color(0.72f, 0.82f, 1f, 1f));
                 m.SetFloat("_RimIntensity", 0.6f);
                 m.SetFloat("_RimWidth", 0.32f);
@@ -403,14 +381,10 @@ namespace PoseFight.Toon.Editor
                 m.SetFloat("_OutlineWidth", 0f);
                 m.SetFloat("_LightIntensity", 1f);
                 m.SetFloat("_MaxLightIntensity", 1.0f);
-                // Environment edges come from the screen-space toon volume; skip the hull pass entirely.
                 m.SetShaderPassEnabled("SRPDefaultUnlit", false);
             }
         }
 
-        // ------------------------------------------------------------------
-        // Volume
-        // ------------------------------------------------------------------
         static VolumeProfile CreateOrUpdateProfile(Scene scene)
         {
             var profile = AssetDatabase.LoadAssetAtPath<VolumeProfile>(ProfilePath);
@@ -438,17 +412,15 @@ namespace PoseFight.Toon.Editor
             bloom.intensity.Override(0.7f);
             bloom.scatter.Override(0.6f);
 
-            // Dark, gritty grade: slightly under-exposed, punchy contrast, no saturation boost
-            // (saturated primaries in flat light are what made the arena look toy-like).
             var color = GetOrAdd<ColorAdjustments>(profile);
             color.postExposure.Override(-0.2f);
             color.contrast.Override(24f);
             color.saturation.Override(-8f);
 
             var smh = GetOrAdd<ShadowsMidtonesHighlights>(profile);
-            smh.shadows.Override(new Vector4(0.88f, 0.92f, 1.08f, -0.12f));   // cool, crushed shadows
+            smh.shadows.Override(new Vector4(0.88f, 0.92f, 1.08f, -0.12f));
             smh.midtones.Override(new Vector4(1f, 0.98f, 0.98f, -0.04f));
-            smh.highlights.Override(new Vector4(1.04f, 1f, 0.94f, 0f));       // warm spotlight highlights
+            smh.highlights.Override(new Vector4(1.04f, 1f, 0.94f, 0f));
 
             var vignette = GetOrAdd<Vignette>(profile);
             vignette.color.Override(new Color(0.01f, 0.01f, 0.03f));
@@ -514,9 +486,6 @@ namespace PoseFight.Toon.Editor
             volume.priority = Mathf.Max(volume.priority, 1f);
         }
 
-        // ------------------------------------------------------------------
-        // Lighting / camera
-        // ------------------------------------------------------------------
         static void SetupLighting(Scene scene)
         {
             Light keyLight = null;
@@ -538,7 +507,6 @@ namespace PoseFight.Toon.Editor
             }
 
             Undo.RecordObject(keyLight, "Toon Key Light");
-            // Weak cool fill only: the arena is lit by the spotlights over the cage, not by a sun.
             keyLight.color = new Color(0.7f, 0.78f, 1f);
             keyLight.intensity = 0.12f;
             keyLight.shadows = LightShadows.Soft;
@@ -547,7 +515,6 @@ namespace PoseFight.Toon.Editor
             Undo.RecordObject(keyLight.gameObject, "Toon Key Light");
             keyLight.gameObject.SetActive(true);
 
-            // Dark cool ambient: the toon shader multiplies it with the shade color for the dark side.
             Color ambient = new Color(0.06f, 0.065f, 0.10f);
             RenderSettings.sun = keyLight;
             RenderSettings.ambientMode = AmbientMode.Flat;
@@ -575,7 +542,6 @@ namespace PoseFight.Toon.Editor
             }
         }
 
-        // ------------------------------------------------------------------
         static void SetKeyword(Material m, string keyword, bool on)
         {
             if (on) m.EnableKeyword(keyword);
